@@ -1,0 +1,1504 @@
+{
+ "week": 1,
+ "title": "Week 1: Thornbury, 30 Language Teaching Methods, chapters 1–20",
+ "source": "Thornbury, 30 Language Teaching Methods",
+ "note": "All summaries, questions and model answers are written in my own words. Page numbers are for checking in your copy.",
+ "days": [
+  {
+   "id": "w1d1",
+   "day": 1,
+   "title": "Learning like a child?",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [
+    {
+     "id": "total-immersion",
+     "mapId": "total-immersion",
+     "title": "Total Immersion",
+     "chapter": 1,
+     "pages": "2–5",
+     "summary": [
+      "The 'zero method': no teaching at all, just living in the language. It is a useful benchmark for judging every other method.",
+      "Case studies show mixed results. Julie, an adult in Cairo, reached near-native Egyptian Arabic with no classes, partly because she kept a notebook, collected chunks and paid attention to corrections.",
+      "Others plateaued. Alberto stayed with a very simplified (pidginised) English, blamed on little social integration; Wes in Hawaii became a confident communicator but his grammar barely developed.",
+      "What seems to make immersion work: deliberate learning strategies, noticing corrections, taking risks and real need. Speaking usually develops faster than reading and writing.",
+      "The lesson for teachers: exposure alone is not enough. Learners also need a push towards accuracy and some attention to form ('immersion plus'). Classrooms can't match the quantity, but can train strategies and connect learners to real contact online."
+     ],
+     "keyPoints": [
+      "It is the 'zero method': learning by living in the language, with no instruction",
+      "Results vary a lot between learners (successful vs fossilised cases)",
+      "Success linked to strategies: noticing, recording chunks, using corrections, taking risks",
+      "Communication can develop without grammar developing (risk of fossilisation)",
+      "Implication: exposure + attention to form ('immersion plus')"
+     ],
+     "quiz": [
+      {
+       "id": "total-immersion-q1",
+       "q": "Why does Thornbury use total immersion as a benchmark for other methods?",
+       "a": "Because it is the 'zero method': learning with no instruction at all. Any method has to show it does better than (or adds something to) simply living in the language."
+      },
+      {
+       "id": "total-immersion-q2",
+       "q": "Name two things that distinguished successful immersion learners from those who plateaued.",
+       "a": "Any two: using deliberate strategies (e.g. a notebook of useful phrases/chunks); paying attention to corrections; willingness to take risks; real need to communicate; integration into the community."
+      }
+     ],
+     "cards": [
+      {
+       "id": "total-immersion-c1",
+       "front": "What does 'immersion plus' add to plain exposure?",
+       "back": "A push for precision and some deliberate attention to form, so that the learner's grammar keeps developing instead of stabilising."
+      },
+      {
+       "id": "total-immersion-c2",
+       "front": "In immersion, which skills tend to lag behind?",
+       "back": "Literacy (reading and writing) usually lags behind oral skills."
+      },
+      {
+       "id": "total-immersion-c3",
+       "front": "What can a classroom offer that imitates the benefits of immersion?",
+       "back": "Training in learning strategies and links to real contact with the language, e.g. online exchanges, since it can't match the sheer quantity of exposure."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 1, pp. 2–5"
+     }
+    },
+    {
+     "id": "natural-approach",
+     "mapId": "natural-approach",
+     "title": "The Natural Method / Natural Approach",
+     "chapter": 2,
+     "pages": "6–9",
+     "summary": [
+      "The history of methods swings between two poles: languages are learned through conscious effort, or acquired naturally, as children acquire their first language.",
+      "Sauveur (Boston, 1870s) taught through long conversations in the target language from the very first lesson, about things in the room (here and now). Books were only for home.",
+      "Terrell's Natural Approach (1977), built on Krashen's acquisition/learning distinction, gives comprehensible input through commands and questions about pictures and objects.",
+      "Learners may answer in their L1, speaking is not forced until they are ready, there is no grammar explanation or error correction, and anxiety is kept low (the affective filter).",
+      "Critics: the classroom is not natural and exposure is limited, so the pendulum may swing too far. Its lasting value: low-stress beginnings, and the idea that grammar can grow out of conversation, especially if the conversation also draws attention to form."
+     ],
+     "keyPoints": [
+      "Acquisition (natural, unconscious) vs learning (conscious study) — Krashen",
+      "Lots of comprehensible input, here-and-now topics, objects and pictures",
+      "Speaking not forced (silent period); learners may reply in L1",
+      "No explicit grammar teaching and no error correction",
+      "Low anxiety is a priority; criticism: classrooms can't give enough exposure"
+     ],
+     "quiz": [
+      {
+       "id": "natural-approach-q1",
+       "q": "Explain the difference between 'acquisition' and 'learning' as used by Krashen, and say which one the Natural Approach favours.",
+       "a": "Acquisition is the unconscious picking-up of language through understanding messages, as a child does; learning is conscious knowledge of rules gained through study. The Natural Approach favours acquisition, so it avoids grammar explanation and correction."
+      },
+      {
+       "id": "natural-approach-q2",
+       "q": "Give two classroom features of Terrell's Natural Approach.",
+       "a": "Any two: comprehensible input through commands (TPR) and questions about objects/pictures; no forced speaking until learners are ready; learners may answer in L1; no grammar explanation; no error correction; a low-anxiety atmosphere."
+      }
+     ],
+     "cards": [
+      {
+       "id": "natural-approach-c1",
+       "front": "Who developed the Natural Approach, and on whose theory was it based?",
+       "back": "Tracy Terrell (1977), based on Stephen Krashen's ideas (acquisition vs learning, comprehensible input, affective filter)."
+      },
+      {
+       "id": "natural-approach-c2",
+       "front": "What is meant by the 'here and now' in early natural methods?",
+       "back": "Talking about things learners can see in the room (objects, people, actions), so meaning is clear without translation."
+      },
+      {
+       "id": "natural-approach-c3",
+       "front": "Why does the Natural Approach avoid error correction?",
+       "back": "Correction feeds conscious 'learning', not 'acquisition', and it raises anxiety, which is thought to block acquisition."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 2, pp. 6–9"
+     }
+    },
+    {
+     "id": "direct-method",
+     "mapId": "direct-method",
+     "title": "The Direct Method",
+     "chapter": 3,
+     "pages": "10–13",
+     "summary": [
+      "Grew out of the late 19th-century Reform Movement: the spoken language first, taught through the target language.",
+      "Berlitz opened his first school in 1878 (Providence, USA) and turned the method into a commercial chain.",
+      "Its theory was associationism: link words directly to things and ideas. Translation was thought to create confusing 'cross-associations', so the L1 was banned.",
+      "Lessons use question-and-answer routines about the here and now, with pictures, wall charts and real objects instead of translation.",
+      "Critics such as Roger Brown found the strict L1 ban wasteful (a word of English would have saved minutes of guessing). Rivers' 'modified' Direct Method allows short L1 grammar explanations and occasional translation to check understanding. Lasting value: maximise target-language use, but don't make L1 a taboo."
+     ],
+     "keyPoints": [
+      "Reform Movement; Berlitz schools (1878)",
+      "Target language only — translation and L1 banned",
+      "Theory: direct association of words with meanings (associationism)",
+      "Q&A routines, objects, pictures, here-and-now; speaking first",
+      "Criticism: strict L1 ban wastes time; 'modified' version allows some L1"
+     ],
+     "quiz": [
+      {
+       "id": "direct-method-q1",
+       "q": "What two principles did the Berlitz Direct Method rest on?",
+       "a": "1) A direct link between what is seen/thought and the foreign-language word, without translation. 2) Constant and exclusive use of the target language in class."
+      },
+      {
+       "id": "direct-method-q2",
+       "q": "Give one argument for and one against banning the L1 in class.",
+       "a": "For: it maximises exposure to and use of the target language and pushes the teacher to make meaning clear in other ways. Against: it can waste time and cause frustration, when a quick translation would make meaning clear immediately."
+      }
+     ],
+     "cards": [
+      {
+       "id": "direct-method-c1",
+       "front": "Which commercial schools spread the Direct Method?",
+       "back": "Berlitz schools (first opened in 1878 in the USA)."
+      },
+      {
+       "id": "direct-method-c2",
+       "front": "What did Direct Method theorists fear translation would cause?",
+       "back": "'Cross-associations': interference between the L1 and the new language."
+      },
+      {
+       "id": "direct-method-c3",
+       "front": "What does Rivers' 'modified Direct Method' allow?",
+       "back": "Brief L1 grammar explanations (inductive where possible) and occasional translation to check understanding."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 3, pp. 10–13"
+     }
+    }
+   ],
+   "warmup": [
+    {
+     "id": "w1d1-w1",
+     "front": "What is the difference between an approach and a method?",
+     "back": "An approach is a set of beliefs about language and learning; a method is a planned way of teaching that puts an approach into practice (with techniques as the classroom activities). This is the common Anthony / Richards & Rodgers distinction."
+    },
+    {
+     "id": "w1d1-w2",
+     "front": "What is meant by 'L1' and 'L2'?",
+     "back": "L1 = a person's first language (mother tongue); L2 = a second or additional language being learned."
+    },
+    {
+     "id": "w1d1-w3",
+     "front": "What is the difference between inductive and deductive grammar teaching?",
+     "back": "Inductive: learners work out the rule from examples. Deductive: the rule is given first, then practised."
+    },
+    {
+     "id": "w1d1-w4",
+     "front": "What is 'comprehensible input'?",
+     "back": "Language learners hear or read that they can understand (often slightly above their current level), thought to drive acquisition (Krashen)."
+    }
+   ],
+   "exam": {
+    "task": "P2T3",
+    "prompt": "A colleague says: “My learners should hear only English in class, because that is how children learn their first language.”\n\nDiscuss the beliefs about language learning behind this view, and its implications for learners and teachers. Refer to at least two of today's methods.\n\nMake 5 points. Back at least 2 of them with a reason, an example from your teaching, or a source.",
+    "model": [
+     "1. Belief: L2 learning can follow the same route as L1 acquisition, so lots of comprehensible input is the main driver (Natural Approach, Krashen).",
+     "2. Belief: meaning should be linked directly to the L2, without translation, to avoid L1 interference (Direct Method, Berlitz).",
+     "3. Implication for teachers: they must make meaning clear through objects, pictures, gesture and here-and-now topics, which needs skill and preparation, especially at low levels.",
+     "4. Implication for learners: lots of exposure and less anxiety if they aren't forced to speak, but a ban on L1 can waste time and frustrate adults (e.g. Roger Brown's experience at Berlitz).",
+     "5. Counter-argument: adult classes can't give child-like quantities of input, and immersion research shows exposure alone can lead to fossilisation, so some focus on form (and occasional L1) may be needed ('immersion plus', Rivers' modified Direct Method).",
+     "Depth example: with monolingual adult beginners, a two-second L1 translation of an abstract word often saves minutes of miming and lets more class time go on using English."
+    ],
+    "checklist": [
+     {
+      "text": "Point on L1 acquisition as a model / comprehensible input",
+      "marks": 2
+     },
+     {
+      "text": "Point on avoiding translation / direct association",
+      "marks": 2
+     },
+     {
+      "text": "Implication for the teacher (making meaning clear)",
+      "marks": 2
+     },
+     {
+      "text": "Implication for learners (anxiety, frustration, exposure)",
+      "marks": 2
+     },
+     {
+      "text": "Point questioning the view (limited exposure, fossilisation, role of L1)",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 2 points backed by a reason, example or source",
+      "marks": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d2",
+   "day": 2,
+   "title": "Habits, patterns and reading",
+   "note": "Exam link: Paper 2 Task 2(c), assumptions about learning. Each assumption scores up to 3: the assumption, why it helps learning, and which stage shows it.",
+   "methods": [
+    {
+     "id": "oral-method",
+     "mapId": "oral-method",
+     "title": "The Oral Method",
+     "chapter": 4,
+     "pages": "14–17",
+     "summary": [
+      "Harold Palmer (1920s) saw language learning as forming good habits, while drawing on learners' natural abilities.",
+      "Receptive first: an 'incubation' period where learners just listen to comprehensible teacher talk and respond physically (his 'imperative drill' foreshadows TPR).",
+      "Meaning can be shown four ways: direct association, translation (which Palmer, unlike the Direct Method, thought harmless), definition and context. Examples matter more than rules.",
+      "Production moves from imitation to fast drills and memorised 'conventional conversations', aiming at automatic responses. Material is graded from known to unknown; word groups (chunks) and sentence patterns are central.",
+      "Much of this is supported by later research (comprehensible input, automaticity, formulaic language, scaffolding). The weak point: an obsession with accuracy, leaving little room for errors, which are now seen as part of learning."
+     ],
+     "keyPoints": [
+      "Harold Palmer; learning as habit formation",
+      "Listening first: incubation period, imperative drill",
+      "Four ways to convey meaning incl. translation (allowed)",
+      "Imitation, then drills for automaticity; known → unknown grading",
+      "Word groups/sentence patterns; weakness: too focused on accuracy"
+     ],
+     "quiz": [
+      {
+       "id": "oral-method-q1",
+       "q": "What four ways of conveying meaning did Palmer identify?",
+       "a": "Direct association (pointing/showing), translation, definition, and context (contextualisation)."
+      },
+      {
+       "id": "oral-method-q2",
+       "q": "Name two ideas from the Oral Method that later research supports.",
+       "a": "Any two: comprehensible input before production; the form–meaning link; automaticity through practice; the value of formulaic language/chunks; scaffolding by the teacher."
+      }
+     ],
+     "cards": [
+      {
+       "id": "oral-method-c1",
+       "front": "Who is linked with the Oral Method?",
+       "back": "Harold Palmer (with Daniel Jones and A.S. Hornby, a founder of British ELT)."
+      },
+      {
+       "id": "oral-method-c2",
+       "front": "What was Palmer's 'imperative drill'?",
+       "back": "Learners listen to and physically carry out commands without speaking: an early form of TPR."
+      },
+      {
+       "id": "oral-method-c3",
+       "front": "Which later method grew out of Palmer's 'sentence patterns'?",
+       "back": "The pattern drills of the Audiolingual Method (and his word groups anticipate the Lexical Approach)."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 4, pp. 14–17"
+     }
+    },
+    {
+     "id": "reading-method",
+     "mapId": "reading-method",
+     "title": "The Reading Method",
+     "chapter": 5,
+     "pages": "18–21",
+     "summary": [
+      "A reaction against the spoken-language focus: the Coleman Report (USA, 1929) argued that with only two years of study, reading was the realistic goal.",
+      "Michael West adapted it for English in India, producing graded readers built on word-frequency counts, which led to the General Service List (1953).",
+      "Typical lesson: new words pre-taught in the target language, learners read questions, search the text silently, write answers. Intensive reading (close study) and extensive reading (lots of easy text) both feature. Little explicit grammar.",
+      "It anticipated Krashen's comprehensible input by decades. Extensive reading clearly improves reading; its effect on vocabulary is less clear unless attention is drawn to words.",
+      "Drawbacks: learners who equate knowing a language with speaking it may feel cheated. Lasting value: reading is low-stress and a good bridge from receptive to productive skills."
+     ],
+     "keyPoints": [
+      "Coleman Report 1929: reading as the realistic goal",
+      "Michael West; graded readers; word-frequency lists (General Service List)",
+      "Pre-teach vocabulary, silent reading, comprehension questions",
+      "Intensive vs extensive reading",
+      "Anticipates comprehensible input; weak for speaking"
+     ],
+     "quiz": [
+      {
+       "id": "reading-method-q1",
+       "q": "What is the difference between intensive and extensive reading?",
+       "a": "Intensive reading is close, detailed study of a short text (including its language). Extensive reading is reading large amounts of longer, easier texts for general understanding and pleasure."
+      },
+      {
+       "id": "reading-method-q2",
+       "q": "Why was frequency important in West's materials?",
+       "a": "Readers were graded by word frequency, so learners met the most useful words first; this work led to the General Service List, an early frequency list."
+      }
+     ],
+     "cards": [
+      {
+       "id": "reading-method-c1",
+       "front": "What did the Coleman Report (1929) recommend?",
+       "back": "That reading, rather than speaking, was the realistic aim for learners with only about two years of study."
+      },
+      {
+       "id": "reading-method-c2",
+       "front": "Which 1953 word list came out of Michael West's work?",
+       "back": "The General Service List."
+      },
+      {
+       "id": "reading-method-c3",
+       "front": "Which later idea did the Reading Method anticipate?",
+       "back": "Krashen's comprehensible input (about 50 years earlier)."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 5, pp. 18–21"
+     }
+    },
+    {
+     "id": "audiolingual",
+     "mapId": "audiolingual",
+     "title": "The Audiolingual Method",
+     "chapter": 6,
+     "pages": "22–25",
+     "summary": [
+      "Developed in the USA (Lado, Fries, University of Michigan) after wartime intensive language programmes; popular in the 1950s–60s.",
+      "Based on structural linguistics (language as patterns) and later behaviourism (stimulus, response, reinforcement). Learning = habit formation.",
+      "Techniques: dialogues to memorise ('mim-mem'), pattern drills such as substitution, the language laboratory, no translation (fear of L1 interference), errors avoided.",
+      "Contrastive analysis was supposed to predict difficulties from L1/L2 differences, but failed to predict many errors. Chomsky's attack on behaviourism (creativity can't come from imitation) brought it down.",
+      "Some of it survives: usage-based theory also values exposure to frequent patterns, and memorising typical examples and chunks can help fluency. Drills also return in adaptive apps."
+     ],
+     "keyPoints": [
+      "Lado and Fries; US, 1950s–60s; structural linguistics",
+      "Behaviourism: habit formation, stimulus–response–reinforcement",
+      "Dialogue memorisation and pattern drills (substitution), language lab",
+      "Avoid errors and L1; contrastive analysis predicts difficulty",
+      "Decline: Chomsky's critique; contrastive analysis failed to predict errors"
+     ],
+     "quiz": [
+      {
+       "id": "audiolingual-q1",
+       "q": "Explain how behaviourism shaped classroom practice in the Audiolingual Method.",
+       "a": "Learning was seen as habit formation through stimulus, response and reinforcement, so learners repeated and drilled patterns many times, correct answers were reinforced and errors were avoided because they might become bad habits."
+      },
+      {
+       "id": "audiolingual-q2",
+       "q": "Give two reasons the Audiolingual Method lost favour.",
+       "a": "Contrastive analysis failed to predict many learner errors (errors weren't just L1 habits); Chomsky argued that imitation can't explain how people produce new sentences; drills restricted fluency and meaningful use."
+      }
+     ],
+     "cards": [
+      {
+       "id": "audiolingual-c1",
+       "front": "What does 'mim-mem' stand for?",
+       "back": "Mimicry and memorisation (of dialogues)."
+      },
+      {
+       "id": "audiolingual-c2",
+       "front": "What is a substitution drill?",
+       "back": "A drill where learners keep a sentence pattern and replace one element in response to a cue, e.g. 'I went to the bank.' → (shop) 'I went to the shop.'"
+      },
+      {
+       "id": "audiolingual-c3",
+       "front": "What did contrastive analysis claim?",
+       "back": "That L1/L2 similarities would be easy and differences difficult, so differences could predict learners' problems."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 6, pp. 22–25"
+     }
+    }
+   ],
+   "exam": {
+    "task": "P2T2c",
+    "prompt": "A lesson for CEFR A2 learners:\nStage 1: Learners listen to a short dialogue twice.\nStage 2: They repeat each line after the teacher, as a class and then individually.\nStage 3: Substitution drill: the teacher gives a cue word and learners change one word in the sentence.\nStage 4: Learners memorise the dialogue and perform it in pairs.\n\nIdentify 4 assumptions about language learning behind this lesson. For each one, say why it might help learning and which stage shows it.",
+    "model": [
+     "1. Learners should listen before they speak (receptive before productive) – it gives them a clear model and builds understanding before production. Stage 1.",
+     "2. Accurate imitation of a model leads to good habits – repeating correct forms reduces the chance of errors becoming habits. Stage 2.",
+     "3. Grammar is learned as patterns through repetition and drilling until automatic – drilling builds automaticity, so learners can produce the pattern quickly. Stage 3.",
+     "4. Memorised chunks/dialogues are a resource for later use – they give learners ready-made, accurate language and confidence to speak. Stage 4.",
+     "(Other valid ones: errors should be avoided rather than corrected later; the teacher controls the language; spoken language comes before written.)"
+    ],
+    "checklist": [
+     {
+      "text": "Assumption 1 stated + why it helps + stage",
+      "marks": 3
+     },
+     {
+      "text": "Assumption 2 stated + why it helps + stage",
+      "marks": 3
+     },
+     {
+      "text": "Assumption 3 stated + why it helps + stage",
+      "marks": 3
+     },
+     {
+      "text": "Assumption 4 stated + why it helps + stage",
+      "marks": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d3",
+   "day": 3,
+   "title": "Bodies, texts and memory",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [
+    {
+     "id": "tpr",
+     "mapId": "tpr",
+     "title": "Total Physical Response (TPR)",
+     "chapter": 7,
+     "pages": "26–29",
+     "summary": [
+      "A tradition from Gouin's 'series method' (sequences of actions described as they're done) through Palmer's imperative drill to James Asher's TPR.",
+      "Asher took children's L1 learning as the model: lots of listening before speaking, and a close link between language and body movement.",
+      "How: the teacher gives commands and models them; learners carry them out; commands are recombined in new ways. Learners are not asked to speak until ready, then give commands to each other.",
+      "Limitation: commands can't carry much structural range. TPRS (Blaine Ray) extends it with acted-out stories and reading.",
+      "Asher's studies showed gains, but were short-term and compared with audiolingual classes. Today it is a set of techniques used inside other methods; embodied learning (movement helps memory) gives it fresh support."
+     ],
+     "keyPoints": [
+      "James Asher; roots in Gouin and Palmer",
+      "Model: children's L1 learning — listening before speaking",
+      "Teacher commands, learners act them out (imperative)",
+      "Silent period reduces anxiety; speaking comes later",
+      "Limits: commands only; useful for embodied learning, e.g. phrasal verbs"
+     ],
+     "quiz": [
+      {
+       "id": "tpr-q1",
+       "q": "Describe the basic procedure of a TPR lesson.",
+       "a": "The teacher says and models commands using known vocabulary and real objects; learners join in doing the actions; then the teacher only gives the commands; commands are recombined in new ways. Later, learners give commands to each other."
+      },
+      {
+       "id": "tpr-q2",
+       "q": "What is one strength and one limitation of TPR?",
+       "a": "Strength: low anxiety and memorable, embodied learning, good for beginners and children (and for e.g. phrasal verbs). Limitation: it relies on imperatives, so it covers a narrow range of grammar and discourse, and suits early levels best."
+      }
+     ],
+     "cards": [
+      {
+       "id": "tpr-c1",
+       "front": "Who developed TPR?",
+       "back": "James Asher (building on Gouin and Palmer)."
+      },
+      {
+       "id": "tpr-c2",
+       "front": "What is TPRS?",
+       "back": "Teaching Proficiency through Reading and Storytelling (Blaine Ray): stories are created, acted out, retold and read."
+      },
+      {
+       "id": "tpr-c3",
+       "front": "What is 'embodied learning'?",
+       "back": "The idea that cognition involves the body as well as the brain, so moving while learning can help memory."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 7, pp. 26–29"
+     }
+    },
+    {
+     "id": "explication-de-texte",
+     "mapId": "explication-de-texte",
+     "title": "Explication de Texte (text analysis)",
+     "chapter": 8,
+     "pages": "31–34",
+     "summary": [
+      "A French tradition of close text analysis with very old roots (Roman line-by-line commentary, Renaissance 'construing'), later applied to modern languages.",
+      "Robertson's 19th-century course built every unit on one sentence of a story, explaining each word's sounds, parts and grammar; the text was read aloud, translated, questioned and learned by heart.",
+      "Jacotot taught French to Flemish speakers through one novel: learners hunted for repeated words and structures and largely taught themselves.",
+      "Weak points: heavy explanation and terminology suit scholarly learners, and knowing about a rule is not the same as using it (little link between metalinguistic knowledge and communicative ability). The teacher may end up lecturing.",
+      "Value today: CLT tends to treat texts superficially (gist, skimming, scanning). Close reading for lexical, grammatical and textual features, and critical reading at higher levels, deserve more time."
+     ],
+     "keyPoints": [
+      "Close, line-by-line analysis of a text (French tradition)",
+      "Explanation of each word's form, grammar; translation; learning by heart",
+      "Jacotot: one book as a 'microcosm', learners discover patterns",
+      "Metalinguistic knowledge ≠ ability to use language",
+      "Value: close and critical reading; texts are under-exploited in CLT"
+     ],
+     "quiz": [
+      {
+       "id": "explication-de-texte-q1",
+       "q": "Why might detailed explanation of a text's grammar not lead to better speaking?",
+       "a": "Because explicit (metalinguistic) knowledge of a rule doesn't automatically become the ability to use it: research shows little correlation between knowing about language and communicative ability."
+      },
+      {
+       "id": "explication-de-texte-q2",
+       "q": "Suggest one way to use 'close reading' in a modern communicative class.",
+       "a": "E.g. after a gist task, ask learners to find collocations, tense patterns or linking devices in the text; or at higher levels, do critical reading to uncover the writer's stance or hidden assumptions."
+      }
+     ],
+     "cards": [
+      {
+       "id": "explication-de-texte-c1",
+       "front": "What did Jacotot use as the 'corpus' for teaching French?",
+       "back": "A single French novel, which learners searched for repeated words and structures."
+      },
+      {
+       "id": "explication-de-texte-c2",
+       "front": "What criticism does Thornbury make of how CLT uses texts?",
+       "back": "Texts are used only for skimming, scanning and gist, so their language features are under-exploited."
+      },
+      {
+       "id": "explication-de-texte-c3",
+       "front": "What is 'critical reading'?",
+       "back": "Reading to uncover a text's underlying ideas, stance or ideology, not just its content."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 8, pp. 31–34"
+     }
+    },
+    {
+     "id": "text-memorisation",
+     "mapId": "text-memorisation",
+     "title": "Text Memorisation",
+     "chapter": 9,
+     "pages": "35–38",
+     "summary": [
+      "Learning by heart has a long history: religious schooling, recitation, Confucian-heritage education, and audiolingual dialogue learning ('mim-mem').",
+      "It fell out of favour with behaviourism, dismissed as mindless parroting.",
+      "Ding (2007) studied three outstanding Chinese learners who memorised whole coursebook texts and later film scripts, imitating recordings (intonation too) many times. They won speaking competitions and built a large store of collocations and patterns, and a 'feel' for the language.",
+      "But rote learning alone isn't enough: unsuccessful learners memorised word lists, while successful ones also used the words in reading and speaking, and set goals.",
+      "Value: memorising short texts and dialogues gives learners a foothold and a store of chunks; learners already pick up songs and catchphrases this way."
+     ],
+     "keyPoints": [
+      "Long tradition: recitation, religious schooling, Confucian-heritage, ALM",
+      "Rejected along with behaviourism ('mindless parroting')",
+      "Ding (2007): successful Chinese learners memorised whole texts and scripts",
+      "Builds a store of chunks/patterns and a 'feel' for the language",
+      "Needs to be combined with use; word-list rote learning alone fails"
+     ],
+     "quiz": [
+      {
+       "id": "text-memorisation-q1",
+       "q": "What did Ding (2007) find about memorisation?",
+       "a": "Three very successful Chinese learners had memorised whole texts and film scripts by imitating recordings; this gave them a large store of phrases and patterns and a 'feel' for English, and helped them win speaking competitions."
+      },
+      {
+       "id": "text-memorisation-q2",
+       "q": "Why does memorisation need to be combined with other activities?",
+       "a": "Rote learning alone (e.g. of word lists) doesn't make learners successful; they also need to use the language, through reading and speaking, and to plan their learning with goals and strategies."
+      }
+     ],
+     "cards": [
+      {
+       "id": "text-memorisation-c1",
+       "front": "Why did memorisation fall out of fashion in ELT?",
+       "back": "It was linked with behaviourism and the Audiolingual Method and dismissed as mindless parroting."
+      },
+      {
+       "id": "text-memorisation-c2",
+       "front": "What do learners gain from memorising texts?",
+       "back": "A store of ready-made chunks, collocations and patterns, accurate models, and a 'feel' for the grammar."
+      },
+      {
+       "id": "text-memorisation-c3",
+       "front": "Give a modern, low-pressure way to use memorisation.",
+       "back": "E.g. learning short dialogues, poems or song lyrics and performing them, then adapting them."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 9, pp. 35–38"
+     }
+    }
+   ],
+   "exam": {
+    "task": "P2T3",
+    "prompt": "Some teachers believe that learning texts by heart and acting out commands are “old-fashioned” and have no place in a modern classroom.\n\nDiscuss this view, referring to TPR, Text Memorisation and close text analysis. Consider learners, levels and contexts.\n\nMake 5 points. Back at least 2 with a reason, an example or a source.",
+    "model": [
+     "1. TPR uses movement to make meaning clear and memorable; embodied learning research suggests movement helps memory, so it is not just a children's game (e.g. teaching phrasal verbs like 'pick up' / 'put down').",
+     "2. A silent period with physical responses reduces anxiety for beginners, so TPR can be a gentle start in a modern class.",
+     "3. Memorising short texts builds a store of chunks and accurate models; Ding (2007) found successful Chinese learners memorised whole texts and scripts.",
+     "4. But memorisation alone isn't enough: learners must also use the language, and it may not be welcomed where there is no tradition of it – so short dialogues, songs or poems may suit better.",
+     "5. Close analysis of texts helps learners notice grammar, lexis and discourse features that CLT's gist tasks skip, but explaining terminology doesn't automatically improve use, and it suits analytical, higher-level learners more.",
+     "Depth example: with teenage learners, a short song memorised and then adapted with their own words combines memorisation with creative use."
+    ],
+    "checklist": [
+     {
+      "text": "Point on TPR (meaning, memory, embodied learning)",
+      "marks": 2
+     },
+     {
+      "text": "Point on anxiety / suitability for levels or ages",
+      "marks": 2
+     },
+     {
+      "text": "Point on value of memorisation (chunks, models, Ding)",
+      "marks": 2
+     },
+     {
+      "text": "Point on limits of memorisation (needs use, cultural fit)",
+      "marks": 2
+     },
+     {
+      "text": "Point on close text analysis (noticing vs knowing-about)",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 2 points backed by a reason, example or source",
+      "marks": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d4",
+   "day": 4,
+   "title": "Words, texts and the first language",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [
+    {
+     "id": "grammar-translation",
+     "mapId": "grammar-translation",
+     "title": "Grammar-Translation",
+     "chapter": 10,
+     "pages": "39–42",
+     "summary": [
+      "Not the first method, and not inherently wrong. Designed in the early 19th century (the 'Prussian Method') for schoolchildren, borrowing from the study of Latin and Greek.",
+      "Its innovation was the use of single sentences (to control grammar) rather than whole texts, which led to some famously odd example sentences.",
+      "Typical lesson: a rule explained in the L1, a bilingual word list, sentences translated into and out of the target language. Focus on writing, accuracy and memorising rules; teacher-fronted.",
+      "It aimed at reading literature, so judging it on spoken fluency is unfair, though it gives learners no fluency practice. Cook argues it suits less proficient or overworked teachers because it 'teaches itself'.",
+      "Legacy: the grammar syllabus survived; translation was banned but used secretly. Translation is useful for conveying meaning and checking understanding, and brain research suggests bilinguals' languages share space."
+     ],
+     "keyPoints": [
+      "19th century, for schoolchildren; based on classical languages",
+      "Rules explained in L1; bilingual vocabulary lists",
+      "Translating sentences into and out of the L2",
+      "Written language and accuracy, not speaking",
+      "Translation now being re-evaluated (Cook); grammar syllabus survived"
+     ],
+     "quiz": [
+      {
+       "id": "grammar-translation-q1",
+       "q": "Describe a typical Grammar-Translation lesson.",
+       "a": "A grammar rule is presented and explained in the L1, followed by a bilingual vocabulary list and sentences to translate from and into the target language; later, longer passages are translated. The focus is on accurate writing."
+      },
+      {
+       "id": "grammar-translation-q2",
+       "q": "Give two possible uses of translation in a modern classroom.",
+       "a": "Any two: conveying the meaning of a new word or structure quickly; checking understanding; comparing how L1 and L2 express the same idea; reinforcing grammar and vocabulary."
+      }
+     ],
+     "cards": [
+      {
+       "id": "grammar-translation-c1",
+       "front": "Why is Grammar-Translation sometimes called a 'method without a methodology'?",
+       "back": "Because it is mainly a sequence of rules, word lists and translation with little attention to how learners actually learn or interact."
+      },
+      {
+       "id": "grammar-translation-c2",
+       "front": "What was the original aim of Grammar-Translation?",
+       "back": "Reading and appreciating literature in the foreign language (literacy), not speaking."
+      },
+      {
+       "id": "grammar-translation-c3",
+       "front": "Why does Guy Cook think Grammar-Translation has lasted?",
+       "back": "It 'teaches itself': it suits teachers who are not fully proficient or who are overworked."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 10, pp. 39–42"
+     }
+    },
+    {
+     "id": "lexical-approach",
+     "mapId": "lexical-approach",
+     "title": "The Lexical Approach",
+     "chapter": 11,
+     "pages": "43–46",
+     "summary": [
+      "Michael Lewis (1993): language is 'grammaticalised lexis, not lexicalised grammar'. Vocabulary, especially multi-word chunks, comes first; grammar fine-tunes meaning.",
+      "Corpus linguistics supports this: Sinclair showed meanings are tied to patterns; Firth: you know a word by the company it keeps.",
+      "The COBUILD course (Willis & Willis) used frequency data: book 1 covered the 700 most frequent words and their patterns.",
+      "Lewis offered little classroom method beyond Observe – Hypothesise – Experiment, noticing collocations and fixed/semi-fixed expressions, and comparing with L1. Lindstromberg & Boers: notice chunks, learn selected ones with memory techniques, review them.",
+      "It is rarely used on its own but has influenced materials. A large store of chunks helps fluency and natural-sounding speech. Weakness: a theory of language but not of learning (usage-based theory now fills that gap)."
+     ],
+     "keyPoints": [
+      "Michael Lewis (1993); 'grammaticalised lexis, not lexicalised grammar'",
+      "Chunks: collocations, fixed and semi-fixed expressions",
+      "Corpus/frequency data (Sinclair, COBUILD, Willis)",
+      "Observe – Hypothesise – Experiment; noticing chunks",
+      "Weakness: no clear theory of learning; few new classroom procedures"
+     ],
+     "quiz": [
+      {
+       "id": "lexical-approach-q1",
+       "q": "What did Lewis mean by 'grammaticalised lexis, not lexicalised grammar'?",
+       "a": "That language is mostly made of words and multi-word chunks, with grammar adjusting them, rather than grammar structures into which words are slotted. So teaching should start with lexis."
+      },
+      {
+       "id": "lexical-approach-q2",
+       "q": "Give two classroom activities consistent with the Lexical Approach.",
+       "a": "Any two: noticing and highlighting collocations or chunks in a text; recording chunks in a notebook by topic; checking chunks in a dictionary or corpus; comparing chunks with L1 equivalents; reviewing and recycling selected chunks."
+      }
+     ],
+     "cards": [
+      {
+       "id": "lexical-approach-c1",
+       "front": "Define 'collocation' and give an example.",
+       "back": "Words that frequently occur together, e.g. 'make a decision', 'heavy rain'."
+      },
+      {
+       "id": "lexical-approach-c2",
+       "front": "What are the three stages in Lewis's learning cycle?",
+       "back": "Observe – Hypothesise – Experiment."
+      },
+      {
+       "id": "lexical-approach-c3",
+       "front": "Why do chunks help fluency?",
+       "back": "Ready-made chunks are retrieved whole, saving processing time, and make speech sound more natural (idiomatic)."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 11, pp. 43–46"
+     }
+    },
+    {
+     "id": "text-based",
+     "mapId": "text-based",
+     "title": "Text-based Instruction (genre-based)",
+     "chapter": 12,
+     "pages": "47–50",
+     "summary": [
+      "Language always happens as text: a text can be one word (NO PARKING) or a novel, spoken or written. This contrasts with methods that take the sentence as the basic unit.",
+      "Rooted in Halliday's systemic functional linguistics (SFL): language is shaped by what it has to do. Text types are called genres (e.g. a job interview, a recount, a report).",
+      "An Australian approach from literacy teaching: a syllabus of genres, with explicit teaching of each genre's structure and language and its social purpose. Opposed to leaving it to chance in 'process writing'.",
+      "Derewianka's teaching cycle: 1 Modelling (study a model text: purpose, stages, language), 2 Joint construction (class writes one together), 3 Independent construction (drafting, revising, publishing).",
+      "Strengths: meets learners' real social needs, helps them join a discourse community; good for ESP. Weaknesses: can be dry, written-biased and heavy on terminology."
+     ],
+     "keyPoints": [
+      "Text (not sentence) as the basic unit",
+      "Halliday's systemic functional linguistics; genres with social purposes",
+      "Australia; explicit teaching of genre structure and language",
+      "Cycle: modelling → joint construction → independent construction",
+      "Good for ESP/literacy; risk of dry, written, terminology-heavy teaching"
+     ],
+     "quiz": [
+      {
+       "id": "text-based-q1",
+       "q": "Describe the three stages of the genre-based teaching cycle.",
+       "a": "1 Modelling: learners analyse a model text of the genre: its purpose, stages and key language. 2 Joint construction: the class, guided by the teacher, writes a new text together. 3 Independent construction: learners draft, revise and publish their own text."
+      },
+      {
+       "id": "text-based-q2",
+       "q": "What is a 'genre' in text-based instruction? Give an example.",
+       "a": "A type of text with a recognisable social purpose, typical stages and typical language, e.g. a recount of an excursion, a job application letter, a news report."
+      }
+     ],
+     "cards": [
+      {
+       "id": "text-based-c1",
+       "front": "Which linguist's theory underpins text-based instruction?",
+       "back": "M.A.K. Halliday (systemic functional linguistics)."
+      },
+      {
+       "id": "text-based-c2",
+       "front": "Where was genre-based teaching developed?",
+       "back": "In Australia, from literacy teaching for L1 children and adult migrants."
+      },
+      {
+       "id": "text-based-c3",
+       "front": "What does 'macrostructure' mean in genre analysis?",
+       "back": "The overall organisation of a text into stages."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 12, pp. 47–50"
+     }
+    },
+    {
+     "id": "comparative-method",
+     "mapId": "comparative-method",
+     "title": "The Comparative Method",
+     "chapter": 13,
+     "pages": "51–54",
+     "summary": [
+      "The L2 learner's mind is not a blank slate: the second language is seen through the windows the first language has opened.",
+      "Contrastive analysis (mid-20th century) predicted that L1/L2 differences cause difficulty, but fell out of favour when all learners were found to go through similar stages (e.g. 'I no eat fish') whatever their L1. Today 'transfer' (positive or negative) is preferred to 'interference'.",
+      "The Prague School focused on how forms function in each language, and developed a 'dual-language' method: learners study already-translated texts to notice functional similarities and differences, with some two-way translation.",
+      "Translanguaging pedagogy (García & Kleifgen) uses the home language as a scaffold: spotting cognates, writing bilingual identity texts, pairing learners with the same L1.",
+      "Evidence is limited but positive (contrastive metalinguistic input), and learners translate in their heads anyway. Challenges: the teacher needs the learners' L1, and mixed-L1 classes; teachers trained in Direct Method thinking must see the L1 as an asset."
+     ],
+     "keyPoints": [
+      "L1 as an asset, not an obstacle",
+      "Contrastive analysis → transfer (positive and negative), not just interference",
+      "Prague School: compare how forms function; already-translated texts",
+      "Translanguaging: cognates, bilingual identity texts, same-L1 pairs",
+      "Limits: teacher needs learners' L1; mixed-L1 classes"
+     ],
+     "quiz": [
+      {
+       "id": "comparative-method-q1",
+       "q": "Why did contrastive analysis fall into disrepute?",
+       "a": "Learners from many different L1s were found to make the same errors and pass through the same stages (e.g. 'I no eat fish'), so L1 differences could not predict all errors."
+      },
+      {
+       "id": "comparative-method-q2",
+       "q": "Give two translanguaging activities.",
+       "a": "Any two: identifying cognates (e.g. 'taxi'); writing bilingual 'identity texts' that mix the learner's languages; pairing learners who share an L1 so the stronger can support the weaker; comparing original and translated texts."
+      }
+     ],
+     "cards": [
+      {
+       "id": "comparative-method-c1",
+       "front": "What is 'transfer' in SLA?",
+       "back": "The influence of the L1 on the L2, which can help (positive transfer) or cause errors (negative transfer)."
+      },
+      {
+       "id": "comparative-method-c2",
+       "front": "Define 'cognate' and give an example.",
+       "back": "A word with the same origin and a similar form and meaning in two languages, e.g. English 'hospital' / Spanish 'hospital'."
+      },
+      {
+       "id": "comparative-method-c3",
+       "front": "What is 'code-switching'?",
+       "back": "Moving from one language to another within a conversation or lesson."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 13, pp. 51–54"
+     }
+    }
+   ],
+   "exam": {
+    "task": "P2T3",
+    "prompt": "Explain how Grammar-Translation, the Lexical Approach, Text-based Instruction and the Comparative Method each answer this question: “What should the basic unit of a language course be?”\n\nThen say which view you find most useful for a context you know, and why.\n\nMake 5 points. Back at least 2 with a reason, an example or a source.",
+    "model": [
+     "1. Grammar-Translation: the unit is the grammar rule, practised in single sentences translated in and out of the L1.",
+     "2. Lexical Approach: the unit is the word and especially the multi-word chunk (collocations, fixed and semi-fixed expressions); grammar fine-tunes meaning (Lewis).",
+     "3. Text-based Instruction: the unit is the whole text or genre with its social purpose, stages and typical language (Halliday, Derewianka's cycle).",
+     "4. Comparative Method: no single unit, but the L1 is part of the starting point; learners compare how forms function in L1 and L2, using translated texts.",
+     "5. Personal view with reason, e.g. for adult business learners, genres such as emails and meetings give clear, needs-based units, and chunks within each genre can be taught lexically.",
+     "Depth: refer to evidence or context, e.g. corpus findings on chunks, or learners translating in their heads anyway (Scheffler 2012)."
+    ],
+    "checklist": [
+     {
+      "text": "Grammar-Translation's unit (rule, sentence, translation)",
+      "marks": 2
+     },
+     {
+      "text": "Lexical Approach's unit (chunks, collocations)",
+      "marks": 2
+     },
+     {
+      "text": "Text-based unit (genre/text with purpose)",
+      "marks": 2
+     },
+     {
+      "text": "Comparative Method (L1 comparison, transfer)",
+      "marks": 2
+     },
+     {
+      "text": "Own view applied to a named context",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 2 points backed by a reason, example or source",
+      "marks": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d5",
+   "day": 5,
+   "title": "Situations, communication and tasks",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [
+    {
+     "id": "situational",
+     "mapId": "situational",
+     "title": "The Situational Approach",
+     "chapter": 14,
+     "pages": "56–59",
+     "summary": [
+      "Malinowski's anthropology showed language depends on its 'context of situation'. Billows (1961) wanted lessons built from situations in concentric circles from the classroom outwards.",
+      "'Situation' proved too loose for a syllabus (a phrase-book effect), so it survived mainly in survival and ESP courses and in the Audio-visual Method.",
+      "It was absorbed into grammar courses: Alexander's 'structurally controlled situational teaching' (New Concept English) and O'Neill's English in Situations, where the situation is simply a context for presenting grammar.",
+      "Procedure: learners work out the rule inductively from a situation (e.g. a former bank robber → 'used to'), then a substitution table and controlled practice, starting with imitation drills.",
+      "The 'generative situation' became the first P of PPP, supported by skill-learning theory (declarative → procedural knowledge). But it is rigid and contrived, close to Audiolingualism. Today, situated learning (Lave & Wenger) and corpora suggest putting real situations back at the centre."
+     ],
+     "keyPoints": [
+      "Malinowski: 'context of situation'; Billows",
+      "Alexander and O'Neill: situation as a context for presenting grammar",
+      "Inductive: learners work out rules from a 'generative situation'",
+      "Became the 'Presentation' stage of PPP; skill-learning theory",
+      "Criticism: rigid, contrived contexts; accuracy-focused"
+     ],
+     "quiz": [
+      {
+       "id": "situational-q1",
+       "q": "What is a 'generative situation'? Give an example.",
+       "a": "A context that naturally produces many examples of the target structure, e.g. a story about a retired bank robber that generates 'He used to rob banks / drive a big car…'"
+      },
+      {
+       "id": "situational-q2",
+       "q": "How does skill-learning theory support PPP?",
+       "a": "It claims declarative knowledge (knowing that a rule exists) becomes procedural knowledge (knowing how to use it automatically) through practice; PPP moves from presentation to practice to production."
+      }
+     ],
+     "cards": [
+      {
+       "id": "situational-c1",
+       "front": "What does PPP stand for?",
+       "back": "Presentation, Practice, Production."
+      },
+      {
+       "id": "situational-c2",
+       "front": "What is the difference between declarative and procedural knowledge?",
+       "back": "Declarative = knowing that (facts, rules); procedural = knowing how (being able to do it automatically)."
+      },
+      {
+       "id": "situational-c3",
+       "front": "What is inductive grammar teaching?",
+       "back": "Learners work out the rule themselves from examples, rather than being given the rule first (deductive)."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 14, pp. 56–59"
+     }
+    },
+    {
+     "id": "clt",
+     "mapId": "clt",
+     "title": "Communicative Language Teaching (CLT)",
+     "chapter": 15,
+     "pages": "60–63",
+     "summary": [
+      "Dell Hymes's 'communicative competence' (1966/1972): knowing when, where, with whom and how to speak, not just grammar. This became CLT's big idea.",
+      "The Council of Europe project (from 1971) led to syllabuses of functions and notions (e.g. requesting, narrating). Wilkins: what people want to do with language matters more than the system itself.",
+      "Teaching: pair and group work with equal chances to speak; the teacher as counsellor and facilitator; fluency over accuracy; learning by communicating.",
+      "In practice the 'strong' fluency-first version gave way to a 'weak' version: PPP with more production activities (info-gaps, role plays, discussions). This weak version became the global default.",
+      "Critics: may not suit cultures that prize accuracy and knowledge, and favours teachers who are themselves highly proficient. Lasting legacy: the communicative activity (a genuine exchange of meaning, with any language), though research shows a focus on form is also needed."
+     ],
+     "keyPoints": [
+      "Hymes: communicative competence",
+      "Council of Europe; functional-notional syllabus; Wilkins",
+      "Pair/group work; teacher as facilitator; fluency at least as important as accuracy",
+      "Strong vs weak CLT; weak = PPP + communicative activities",
+      "Criticisms: cultural fit, teacher proficiency, need for focus on form"
+     ],
+     "quiz": [
+      {
+       "id": "clt-q1",
+       "q": "Explain the difference between 'strong' and 'weak' versions of CLT.",
+       "a": "Strong CLT: learners acquire language by communicating ('use it to learn it'); fluency-first, with feedback after. Weak CLT: language is taught first (often through PPP) and then practised in communicative activities ('learn it to use it')."
+      },
+      {
+       "id": "clt-q2",
+       "q": "What is a 'communicative activity'? Give an example.",
+       "a": "An activity with a genuine exchange of meaning where learners can use any language they have, not one pre-set structure, e.g. an information-gap task in which partners complete a timetable using details only the other has."
+      }
+     ],
+     "cards": [
+      {
+       "id": "clt-c1",
+       "front": "What is communicative competence (Hymes)?",
+       "back": "Knowing how to use language appropriately: when to speak, what about, with whom, where and in what manner, not just grammatical knowledge."
+      },
+      {
+       "id": "clt-c2",
+       "front": "What is a functional-notional syllabus?",
+       "back": "A syllabus organised by functions (e.g. requesting, apologising) and notions (e.g. time, quantity) instead of grammar structures."
+      },
+      {
+       "id": "clt-c3",
+       "front": "Give two criticisms of CLT.",
+       "back": "It may not suit cultures that value accuracy and theoretical knowledge; it favours highly proficient teachers; without focus on form, accuracy may suffer."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 15, pp. 60–63"
+     }
+    },
+    {
+     "id": "tbl",
+     "mapId": "tbl",
+     "title": "Task-based Language Teaching (TBLT)",
+     "chapter": 16,
+     "pages": "64–67",
+     "summary": [
+      "Prabhu's Bangalore Project (1979–84) replaced a grammar syllabus with a syllabus of tasks. A task: language used for a communicative purpose to achieve an outcome (Willis).",
+      "It follows 'strong' CLT: involve learners in solving communication problems and learning will follow. It rejects a pre-selected syllabus and PPP.",
+      "SLA support: learners' 'built-in syllabus' resists teaching order; negotiating meaning during tasks may drive acquisition. But immersion shows that without some focus on form, development can stop (fossilisation). Long added a reactive focus on form: 'students lead, the teacher follows'.",
+      "A gap-fill is not a task; describing pictures to find differences is. Jane Willis's cycle: pre-task, task, report, then language focus. Sequencing tasks by the grammar they need is only 'task-supported'.",
+      "Strong research support (learners as limited-capacity processors) but harder to apply: syllabus design, unpredictable outcomes, managing group work. Works best with small groups with predictable needs. Can lead to a negotiated 'process syllabus'."
+     ],
+     "keyPoints": [
+      "Prabhu, Bangalore Project; syllabus of tasks",
+      "Task = meaning-focused, communicative purpose, outcome",
+      "Long: reactive focus on form; 'students lead, the teacher follows'",
+      "Willis framework: pre-task → task → report → language focus",
+      "Challenges: sequencing, unpredictability, classroom management"
+     ],
+     "quiz": [
+      {
+       "id": "tbl-q1",
+       "q": "Is a gap-fill exercise a 'task'? Explain using a definition.",
+       "a": "No. A task is an activity where the focus is on meaning and language is used for a communicative purpose to reach an outcome. A gap-fill focuses on form and has no communicative outcome. Finding differences between two pictures by describing them is a task."
+      },
+      {
+       "id": "tbl-q2",
+       "q": "Why did Long add 'focus on form' to TBLT?",
+       "a": "Evidence from immersion showed that communication alone can lead to fossilised (stabilised) grammar. Focus on form, given reactively when problems arise during tasks, draws attention to language features without returning to a grammar syllabus."
+      }
+     ],
+     "cards": [
+      {
+       "id": "tbl-c1",
+       "front": "What was the Bangalore Project?",
+       "back": "A 1979–84 project in Indian schools, led by N.S. Prabhu, teaching English through a syllabus of tasks instead of grammar."
+      },
+      {
+       "id": "tbl-c2",
+       "front": "What is the difference between task-based and task-supported teaching?",
+       "back": "Task-based: tasks are the syllabus. Task-supported: tasks are used to practise grammar chosen in advance."
+      },
+      {
+       "id": "tbl-c3",
+       "front": "What is a 'process syllabus'?",
+       "back": "A syllabus negotiated with learners as their needs and interests emerge, not fixed in advance."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 16, pp. 64–67"
+     }
+    }
+   ],
+   "exam": {
+    "task": "P2T3",
+    "prompt": "Compare a PPP lesson with a task-based lesson (e.g. Willis's framework).\n\nDiscuss what each assumes about how learners learn, and what each means for the teacher's role. Say which you would choose for a group you know, and why.\n\nMake 5 points. Back at least 2 with a reason, an example or a source.",
+    "model": [
+     "1. PPP assumes accuracy comes first and leads to fluency: declarative knowledge of a rule becomes procedural through controlled practice (skill-learning theory).",
+     "2. TBLT assumes fluency comes first and accuracy follows; learning is driven by the need to communicate and by negotiating meaning during tasks (Willis, Prabhu).",
+     "3. In PPP the teacher selects and presents the language in advance and controls practice; in TBLT the teacher sets up the task, monitors and gives a reactive focus on form afterwards ('students lead, the teacher follows').",
+     "4. Evidence: SLA research suggests learners' built-in syllabus resists the order of a grammar syllabus, which weakens PPP's logic; but tasks without any focus on form risk fossilisation.",
+     "5. Practical issues: PPP is predictable and easy to plan and test; TBLT outcomes are less predictable and need confident classroom management.",
+     "Depth example: with a monolingual exam class used to teacher-fronted lessons, I might start with task-supported lessons and move gradually towards task-based ones."
+    ],
+    "checklist": [
+     {
+      "text": "PPP's assumption about learning (accuracy → fluency, skill learning)",
+      "marks": 2
+     },
+     {
+      "text": "TBLT's assumption about learning (fluency → accuracy, need to communicate)",
+      "marks": 2
+     },
+     {
+      "text": "Teacher role in each",
+      "marks": 2
+     },
+     {
+      "text": "Point using SLA evidence (built-in syllabus, focus on form)",
+      "marks": 2
+     },
+     {
+      "text": "Practical point and/or own choice for a named group",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 2 points backed by a reason, example or source",
+      "marks": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d6",
+   "day": 6,
+   "title": "Goals, wholes, content and conversation",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [
+    {
+     "id": "competency-based",
+     "mapId": "competency-based",
+     "title": "Competency-based Teaching",
+     "chapter": 17,
+     "pages": "68–71",
+     "summary": [
+      "Goals are defined as behaviours: what learners can do, not what they know (van Ek's Threshold Level).",
+      "Courses start from an analysis of skills needed for a job, study or travel. These 'competencies' become the outcomes of teaching and testing, often written as can-do statements (e.g. the CEFR; Pearson's GSE has over 1,800).",
+      "It says little about how learning happens. A skills approach models a behaviour (e.g. writing a short personal letter) and practises it until automatic.",
+      "Critics: narrow, utilitarian goals; breaking language into small modules hides the whole picture; it links to education as business and to constant testing ('tests should follow the curriculum, not replace it').",
+      "Value: needs analysis is central to ESP. All language knowledge is partial (Heyworth), so negotiated, partial competencies suit a plurilingual, mobile world, as long as testing doesn't take over."
+     ],
+     "keyPoints": [
+      "Outcomes defined as behaviours / can-do statements (van Ek, CEFR)",
+      "Starts from needs analysis of real-world skills",
+      "Silent on learning processes; risk of atomistic PPP teaching",
+      "Criticisms: narrow goals, commodified learning, too much testing",
+      "Value: ESP needs analysis; partial competence is legitimate"
+     ],
+     "quiz": [
+      {
+       "id": "competency-based-q1",
+       "q": "What is a can-do statement? Give an example.",
+       "a": "A description of what a learner can do with the language at a level, e.g. CEFR A2 writing: 'I can write short, simple notes and messages about matters of immediate need.'"
+      },
+      {
+       "id": "competency-based-q2",
+       "q": "Give two criticisms of competency-based teaching.",
+       "a": "Any two: goals are narrow and utilitarian, giving few transferable skills; breaking language into small units distorts it (can't see the forest for the trees); it encourages a business view of education and constant testing."
+      }
+     ],
+     "cards": [
+      {
+       "id": "competency-based-c1",
+       "front": "What is a needs analysis?",
+       "back": "Finding out what learners need to do with the language (and their lacks and wants) so course aims, materials and methods can be designed around it."
+      },
+      {
+       "id": "competency-based-c2",
+       "front": "What does the CEFR stand for?",
+       "back": "Common European Framework of Reference for Languages."
+      },
+      {
+       "id": "competency-based-c3",
+       "front": "What did Heyworth argue about language knowledge?",
+       "back": "All language knowledge is partial; learners don't need the whole language, so objectives can be negotiated."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 17, pp. 68–71"
+     }
+    },
+    {
+     "id": "whole-language",
+     "mapId": "whole-language",
+     "title": "Whole Language Learning",
+     "chapter": 18,
+     "pages": "72–75",
+     "summary": [
+      "Gathers one side of several debates: acquisition, process, fluency and whole texts (rather than learning, product, accuracy and bits).",
+      "Freinet (1920s France) rejected textbooks and exams; his pupils printed their own school magazine. Learning goes from the whole to the parts, not the other way round.",
+      "In L1 literacy it opposes phonics with a 'top-down' approach: guessing words from context, being read to, reading with help. Principles (Freeman & Freeman): whole to part; all four skills together; learner-centred; social learning; the 'whole person'.",
+      "In L2 classes, like task- and text-based teaching, the cycle starts with a task or text; language points come later, only as needed. Nelson's writing workshops: choose topics, freewrite, revise in groups, edit for publication; help given 'at the point of need'.",
+      "Evidence: motivation surged in Nelson's workshops; Krashen's free voluntary reading improves many areas. But research supports some focus on form, so Cazden's 'whole language plus' adds brief 'instructional detours' (just-in-time teaching)."
+     ],
+     "keyPoints": [
+      "Whole to part (vs parts to whole); Freinet's printing press",
+      "Top-down reading vs phonics; all four skills together",
+      "Learner-centred, social, 'whole person' (humanistic)",
+      "Process writing; help 'at the point of need' (Nelson)",
+      "'Whole language plus': instructional detours to focus on form (Cazden)"
+     ],
+     "quiz": [
+      {
+       "id": "whole-language-q1",
+       "q": "What does 'whole to part' mean? Contrast it with 'parts to whole'.",
+       "a": "Learners first engage with complete, meaningful texts or tasks and only later focus on specific language parts as needed. 'Parts to whole' teaches components (sounds, words, rules) first and builds up to full texts."
+      },
+      {
+       "id": "whole-language-q2",
+       "q": "What is Cazden's 'whole language plus'?",
+       "a": "A compromise: the main focus stays on meaningful reading and writing, with short 'instructional detours' to focus on specific language features when learners need them."
+      }
+     ],
+     "cards": [
+      {
+       "id": "whole-language-c1",
+       "front": "Who was Célestin Freinet?",
+       "back": "A French teacher (1920s) whose pupils produced their own materials on a school printing press, rejecting textbook-led teaching."
+      },
+      {
+       "id": "whole-language-c2",
+       "front": "What is 'free voluntary reading'?",
+       "back": "Krashen's term for reading what you choose, for pleasure, with no tests; linked to gains in comprehension, vocabulary, spelling and grammar."
+      },
+      {
+       "id": "whole-language-c3",
+       "front": "What is a 'process' approach to writing?",
+       "back": "Writing through stages (generating ideas, drafting, feedback, revising, editing), often collaboratively, rather than focusing only on the final product."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 18, pp. 72–75"
+     }
+    },
+    {
+     "id": "cbi-clil",
+     "mapId": "cbi-clil",
+     "title": "Content-based Instruction (CBI / CLIL)",
+     "chapter": 19,
+     "pages": "76–79",
+     "summary": [
+      "Immersion applied to school: subjects are taught through the target language. It began with Canadian French immersion (parents' meeting near Montreal, 1963; first class 1965).",
+      "Related labels: CBI (US), CLIL – content and language integrated learning (Europe), EMI – English-medium instruction (mainly universities).",
+      "The syllabus is organised around content, not grammar. Canadian immersion paid little attention to the language code; CLIL gives balanced attention (Lyster's 'counterbalanced approach'): pre-teaching vocabulary and grammar, explicit correction.",
+      "Good CBI teachers grade their language, use the L1 when needed, use visuals, scaffold with questions, give clear feedback and assess both content and language.",
+      "Results: Canadian learners gained fluency and comprehension without harm to their other subjects, though not native-like accuracy. Conditions were favourable (strong L1 support, fluent teachers). CBI gives learners something real to read, write and talk about."
+     ],
+     "keyPoints": [
+      "Canadian immersion (1960s); CBI, CLIL, EMI",
+      "Syllabus organised around content, not grammar",
+      "Shift from content only to content + code (Lyster: counterbalanced)",
+      "Teacher skills: grading language, visuals, scaffolding, feedback",
+      "Good fluency results; less accuracy; depends on context and teachers"
+     ],
+     "quiz": [
+      {
+       "id": "cbi-clil-q1",
+       "q": "What do the acronyms CLIL and EMI stand for?",
+       "a": "CLIL: Content and Language Integrated Learning. EMI: English-Medium Instruction."
+      },
+      {
+       "id": "cbi-clil-q2",
+       "q": "Why were the Canadian immersion results 'exceptional'?",
+       "a": "The learners' L1 (English) was strongly supported at home and in the community, and the teachers were fluent in French. Many CLIL contexts, and immigrant children, don't have these advantages."
+      }
+     ],
+     "cards": [
+      {
+       "id": "cbi-clil-c1",
+       "front": "What is Lyster's 'counterbalanced approach'?",
+       "back": "Balancing attention between content and language form (the 'code') in content-based teaching."
+      },
+      {
+       "id": "cbi-clil-c2",
+       "front": "What did Canadian immersion learners lack, and why?",
+       "back": "Native-like accuracy, attributed to too little explicit instruction and corrective feedback."
+      },
+      {
+       "id": "cbi-clil-c3",
+       "front": "What problem of language teaching does CBI solve, according to Thornbury?",
+       "back": "That language teaching has no real content of its own; CBI gives learners something to read, write and talk about."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 19, pp. 76–79"
+     }
+    },
+    {
+     "id": "dogme",
+     "mapId": "dogme",
+     "title": "Dogme ELT / Teaching Unplugged",
+     "chapter": 20,
+     "pages": "80–83",
+     "summary": [
+      "Inspired by the Dogme 95 film-makers' 'vows'. Thornbury (2000) argued ELT was drowning in materials and technology, while coursebooks fixated on grammar rather than learners' own meanings.",
+      "Principles: learning is social and dialogic; knowledge is co-constructed; content comes from the 'people in the room'; language emerges; the teacher scaffolds and directs attention to emergent language; the learner's voice is valid content.",
+      "Three precepts (Meddings & Thornbury 2009): conversation-driven, materials-light, focused on emergent language.",
+      "A minimalist form of TBLT: a negotiated process syllabus, fluency first, reactive focus on form at the point of need. Typical sequence: discussion on a learner topic → teacher extracts useful language → recycled in a writing task. Can be whole courses or 'Dogme moments'.",
+      "Under-researched. Critics: suits small motivated groups; needs skilled, proficient teachers; less preparation for formal or written registers; learners may stay within existing competence. Supporters cite sociocultural theory. Many teachers find it liberating, and it makes a good experimental-practice lesson."
+     ],
+     "keyPoints": [
+      "Inspired by Dogme 95 film 'vows'; Thornbury 2000",
+      "Conversation-driven, materials-light, emergent language",
+      "Content from the 'people in the room'; learner voice",
+      "Reactive focus on form; process syllabus; fluency first",
+      "Criticisms: small motivated groups, skilled teachers, weak on formal/written registers"
+     ],
+     "quiz": [
+      {
+       "id": "dogme-q1",
+       "q": "Name the three core precepts of Dogme ELT.",
+       "a": "Conversation-driven; materials-light; a focus on emergent language."
+      },
+      {
+       "id": "dogme-q2",
+       "q": "Describe a typical Dogme teaching sequence.",
+       "a": "A class discussion on a topic a learner has brought or prepared; the teacher picks out useful language that emerges (e.g. on the board, with feedback); this language is then recycled, e.g. in a follow-up writing task."
+      }
+     ],
+     "cards": [
+      {
+       "id": "dogme-c1",
+       "front": "What is 'emergent language'?",
+       "back": "Language that comes up naturally from learners' talk during the lesson, which the teacher then works on."
+      },
+      {
+       "id": "dogme-c2",
+       "front": "What is a 'Dogme moment'?",
+       "back": "A brief, unplanned detour in a lesson to exploit a learning opportunity from something a learner says."
+      },
+      {
+       "id": "dogme-c3",
+       "front": "Which learning theory do Dogme supporters cite?",
+       "back": "Sociocultural theory: learning through collaborative activity scaffolded by a more knowledgeable other."
+      }
+     ],
+     "goDeeper": {
+      "book": "Thornbury, 30 Language Teaching Methods",
+      "look": "chapter 20, pp. 80–83"
+     }
+    }
+   ],
+   "exam": {
+    "task": "P2T3",
+    "prompt": "A school director wants to drop the coursebook. Teachers are asked to choose between Competency-based Teaching, Content-based Instruction (CLIL), Whole Language Learning and Dogme.\n\nDiscuss the implications of these options for learners and teachers in a context you know.\n\nMake 5 points. Back at least 2 with a reason, an example or a source.",
+    "model": [
+     "1. Competency-based: clear can-do goals from a needs analysis give learners and the school measurable outcomes, but risk narrow goals and too much testing.",
+     "2. CLIL: learners get real content to talk about and lots of exposure, but teachers need strong language and subject skills, and attention to the language code (Lyster) must be planned.",
+     "3. Whole Language: learners work with whole texts and tasks, and language help comes at the point of need, which motivates; but some focus on form ('whole language plus') is still needed.",
+     "4. Dogme: materials-light and conversation-driven, building on learners' own topics, but it needs experienced, proficient teachers and suits small, motivated groups.",
+     "5. Without a coursebook, the school needs another source of structure (a can-do list, a genre or topic syllabus, a record of emergent language) and support for less experienced teachers.",
+     "Depth example: in a context I know, mixed-level adult evening classes might suit Dogme moments within a competency framework, rather than a full Dogme course."
+    ],
+    "checklist": [
+     {
+      "text": "Competency-based implication",
+      "marks": 2
+     },
+     {
+      "text": "CLIL/CBI implication",
+      "marks": 2
+     },
+     {
+      "text": "Whole Language implication",
+      "marks": 2
+     },
+     {
+      "text": "Dogme implication",
+      "marks": 2
+     },
+     {
+      "text": "Point on structure/teacher support without a coursebook",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 2 points backed by a reason, example or source",
+      "marks": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "w1d7",
+   "day": 7,
+   "title": "Bringing the week together",
+   "note": "Exam link: Paper 2 Task 3 (teaching discussion). Full task = 40 marks: 2 per valid point (up to 30) + 10 for depth (reasons, examples, experience, sources).",
+   "methods": [],
+   "mixed": true,
+   "quiz": [
+    {
+     "id": "w1d7-q1",
+     "q": "Which method used Q&A routines and real objects and banned translation, and spread through commercial schools from 1878?",
+     "a": "The Direct Method (Berlitz)."
+    },
+    {
+     "id": "w1d7-q2",
+     "q": "Which method grew from the Coleman Report (1929) and graded readers?",
+     "a": "The Reading Method (Michael West)."
+    },
+    {
+     "id": "w1d7-q3",
+     "q": "Which two theories underpinned the Audiolingual Method?",
+     "a": "Structural linguistics and behaviourism (habit formation)."
+    },
+    {
+     "id": "w1d7-q4",
+     "q": "Name the three stages of the genre-based teaching cycle.",
+     "a": "Modelling, joint construction, independent construction."
+    },
+    {
+     "id": "w1d7-q5",
+     "q": "Which method takes the L1 as an asset and compares how forms function in two languages?",
+     "a": "The Comparative Method (Prague School; today linked with translanguaging)."
+    },
+    {
+     "id": "w1d7-q6",
+     "q": "What did Lewis mean by 'grammaticalised lexis'?",
+     "a": "Language is mostly made of words and chunks, with grammar fine-tuning them; lexis comes first."
+    },
+    {
+     "id": "w1d7-q7",
+     "q": "What is the difference between strong and weak CLT?",
+     "a": "Strong: learn by communicating (use it to learn it). Weak: learn the language, then use it in communicative activities (learn it to use it), often PPP plus production."
+    },
+    {
+     "id": "w1d7-q8",
+     "q": "Define a task (TBLT) and give one example that is a task and one that isn't.",
+     "a": "An activity focused on meaning, using language for a communicative purpose to reach an outcome. Task: spot the difference by describing pictures. Not a task: a grammar gap-fill."
+    },
+    {
+     "id": "w1d7-q9",
+     "q": "What is focus on form, and why did Long add it to TBLT?",
+     "a": "Brief attention to language features, usually reactively when problems arise during meaning-focused work. Added because communication alone can lead to fossilisation."
+    },
+    {
+     "id": "w1d7-q10",
+     "q": "Which method uses can-do statements as course outcomes?",
+     "a": "Competency-based Teaching (e.g. CEFR descriptors)."
+    },
+    {
+     "id": "w1d7-q11",
+     "q": "What are Lyster's 'counterbalanced approach' and the context it belongs to?",
+     "a": "Balancing attention to content and to language form; content-based instruction / CLIL."
+    },
+    {
+     "id": "w1d7-q12",
+     "q": "Name the three precepts of Dogme ELT.",
+     "a": "Conversation-driven, materials-light, focused on emergent language."
+    },
+    {
+     "id": "w1d7-q13",
+     "q": "Which method did Asher develop, and what did he take as his model?",
+     "a": "Total Physical Response; children's L1 learning (listening first, linked to movement)."
+    },
+    {
+     "id": "w1d7-q14",
+     "q": "What is 'immersion plus'?",
+     "a": "Exposure to the language plus a push for accuracy and some attention to form."
+    }
+   ],
+   "teachback": "Pick the method you found hardest this week. Explain it to a newly qualified teacher in 3 sentences: what it believes, what a lesson looks like, and one strength or weakness.",
+   "exam": {
+    "task": "P2T3",
+    "prompt": "Thornbury describes the history of methods as a history of opposites: learning vs acquisition, accuracy vs fluency, parts vs wholes, L1 banned vs L1 as a resource.\n\nChoose two of these pairs. For each, explain the two positions, name methods on each side, and say where you stand as a teacher and why.\n\nAim for 8 points. Back at least 3 with a reason, an example from your teaching or a source.",
+    "model": [
+     "Learning vs acquisition: conscious study of rules (Grammar-Translation, explication de texte) vs natural picking-up through input (Natural Approach, immersion). Krashen's distinction; research now suggests explicit knowledge can support implicit learning, e.g. through noticing.",
+     "Accuracy vs fluency: accuracy first (Audiolingual, Situational/PPP) vs fluency first (strong CLT, TBLT, Dogme). Willis: out of fluency comes accuracy. A middle path: focus on form within meaning-focused work (Long, Cazden).",
+     "Parts vs wholes: building up from components (phonics, grammar syllabus, competencies broken into units) vs starting from whole texts and tasks (Whole Language, text-based, TBLT). Auerbach: too many parts and learners can't see the forest for the trees.",
+     "L1 banned vs resource: Direct Method and Audiolingual avoided the L1 (interference); Oral Method, Comparative Method and translanguaging use it (transfer, cognates, translation to check meaning). Learners translate in their heads anyway.",
+     "Own position with context and reason for each pair.",
+     "Depth: name specific researchers (Krashen, Long, Willis, Lewis, Cook, Lyster), and link to a class you have taught."
+    ],
+    "checklist": [
+     {
+      "text": "Pair 1: both positions explained",
+      "marks": 2
+     },
+     {
+      "text": "Pair 1: methods named on each side",
+      "marks": 2
+     },
+     {
+      "text": "Pair 1: own position with reason",
+      "marks": 2
+     },
+     {
+      "text": "Pair 2: both positions explained",
+      "marks": 2
+     },
+     {
+      "text": "Pair 2: methods named on each side",
+      "marks": 2
+     },
+     {
+      "text": "Pair 2: own position with reason",
+      "marks": 2
+     },
+     {
+      "text": "Research or source cited accurately",
+      "marks": 2
+     },
+     {
+      "text": "Depth: at least 3 points backed by experience, example or source",
+      "marks": 4
+     }
+    ]
+   }
+  }
+ ]
+}

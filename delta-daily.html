@@ -4,139 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f1f0f7">
+<meta name="theme-color" content="#f6efe4">
 <title>Delta Daily</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{--ink:#1d1b2e;--muted:#4c4a63;--soft:#6d6a86;--glass:rgba(255,255,255,.52);--edge:rgba(255,255,255,.85);
---accent:#5b45c4;--accent-ink:#3f2f96;--accent-soft:#ece8fb;--good:#2c7a5f;--good-soft:#e1f3eb;--warn:#a8426a;--warn-soft:#f9e7ef;--line:rgba(91,69,196,.18)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.6 Inter,system-ui,-apple-system,sans-serif;
-background:linear-gradient(160deg,#f7f6fb,#e9e7f3 60%,#f3eef6);background-color:#f1f0f7;background-attachment:fixed;overflow-x:hidden}
-.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.75}
-.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 26%,#fff 0 5%,rgba(255,255,255,0) 14%),radial-gradient(circle at 35% 32%,var(--a),var(--b) 58%,var(--c));
-box-shadow:-34px 44px 60px rgba(90,80,140,.18);animation:float 18s ease-in-out infinite}
-.o1{width:min(34vw,300px);aspect-ratio:1;right:-8%;top:6%;--a:#7be3d4;--b:#a98ae0;--c:#e7a4d9}
-.o2{width:min(22vw,180px);aspect-ratio:1;left:-6%;top:42%;--a:#ffd6a8;--b:#e9a5d6;--c:#b9b0f0;animation-duration:14s;animation-delay:-5s}
-.o3{width:min(24vw,200px);aspect-ratio:1;right:-4%;bottom:4%;--a:#ffe2b0;--b:#e7a0d4;--c:#9fd8e8;animation-duration:16s;animation-delay:-9s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,-28px) scale(1.04)}}
-main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(56px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:#2a2745;margin:0}
-h1{font-size:clamp(38px,9vw,54px);line-height:1.05;letter-spacing:.02em}
-h2{font-size:27px;line-height:1.2;margin-bottom:8px}
-h3{font-size:21px;line-height:1.25;margin-bottom:6px}
-p{margin:0 0 10px}p:last-child{margin-bottom:0}
-ul,ol{margin:0;padding-left:22px}li{margin:4px 0}
-a{color:var(--accent-ink)}
-.panel{background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(90,80,140,.1)}
-.panel+.panel,.panel+.stack,.stack+.panel{margin-top:14px}
-.stack>*+*{margin-top:14px}
-.muted{color:var(--muted)}.small{font-size:15px}.tiny{font-size:13px;color:var(--soft)}
-.center{text-align:center}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.row.end{justify-content:flex-end}.row.between{justify-content:space-between}.row.mid{justify-content:center}
-.btn{appearance:none;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,system-ui,sans-serif;
-min-height:46px;padding:11px 22px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .15s,transform .1s}
-.btn:hover{background:rgba(255,255,255,.75)}.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:var(--accent-ink)}
-.btn.quiet{background:transparent;border-color:transparent;color:var(--accent-ink);padding:11px 12px}
-.btn.danger{color:var(--warn)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn.wide{width:100%}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
-.nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.badge{display:inline-block;font:500 12.5px/1 Inter,sans-serif;letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
-.badge.plain{background:rgba(255,255,255,.7);color:var(--muted)}
-.badge.good{background:var(--good-soft);color:var(--good)}.badge.warn{background:var(--warn-soft);color:var(--warn)}
-.prompt{font-size:17.5px}.prompt strong{background:linear-gradient(transparent 60%,#e5dcff 60%);font-weight:600}
-textarea,input[type=text]{width:100%;font:400 16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.8);
-border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
-textarea{min-height:150px}
-textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-label.field{display:block;font-weight:500;font-size:15px;margin:14px 0 6px}
-.yours{white-space:pre-wrap;background:rgba(255,255,255,.65);border-radius:14px;padding:12px 14px;border:1px dashed var(--line);font-size:16px}
-.yours.empty{color:var(--soft);font-style:italic}
-.model li{margin:6px 0}
-.note{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:12px 0;font-size:15.5px}
-.note.tip{border-color:#d9a54a}
-.deeper{font-size:15px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.deeper b{color:var(--ink);font-weight:500}
-.checks{list-style:none;padding:0;margin:8px 0 0}
-.checks li{margin:0}
-.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.55);margin-top:6px;border:1px solid transparent}
-.checks label:hover{border-color:var(--line)}
-.checks input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
-.checks .t{flex:1}.checks .m{flex:none;font-size:13px;color:var(--soft);padding-top:3px;white-space:nowrap}
-.score{font:600 26px "Cormorant Garamond",serif;color:var(--accent-ink)}
-.progress{height:4px;border-radius:4px;background:rgba(91,69,196,.12);overflow:hidden;margin:8px 0 16px}
-.progress i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .4s}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
-.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;color:var(--soft);background:rgba(255,255,255,.55);border:1px solid var(--edge)}
-.dot.done{background:#d9d1f7;color:var(--accent-ink)}
-.dot.now{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(91,69,196,.15)}
-.plan{list-style:none;padding:0;margin:6px 0 0}
-.plan li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);margin:0}
-.plan li:first-child{border-top:0}
-.plan .k{flex:none;width:86px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding-top:3px}
-.result{display:block;padding:12px 14px;border-radius:14px;margin:12px 0}
-.result.good{background:var(--good-soft);color:var(--good)}.result.warn{background:var(--warn-soft);color:var(--warn)}
-.result b{color:var(--ink)}
-/* Spot it */
-.spot{font-size:17.5px;line-height:2;background:rgba(255,255,255,.7);border-radius:16px;padding:14px 16px;border:1px solid var(--edge)}
-.tok{cursor:pointer;border-radius:5px;padding:2px 1px;-webkit-tap-highlight-color:transparent;transition:background .12s}
-.tok:hover{background:rgba(91,69,196,.08)}
-.tok.picked{background:#e2d9ff;box-shadow:inset 0 -2px 0 var(--accent)}
-.spot.checked .tok{cursor:default}
-.tok.hit-strength{background:var(--good-soft);box-shadow:inset 0 -2px 0 var(--good)}
-.tok.hit-weakness{background:var(--warn-soft);box-shadow:inset 0 -2px 0 var(--warn)}
-.tok.hit-feature{background:#e2d9ff;box-shadow:inset 0 -2px 0 var(--accent)}
-.tok.miss{outline:2px dashed #b9add9;outline-offset:1px;background:transparent}
-.tok.extra{background:#ececf2;box-shadow:none}
-.tlist{list-style:none;padding:0;margin:8px 0 0}
-.tlist li{padding:12px 0;border-top:1px solid var(--line);margin:0}
-.tlist q{font-style:italic}
-.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13.5px;color:var(--muted);margin-top:10px}
-.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c);outline:var(--o,none);outline-offset:1px}
-/* Mock */
-.timer{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;display:flex;justify-content:center;margin-bottom:12px}
-.timer span{background:rgba(255,255,255,.85);border:1px solid var(--edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 18px;border-radius:999px;font:500 15px Inter,sans-serif;box-shadow:0 6px 24px rgba(90,80,140,.12)}
-.timer span.over{color:var(--warn)}
-.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
-.qn{font-weight:600;color:var(--accent-ink);margin-right:6px}
-/* Loading */
-.loading{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
-.breath{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,0) 22%),radial-gradient(circle at 40% 38%,#cfc3f5,#a98ae0 55%,#e7a4d9);
-box-shadow:0 20px 50px rgba(90,80,140,.25);animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.86);opacity:.85}50%{transform:scale(1.06);opacity:1}}
-.fade{animation:fadein .5s ease both}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-details.entry{background:rgba(255,255,255,.55);border-radius:16px;margin-top:10px;border:1px solid var(--edge)}
-details.entry summary{cursor:pointer;padding:14px 16px;list-style:none}
-details.entry summary::-webkit-details-marker{display:none}
-details.entry summary::after{content:"+";float:right;color:var(--soft);font-size:20px;line-height:1}
-details.entry[open] summary::after{content:"–"}
-details.entry .body{padding:0 16px 14px}
-.part{padding:12px 0;border-top:1px solid var(--line)}
-.part .yours{font-size:15px;margin-top:6px}
-.banner{background:#fff6e6;border:1px solid #f0dcb4;color:#6a4d12;border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:14px}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.stat div{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 6px}
-.stat b{display:block;font:600 28px/1.1 "Cormorant Garamond",serif;color:var(--accent-ink)}
-.stat span{font-size:13px;color:var(--muted)}
-.confirm{background:var(--warn-soft);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
-@media (max-width:420px){body{font-size:16.5px}.panel{padding:18px 16px;border-radius:20px}.plan .k{width:72px}.btn{padding:11px 18px}}
-@media (prefers-reduced-motion:reduce){.orb,.breath,.fade{animation:none}}
-</style>
+<link rel="stylesheet" href="delta-daily.css?v=2">
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
@@ -153,6 +28,98 @@ details.entry .body{padding:0 16px 14px}
   var REVIEW_MAX = 8;          // most review items in one session, to keep sessions near 15 minutes
   var NEW_MINUTES_MAX = 10;   // a second new item is added only if both fit in this many minutes
   var LOADING_MS = 1600;      // how long the calm loading screen stays at least
+
+  /* ---------- Today's slogan and colour ----------
+     Both are picked from today's date, so they stay the same all day and change tomorrow.
+     To add a slogan, add a line to SLOGANS. To change a colour, edit COLOURS. */
+  var SLOGANS = [
+    'Take a breath. You have time.',
+    'A little, often, adds up to a lot.',
+    'Small steps still move you forward.',
+    'Today, just show up. That is enough.',
+    'Curiosity first, marks later.',
+    'Every term you learn is yours to keep.',
+    'Slow and steady makes it stick.',
+    'Mistakes are where the learning lives.',
+    'You already know more than you did last week.',
+    'Fifteen calm minutes beat an anxious hour.',
+    'Be as patient with yourself as you are with your learners.',
+    'Understanding grows quietly.',
+    'One idea at a time.',
+    'Notice, name, explain. That is the whole job.',
+    'Good teachers keep learning. Here you are.',
+    'Write it in your own words and it becomes yours.',
+    'Rest is part of studying too.',
+    'Gentle progress is still progress.',
+    'Start where you are.',
+    'Each answer you write is practice for the real thing.',
+    'Being unsure is the start of knowing.',
+    'Read the question twice. Answer it once, clearly.',
+    'Today is a fresh page.',
+    'Learning is a long walk, not a race.',
+    'Your experience in the classroom counts. Use it.',
+    'Clear beats clever.',
+    'Precise words, simple examples.',
+    'Keep going. Kindly.',
+    'You are building something that lasts.',
+    'There is no wrong day to begin again.',
+    'Think like a learner, write like an examiner.',
+    'Wrong answers come back so you can get them right.',
+    'A quiet mind remembers more.',
+    'Light the lamp, open the book, begin.',
+    'Little by little, the picture fills in.',
+    'Trust the process. It is working.',
+    'Explain it simply and you truly know it.',
+    'One cup of tea, one session, one step.',
+    'What you practise, you grow.',
+    'Today counts, however small it feels.',
+    'Let the examples do the explaining.',
+    'Knowledge settles while you sleep.',
+    'Sharpen the pencil. Begin.',
+    'Form, meaning, use. Breathe. Repeat.',
+    'Be proud of turning up.',
+    'You do not have to know it all today.',
+    'Questions are a good sign.',
+    'Every learner error tells a story.',
+    'The more you notice, the more you see.',
+    'Calm study, clear thinking.',
+    'Steady hands, steady progress.',
+    'A good answer starts with a good question.',
+    'Your future learners will thank you.',
+    'Small, regular, kind. That is the method.',
+    'Some days are slow. Slow is fine.',
+    'Make a cup of something warm and begin.',
+    'Read, write, check, smile.',
+    'The page is patient. So can you be.',
+    'Bit by bit, it becomes second nature.',
+    'Well done for being here.'
+  ];
+  // Warm paper accents, one per day of the week cycle. Each keeps white text readable on buttons.
+  var COLOURS = [
+    { name: 'terracotta', accent: '#a9553a', ink: '#86402a', soft: '#f5e2d6', feature: '#f1d6c4', highlight: '#f6dcc6' },
+    { name: 'sage',       accent: '#4c7056', ink: '#385541', soft: '#e1ebe1', feature: '#d3e3d4', highlight: '#d9e8d6' },
+    { name: 'plum',       accent: '#8a4a6b', ink: '#6c3753', soft: '#f2e2eb', feature: '#ead2df', highlight: '#efd8e4' },
+    { name: 'ochre',      accent: '#8c5f14', ink: '#6e4a0e', soft: '#f5e8cf', feature: '#efdcb5', highlight: '#f5e0b4' },
+    { name: 'teal',       accent: '#2f6b6f', ink: '#235255', soft: '#dceceb', feature: '#cbe2e1', highlight: '#d2e8e6' },
+    { name: 'rose',       accent: '#a3485a', ink: '#823745', soft: '#f6e1e4', feature: '#f0d0d6', highlight: '#f4d6db' },
+    { name: 'dusk blue',  accent: '#4d5f82', ink: '#3b4966', soft: '#e3e7f0', feature: '#d3dae8', highlight: '#d9dfec' }
+  ];
+  function dayNumber() {
+    var d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  function todaysSlogan() {
+    return SLOGANS[(dayNumber() * 37) % SLOGANS.length];
+  }
+  (function applyTodaysColour() {
+    try {
+      var c = COLOURS[dayNumber() % COLOURS.length], r = document.documentElement.style;
+      r.setProperty('--accent', c.accent); r.setProperty('--accent-ink', c.ink); r.setProperty('--accent-soft', c.soft);
+      r.setProperty('--feature', c.feature); r.setProperty('--highlight', c.highlight);
+      document.documentElement.setAttribute('data-colour', c.name);
+    } catch (e) { /* keep the default terracotta */ }
+  })();
+
 
   var D = { items: [], spotit: [], teachback: [], mocks: [] };
   var S = null;               // saved state
@@ -560,10 +527,8 @@ details.entry .body{padding:0 16px 14px}
 
   /* ---------- Views ---------- */
   function viewLoading() {
-    var lines = ['Take a breath.', 'One small step today.', 'Settle in. No rush.', 'A little, often.'];
-    var line = lines[Math.floor(Math.random() * lines.length)];
     app.innerHTML = '<div class="loading"><div class="breath" aria-hidden="true"></div><div><h1>Delta Daily</h1>' +
-      '<p class="muted" style="margin-top:8px">' + esc(line) + '</p></div></div>';
+      '<p class="slogan">' + esc(todaysSlogan()) + '</p></div></div>';
   }
 
   function cycleDots(slot, doneUpTo) {
@@ -581,7 +546,8 @@ details.entry .body{padding:0 16px 14px}
     var si = cur ? { n: cur.n, cycle: cur.cycle, slot: cur.slot } : slotInfo();
     var plan = cur || buildPlan();
     var h = '<header class="center" style="padding:14px 0 6px"><h1>Delta Daily</h1>' +
-      '<p class="muted" style="margin-top:6px">Cycle ' + si.cycle + ' · Session ' + si.slot + ' of ' + CYCLE + '</p>' +
+      '<p class="slogan">' + esc(todaysSlogan()) + '</p>' +
+      '<p class="muted small" style="margin-top:10px">Cycle ' + si.cycle + ' · Session ' + si.slot + ' of ' + CYCLE + '</p>' +
       cycleDots(si.slot) + '</header>';
 
     h += '<section class="panel" style="margin-top:12px"><h2>' + (cur ? 'Session in progress' : 'Today') + '</h2>';
@@ -731,9 +697,9 @@ details.entry .body{padding:0 16px 14px}
       return h;
     }
     var found = spotFound(sp, st);
-    h += '<div class="legend"><span style="--c:var(--good-soft);--o:2px solid var(--good)">Strength found</span><span style="--c:var(--warn-soft);--o:2px solid var(--warn)">Weakness found</span>' +
-      '<span style="--c:#e2d9ff;--o:2px solid var(--accent)">Feature found</span><span style="--c:transparent;--o:2px dashed #b9add9">Missed</span><span style="--c:#ececf2">Not in the key</span></div>';
-    h += '<div class="result good" style="background:var(--accent-soft);color:var(--accent-ink)">You found <b>' + found.length + ' of ' + sp.targets.length + '</b> points in the key.</div>';
+    h += '<div class="legend"><span class="lg-strength">Strength found</span><span class="lg-weakness">Weakness found</span>' +
+      '<span class="lg-feature">Feature found</span><span class="lg-miss">Missed</span><span class="lg-extra">Not in the key</span></div>';
+    h += '<div class="result info">You found <b>' + found.length + ' of ' + sp.targets.length + '</b> points in the key.</div>';
     if (picked.some(function (k) { return k.indexOf('t:') !== 0; })) h += '<p class="small muted">Grey words aren\'t in the key. Some may still be defensible: ask yourself whether you could justify them to an examiner.</p>';
     h += '</section><section class="panel"><h3>The key</h3><ul class="tlist">' + sp.targets.map(function (t) {
       var f = found.indexOf(t) >= 0, cls = t.kind === 'strength' ? 'good' : t.kind === 'weakness' ? 'warn' : '';

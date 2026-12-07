@@ -1,0 +1,458 @@
+[
+  {
+    "id": "spot-b1-email",
+    "batch": 1,
+    "examTask": "P1T4",
+    "kind": "learner-text",
+    "title": "A weekend in Vung Tau",
+    "minutes": 5,
+    "context": "An email written by a CEFR B1 learner to a friend, describing last weekend. Areas: accuracy of grammar, accuracy of lexis.",
+    "instruction": "Tap the parts of the text that show a key strength or weakness in the areas listed. Then compare with the examiner-style answer.",
+    "segments": [
+      "Hi Lan,\nThanks for your email. Last weekend I ",
+      {
+        "text": "have went",
+        "target": "t1"
+      },
+      " to Vung Tau with my family. We ",
+      {
+        "text": "stayed",
+        "target": "t2"
+      },
+      " in a small hotel near the beach and the weather was really nice. On Saturday we ",
+      {
+        "text": "did a lot of swimming",
+        "target": "t3"
+      },
+      " and in the evening we ate some delicious seafood. My brother ",
+      {
+        "text": "made a big mistake",
+        "target": "t5"
+      },
+      ": he ",
+      {
+        "text": "forgot his camera at home",
+        "target": "t6"
+      },
+      ", so we have no photos! On Sunday I felt tired, so I stayed in the hotel and read a book. It was a really ",
+      {
+        "text": "funny",
+        "target": "t4"
+      },
+      " weekend! I'm ",
+      {
+        "text": "looking forward to see",
+        "target": "t7"
+      },
+      " you next week.\nLove,\nMinh"
+    ],
+    "targets": [
+      {
+        "id": "t1",
+        "kind": "weakness",
+        "area": "Accuracy of grammar",
+        "note": "Mixes the present perfect auxiliary with the past simple form. A finished time (last weekend) needs the past simple: I went."
+      },
+      {
+        "id": "t2",
+        "kind": "strength",
+        "area": "Accuracy of grammar",
+        "note": "Good control of the past simple for a sequence of finished events (stayed, ate, felt, read), including irregular forms."
+      },
+      {
+        "id": "t3",
+        "kind": "strength",
+        "area": "Accuracy of lexis",
+        "note": "Natural use of do + -ing for an activity."
+      },
+      {
+        "id": "t4",
+        "kind": "weakness",
+        "area": "Accuracy of lexis",
+        "note": "Confuses funny (making you laugh) with fun (enjoyable): a really fun weekend."
+      },
+      {
+        "id": "t5",
+        "kind": "strength",
+        "area": "Accuracy of lexis",
+        "note": "Accurate collocation make a mistake (a common error is *do a mistake)."
+      },
+      {
+        "id": "t6",
+        "kind": "weakness",
+        "area": "Accuracy of lexis",
+        "note": "Confuses forget and leave: with a place, English uses leave (he left his camera at home)."
+      },
+      {
+        "id": "t7",
+        "kind": "weakness",
+        "area": "Accuracy of grammar",
+        "note": "To is a preposition here, so it needs -ing: looking forward to seeing."
+      }
+    ],
+    "examinerAnswer": [
+      "Strength – Accuracy of grammar – controls the past simple for a sequence of finished events, including irregular verbs – 'We stayed in a small hotel'",
+      "Weakness – Accuracy of grammar – incorrect past form: present perfect auxiliary with a past simple verb after a finished time – 'Last weekend I have went'",
+      "Strength – Accuracy of lexis – accurate common collocation – 'made a big mistake'",
+      "Weakness – Accuracy of lexis – confuses forget/leave with a place – 'forgot his camera at home'",
+      "Note: in the exam only the first four points are marked, so choose the four with the most impact for a CEFR B1 writer."
+    ],
+    "goDeeper": {
+      "book": "Swan & Smith, Learner English",
+      "look": "typical grammar and vocabulary errors (introduction)"
+    }
+  },
+  {
+    "id": "spot-b1-library-leaflet",
+    "batch": 1,
+    "examTask": "P1T5",
+    "kind": "authentic-style-text",
+    "title": "Library leaflet: genre features",
+    "minutes": 5,
+    "context": "A short leaflet advertising a local library (written for Delta Daily in the style of a real leaflet).",
+    "instruction": "Tap features that are typical of this genre (a promotional leaflet). Only one layout feature counts in the exam. Then compare with the examiner-style answer.",
+    "segments": [
+      {
+        "text": "JOIN YOUR LOCAL LIBRARY",
+        "target": "f1"
+      },
+      ", ",
+      {
+        "text": "IT'S FREE!",
+        "target": "f2"
+      },
+      "\n",
+      {
+        "text": "Looking for something to read? Need a quiet place to study?",
+        "target": "f3"
+      },
+      " Riverside Library ",
+      {
+        "text": "has it all",
+        "target": "f4"
+      },
+      ".\n",
+      {
+        "text": "• Over 20,000 books, magazines and DVDs\n• Free Wi-Fi and computers",
+        "target": "f5"
+      },
+      "\n• Children's story time every Saturday at 10 a.m.\nJoining is easy. ",
+      {
+        "text": "Just bring",
+        "target": "f6"
+      },
+      " a photo ID and proof of address, and ",
+      {
+        "text": "we'll do the rest",
+        "target": "f7"
+      },
+      ".\nOpening hours: ",
+      {
+        "text": "Mon–Fri 9 a.m.–7 p.m.",
+        "target": "f8"
+      },
+      " | Sat 9 a.m.–1 p.m.\n",
+      {
+        "text": "Visit us today",
+        "target": "f9"
+      },
+      " at 14 Bridge Street."
+    ],
+    "targets": [
+      {
+        "id": "f1",
+        "kind": "feature",
+        "area": "Direct address / layout",
+        "note": "Direct address to the reader with your; the headline in capitals is also a layout feature."
+      },
+      {
+        "id": "f2",
+        "kind": "feature",
+        "area": "Persuasive language",
+        "note": "Short exclamation stressing a benefit (free) to attract attention."
+      },
+      {
+        "id": "f3",
+        "kind": "feature",
+        "area": "Ellipsis / questions",
+        "note": "Questions addressed to the reader, with ellipsis of subject and auxiliary (Are you looking…? Do you need…?), giving a conversational tone."
+      },
+      {
+        "id": "f4",
+        "kind": "feature",
+        "area": "Persuasive language",
+        "note": "Informal, positive evaluative phrase."
+      },
+      {
+        "id": "f5",
+        "kind": "feature",
+        "area": "Layout / noun phrases",
+        "note": "Bullet points listing services as noun phrases without verbs."
+      },
+      {
+        "id": "f6",
+        "kind": "feature",
+        "area": "Imperatives",
+        "note": "Imperative softened with just, telling the reader what to do (also Join, Visit)."
+      },
+      {
+        "id": "f7",
+        "kind": "feature",
+        "area": "Personalisation",
+        "note": "We for the organisation and you for the reader create a friendly relationship."
+      },
+      {
+        "id": "f8",
+        "kind": "feature",
+        "area": "Abbreviations",
+        "note": "Abbreviations save space for practical information."
+      },
+      {
+        "id": "f9",
+        "kind": "feature",
+        "area": "Imperatives",
+        "note": "Imperative as a call to action at the end of the leaflet."
+      }
+    ],
+    "examinerAnswer": [
+      "1. Imperatives to tell the reader what to do – 'Visit us today'",
+      "2. Direct address to the reader – 'JOIN YOUR LOCAL LIBRARY'",
+      "3. Ellipsis in questions for a conversational tone – 'Need a quiet place to study?'",
+      "4. Abbreviations for practical information – 'Mon–Fri'",
+      "5. Layout: bullet points listing services – '• Free Wi-Fi and computers'",
+      "Also acceptable: positive evaluative language ('has it all'); we/you to personalise ('we'll do the rest'). Give one example per feature, quoted from the text, not a line number."
+    ],
+    "goDeeper": {
+      "book": "McCarthy, Discourse Analysis for Language Teachers",
+      "look": "written discourse and genre"
+    }
+  },
+  {
+    "id": "spot-b2-sapa-transcript",
+    "batch": 2,
+    "examTask": "P1T4",
+    "kind": "learner-text",
+    "title": "A memorable trip (spoken)",
+    "minutes": 5,
+    "context": "A transcript of a CEFR B2 learner answering 'Tell me about a memorable trip.' Areas: range of grammar, accuracy of grammar, cohesion.",
+    "instruction": "Tap the parts of the transcript that show a key strength or weakness in the areas listed. Then compare with the examiner-style answer.",
+    "segments": [
+      "Well, ",
+      {
+        "text": "the most memorable trip I've ever had",
+        "target": "s1"
+      },
+      " was when I went to Sapa, er, about three years ago. ",
+      {
+        "text": "I'd never seen mountains like that before",
+        "target": "s2"
+      },
+      ", so it was quite amazing. ",
+      {
+        "text": "We used to wake up",
+        "target": "s3"
+      },
+      " very early because we wanted to see the sunrise. Er, ",
+      {
+        "text": "the people there is",
+        "target": "s4"
+      },
+      " very friendly, and they invited us to their house for dinner. ",
+      {
+        "text": "Anyway, the problem was",
+        "target": "s5"
+      },
+      " that it was raining all the time, so… so ",
+      {
+        "text": "we can't go",
+        "target": "s6"
+      },
+      " trekking as much as we planned. ",
+      {
+        "text": "But actually",
+        "target": "s7"
+      },
+      ", ",
+      {
+        "text": "if I had more time, I would go back",
+        "target": "s8"
+      },
+      " there again."
+    ],
+    "targets": [
+      {
+        "id": "s1",
+        "kind": "strength",
+        "area": "Range of grammar",
+        "note": "Superlative with a present perfect relative clause and ever: a complex noun phrase used accurately."
+      },
+      {
+        "id": "s2",
+        "kind": "strength",
+        "area": "Range of grammar",
+        "note": "Past perfect for an experience before the past time of the story, used accurately."
+      },
+      {
+        "id": "s3",
+        "kind": "weakness",
+        "area": "Accuracy of grammar",
+        "note": "Used to suggests a habit over a long period; for a short trip, the past simple or would is needed (We woke up / We'd wake up)."
+      },
+      {
+        "id": "s4",
+        "kind": "weakness",
+        "area": "Accuracy of grammar",
+        "note": "Subject–verb agreement: people is plural, so it needs are (or were)."
+      },
+      {
+        "id": "s5",
+        "kind": "strength",
+        "area": "Cohesion",
+        "note": "Discourse marker anyway to shift topic and move the narrative on, typical of speech."
+      },
+      {
+        "id": "s6",
+        "kind": "weakness",
+        "area": "Accuracy of grammar",
+        "note": "Present modal in a past narrative: couldn't go."
+      },
+      {
+        "id": "s7",
+        "kind": "strength",
+        "area": "Cohesion",
+        "note": "But actually signals contrast and the speaker's stance."
+      },
+      {
+        "id": "s8",
+        "kind": "strength",
+        "area": "Range of grammar",
+        "note": "Second conditional for a hypothetical present situation, formed accurately."
+      }
+    ],
+    "examinerAnswer": [
+      "Strength – Range of grammar – accurate past perfect to describe an earlier experience – 'I'd never seen mountains like that before'",
+      "Weakness – Accuracy of grammar – subject–verb agreement with the plural noun people – 'the people there is very friendly'",
+      "Strength – Cohesion – discourse markers to manage the spoken narrative and shift topic – 'Anyway, the problem was'",
+      "Weakness – Accuracy of grammar – present modal instead of past in a narrative – 'we can't go trekking'",
+      "Note: 'used to' for a short trip is a more advanced point a strong answer could choose instead. Each grammar point counts as a separate feature."
+    ],
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "used to and would for past habits"
+    }
+  },
+  {
+    "id": "spot-b2-dialogue-features",
+    "batch": 2,
+    "examTask": "P1T3",
+    "kind": "teaching-material",
+    "title": "Model dialogue: planning a weekend",
+    "minutes": 5,
+    "context": "A model dialogue from a speaking lesson for CEFR B1 learners, who will then plan a weekend away in pairs (written for Delta Daily in coursebook style).",
+    "instruction": "Tap the phrases that show key language features learners need for this task, and decide which feature each shows. Then compare with the examiner-style answer.",
+    "segments": [
+      "A: So, ",
+      {
+        "text": "where shall we go",
+        "target": "d1"
+      },
+      " this weekend?\nB: ",
+      {
+        "text": "How about Da Lat?",
+        "target": "d2"
+      },
+      " It's ",
+      {
+        "text": "cooler than Saigon",
+        "target": "d3"
+      },
+      ".\nA: ",
+      {
+        "text": "Hmm, I'm not sure.",
+        "target": "d4"
+      },
+      " It's a long way by bus.\nB: ",
+      {
+        "text": "We could fly.",
+        "target": "d5"
+      },
+      " It's only an hour.\nA: OK, ",
+      {
+        "text": "that sounds good",
+        "target": "d6"
+      },
+      ". ",
+      {
+        "text": "I'll check the prices",
+        "target": "d7"
+      },
+      " tonight.\nB: Great. And ",
+      {
+        "text": "I'm going to ask Mai",
+        "target": "d8"
+      },
+      " if she wants to come."
+    ],
+    "targets": [
+      {
+        "id": "d1",
+        "kind": "feature",
+        "area": "Function: asking for suggestions",
+        "note": "Shall we…? to invite suggestions."
+      },
+      {
+        "id": "d2",
+        "kind": "feature",
+        "area": "Function: making suggestions",
+        "note": "How about + noun phrase."
+      },
+      {
+        "id": "d3",
+        "kind": "feature",
+        "area": "Grammar: comparatives",
+        "note": "Comparative adjective + than to justify a choice."
+      },
+      {
+        "id": "d4",
+        "kind": "feature",
+        "area": "Discourse: softening disagreement",
+        "note": "Hedged response (Hmm, I'm not sure) instead of a direct no."
+      },
+      {
+        "id": "d5",
+        "kind": "feature",
+        "area": "Function: making suggestions",
+        "note": "Could for a tentative suggestion."
+      },
+      {
+        "id": "d6",
+        "kind": "feature",
+        "area": "Function: agreeing",
+        "note": "Accepting a suggestion."
+      },
+      {
+        "id": "d7",
+        "kind": "feature",
+        "area": "Grammar: future forms",
+        "note": "Will for a decision or offer made at the moment of speaking."
+      },
+      {
+        "id": "d8",
+        "kind": "feature",
+        "area": "Grammar: future forms",
+        "note": "Going to for an intention already decided."
+      }
+    ],
+    "examinerAnswer": [
+      "1. Feature: making and responding to suggestions – Example: How about Da Lat?",
+      "2. Feature: future forms: will for decisions made while speaking and going to for intentions – Example: I'll check the prices tonight.",
+      "3. Feature: comparatives to justify choices – Example: It's cooler than Saigon.",
+      "4. Feature: softening disagreement – Example: Hmm, I'm not sure. It's a long way by bus.",
+      "Note: will and going to together count as one feature (future forms), just as several past forms count as one in the 2015 report."
+    ],
+    "goDeeper": {
+      "book": "Ur, A Course in Language Teaching",
+      "look": "teaching speaking"
+    }
+  }
+]

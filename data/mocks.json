@@ -1,0 +1,179 @@
+[
+  {
+    "id": "mock-01",
+    "batch": 1,
+    "title": "Mini-mock 1",
+    "totalMinutes": 15,
+    "note": "Full-length Paper 1 Tasks 1 and 2, plus one part of Task 5. Answers marked as in the exam: one answer per item, and an example only scores if the definition is right.",
+    "sections": [
+      {
+        "id": "m1-a",
+        "examTask": "P1T1",
+        "title": "Task 1: Labelling",
+        "minutes": 3,
+        "instructions": "Write the term for each definition. One answer only for each.",
+        "questions": [
+          { "prompt": "A short vowel made with the tongue in a central position and the lips unrounded, found only in unstressed syllables.", "answer": "schwa", "accept": ["schwa"] },
+          { "prompt": "The habitual co-occurrence of particular words, e.g. commit a crime.", "answer": "collocation", "accept": ["collocation"] },
+          { "prompt": "A verb that describes a state rather than an action and is not normally used in progressive forms, e.g. belong.", "answer": "stative verb", "accept": ["stative verb", "state verb"] },
+          { "prompt": "A consonant made by stopping the airflow completely and then releasing it suddenly, e.g. /k/.", "answer": "plosive", "accept": ["plosive", "stop"] },
+          { "prompt": "The use of a word such as a pronoun to refer back to something mentioned earlier in a text.", "answer": "anaphoric reference", "accept": ["anaphoric reference", "anaphora"] },
+          { "prompt": "The pronunciation of a function word with a reduced vowel when it is unstressed, e.g. /frəm/ for from.", "answer": "weak form", "accept": ["weak form"] }
+        ],
+        "checklist": [
+          { "text": "1 mark for each correct term, spelt correctly", "marks": 6 }
+        ]
+      },
+      {
+        "id": "m1-b",
+        "examTask": "P1T2",
+        "title": "Task 2: Definitions",
+        "minutes": 8,
+        "instructions": "Define each term and give one example.",
+        "questions": [
+          { "prompt": "aspect", "itemId": "gram-aspect" },
+          { "prompt": "lexical chunk", "itemId": "lex-lexical-chunk" },
+          { "prompt": "critical period hypothesis", "itemId": "sla-critical-period" },
+          {
+            "prompt": "reliability (in testing)",
+            "modelAnswer": [
+              "Definition: the consistency of a test's results: the same performance gets a similar score whoever marks it and whenever it is taken.",
+              "Example: a multiple-choice grammar test marked with an answer key has high scorer reliability."
+            ],
+            "checklist": [
+              { "text": "Consistency of results / scores", "marks": 1 },
+              { "text": "Across markers or occasions", "marks": 1 },
+              { "text": "One correct example", "marks": 1 }
+            ]
+          }
+        ],
+        "checklist": [
+          { "text": "For each term: 2 marks for the definition, 1 for the example (use each item's checklist)", "marks": 12 }
+        ]
+      },
+      {
+        "id": "m1-c",
+        "examTask": "P1T5",
+        "title": "Task 5: Form and meaning",
+        "minutes": 4,
+        "instructions": "Comment on the form and meaning/use of the verb form in bold. Do not comment on the lexical meaning of the verb.",
+        "questions": [
+          {
+            "prompt": "The bus **has broken down**, so we'll be late.",
+            "modelAnswer": [
+              "Form: present perfect simple.",
+              "Form: has is the auxiliary (third person singular) + past participle broken.",
+              "Form: broken is an irregular past participle (break, broke, broken).",
+              "Form: broken down is a phrasal verb (verb + particle down), used intransitively.",
+              "Meaning/use: a past event with a present result: the bus isn't working now.",
+              "Meaning/use: the time isn't stated; the speaker uses it to explain the present situation and its consequence (we'll be late)."
+            ],
+            "checklist": [
+              { "text": "Present perfect simple", "marks": 1 },
+              { "text": "has = auxiliary, third person singular, + past participle", "marks": 1 },
+              { "text": "broken = irregular past participle", "marks": 1 },
+              { "text": "Phrasal verb with particle down", "marks": 1 },
+              { "text": "Past event with a present result", "marks": 1 },
+              { "text": "Time unstated; explains present situation", "marks": 1 }
+            ]
+          }
+        ],
+        "checklist": [
+          { "text": "1 mark per correct point", "marks": 6 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mock-02",
+    "batch": 2,
+    "title": "Mini-mock 2",
+    "totalMinutes": 15,
+    "note": "Full-length Paper 1 Task 1, plus two parts of Task 5. Mixes everything from batches 1 and 2.",
+    "sections": [
+      {
+        "id": "m2-a",
+        "examTask": "P1T1",
+        "title": "Task 1: Labelling",
+        "minutes": 3,
+        "instructions": "Write the term for each definition. One answer only for each.",
+        "questions": [
+          { "prompt": "A vowel in which the tongue glides from one position to another within a single syllable, e.g. the vowel in boy.", "answer": "diphthong", "accept": ["diphthong"] },
+          { "prompt": "A very common verb that adds little meaning of its own in combinations such as take a shower.", "answer": "delexical verb", "accept": ["delexical verb", "de-lexical verb", "delexicalised verb", "delexicalized verb"] },
+          { "prompt": "Reading quickly to find a particular piece of information, such as a date.", "answer": "scanning", "accept": ["scanning"] },
+          { "prompt": "The grammatical patterns a word typically occurs with, e.g. interested + in + -ing.", "answer": "colligation", "accept": ["colligation"] },
+          { "prompt": "A clause that identifies which person or thing is meant and is not separated by commas.", "answer": "defining relative clause", "accept": ["defining relative clause", "restrictive relative clause"] },
+          { "prompt": "The influence of the first language on a second language that leads to errors.", "answer": "negative transfer", "accept": ["negative transfer", "L1 interference", "interference"] }
+        ],
+        "checklist": [
+          { "text": "1 mark for each correct term, spelt correctly", "marks": 6 }
+        ]
+      },
+      {
+        "id": "m2-b",
+        "examTask": "P1T5",
+        "title": "Task 5: Articles",
+        "minutes": 6,
+        "instructions": "Comment on the use of the articles in bold (∅ marks a zero article).",
+        "questions": [
+          {
+            "prompt": "• I met **an** old friend yesterday.\n• She now works for **the** United Nations.\n• **∅** Nurses work very long hours.\n• She told me about **the** problems she'd had at work.",
+            "modelAnswer": [
+              "an: indefinite article with a singular countable noun.",
+              "an (not a) because the next word begins with a vowel sound, /əʊ/.",
+              "an: first mention; one of several friends, not one the listener knows.",
+              "the United Nations: definite article with the names of many organisations, especially plural-form names.",
+              "∅ Nurses: zero article with a plural countable noun.",
+              "∅ Nurses: generic reference, meaning nurses in general.",
+              "the problems: definite because the noun is made specific by the defining relative clause that follows (she'd had at work)."
+            ],
+            "checklist": [
+              { "text": "an: indefinite + singular countable noun", "marks": 1 },
+              { "text": "an before a vowel sound", "marks": 1 },
+              { "text": "an: first mention / not known to the listener", "marks": 1 },
+              { "text": "the with names of organisations", "marks": 1 },
+              { "text": "zero article + plural countable noun", "marks": 1 },
+              { "text": "zero article: generic reference", "marks": 1 },
+              { "text": "the: specified by the following relative clause", "marks": 1 }
+            ]
+          }
+        ],
+        "checklist": [
+          { "text": "1 mark per correct point", "marks": 7 }
+        ]
+      },
+      {
+        "id": "m2-c",
+        "examTask": "P1T5",
+        "title": "Task 5: Connected speech",
+        "minutes": 6,
+        "instructions": "Comment on the possible features of connected speech in this utterance. Do not comment on word or sentence stress.",
+        "questions": [
+          {
+            "prompt": "I've got to go out and buy some bread.",
+            "modelAnswer": [
+              "Contraction: I have → I've /aɪv/.",
+              "Weak forms: to /tə/, and /ən/, some /səm/.",
+              "Linking /w/ (also called intrusive /w/): go ends in /əʊ/, so /w/ links it to out → /ɡəʊ waʊt/.",
+              "Catenation: the /t/ of out joins the vowel of and → /aʊtən/.",
+              "Elision: the /d/ of and is dropped → /ən/.",
+              "Assimilation of place: /n/ of and becomes bilabial /m/ before bilabial /b/ → /əm baɪ/.",
+              "Whole utterance: /aɪv ɡɒtə ɡəʊ waʊtəm baɪ səm bred/"
+            ],
+            "checklist": [
+              { "text": "Contraction, with phonemic script", "marks": 1 },
+              { "text": "Weak forms, with phonemic script", "marks": 1 },
+              { "text": "Linking /w/ in go out (intrusive /w/ or liaison also accepted)", "marks": 1 },
+              { "text": "Catenation in out and", "marks": 1 },
+              { "text": "Elision of /d/ in and", "marks": 1 },
+              { "text": "Assimilation /n/ → /m/ before /b/", "marks": 1 }
+            ]
+          }
+        ],
+        "checklist": [
+          { "text": "1 mark per correct feature; each feature counts once", "marks": 6 }
+        ]
+      }
+    ]
+  }
+]

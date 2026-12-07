@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "gram-stative-verbs",
+    "batch": 1,
+    "topic": "grammar",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "stative verb",
+    "accept": [
+      "state verb"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nstative verb",
+    "modelAnswer": [
+      "Definition: a verb that refers to a state or condition (e.g. existence, possession, a mental state, an emotion or a perception) rather than an action, event or process.",
+      "Because it describes something with no clear beginning, end or development, it is not normally used with progressive (continuous) aspect.",
+      "Example: She owns two flats. (not *She is owning two flats.)",
+      "Useful but not needed in the exam: some verbs have both uses, e.g. I have a car (stative) vs I'm having lunch (dynamic)."
+    ],
+    "checklist": [
+      {
+        "text": "Says it refers to a state or condition, not an action, event or process",
+        "marks": 1
+      },
+      {
+        "text": "Says it is not normally used in progressive (continuous) aspect",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example (it only counts if your definition is correct)",
+        "marks": 1
+      }
+    ],
+    "example": "She owns two flats. (not *She is owning two flats.)",
+    "examTip": "Write one example only: examiners mark the first one, and it scores only if your definition is right. Use technical terms such as 'progressive aspect', not classroom language.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "stative and dynamic uses of verbs (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "phon-schwa",
+    "batch": 1,
+    "topic": "phonology",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "schwa",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nschwa",
+    "modelAnswer": [
+      "Definition: the short vowel /ə/, made with the tongue in a central, mid position and the lips unrounded and relaxed.",
+      "It occurs only in unstressed syllables and is the most frequent vowel sound in English.",
+      "Example: the first syllable of about /əˈbaʊt/."
+    ],
+    "checklist": [
+      {
+        "text": "Describes it as a short, central (mid), unrounded vowel /ə/",
+        "marks": 1
+      },
+      {
+        "text": "Says it occurs only in unstressed syllables",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example in phonemic script between slashes",
+        "marks": 1
+      }
+    ],
+    "example": "about /əˈbaʊt/",
+    "examTip": "Define vowels by tongue position and lip shape, and write examples in phonemic script between slashes, or the mark is lost.",
+    "goDeeper": {
+      "book": "Underhill, Sound Foundations",
+      "look": "the vowel chart and the schwa"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "lex-collocation",
+    "batch": 1,
+    "topic": "lexis",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "collocation",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ncollocation",
+    "modelAnswer": [
+      "Definition: the tendency of particular words to occur together more often than chance would predict.",
+      "The pairing is conventional rather than logical: it can't be worked out from meaning, and a near-synonym in its place sounds odd to expert users.",
+      "Example: heavy rain (not *strong rain)."
+    ],
+    "checklist": [
+      {
+        "text": "Says certain words habitually occur together, more often than by chance",
+        "marks": 1
+      },
+      {
+        "text": "Says the combination is conventional/arbitrary, so alternatives sound unnatural",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "heavy rain (not *strong rain)",
+    "examTip": "Don't confuse collocation with sense relations such as synonymy: the 2015 report says candidates often mix up related lexical terms.",
+    "goDeeper": {
+      "book": "Lewis, The Lexical Approach",
+      "look": "collocation (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "sla-critical-period",
+    "batch": 1,
+    "topic": "sla",
+    "examTask": "P1T2",
+    "type": "study",
+    "title": "Critical period hypothesis",
+    "term": "critical period hypothesis",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ncritical period hypothesis",
+    "modelAnswer": [
+      "Definition: the hypothesis that there is a limited period in human development, often said to end around puberty, during which a language can be acquired fully and naturally.",
+      "After this period, reaching native-like ability becomes much harder, especially in pronunciation. The idea is associated with Lenneberg.",
+      "Example: adults who migrate after their teens usually keep a noticeable accent even after many years, while their young children soon sound like local speakers.",
+      "Useful for Paper 2: the evidence is debated. Older learners often progress faster at first, especially in grammar and vocabulary."
+    ],
+    "checklist": [
+      {
+        "text": "Says there is a limited window (e.g. ending around puberty) for full, natural acquisition",
+        "marks": 1
+      },
+      {
+        "text": "Says native-like attainment is much harder after it, especially pronunciation",
+        "marks": 1
+      },
+      {
+        "text": "Gives one relevant example",
+        "marks": 1
+      }
+    ],
+    "example": "Adult migrants usually keep an accent; their young children soon sound like local speakers.",
+    "examTip": "For an SLA term, the 'example' can be a typical finding or situation that illustrates the idea.",
+    "goDeeper": {
+      "book": "Lightbown & Spada, How Languages Are Learned",
+      "look": "age and the critical period hypothesis"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "gram-aspect",
+    "batch": 1,
+    "topic": "grammar",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "aspect",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\naspect",
+    "modelAnswer": [
+      "Definition: a grammatical category, shown in the verb phrase, that expresses how the speaker views an event in time, rather than where it is located in time (which is tense).",
+      "English has progressive aspect (be + -ing: in progress, temporary, incomplete) and perfect aspect (have + past participle: viewed from a later point, connected to it).",
+      "Example: She was reading when I arrived (past tense, progressive aspect)."
+    ],
+    "checklist": [
+      {
+        "text": "Says it shows the speaker's view of an event (in progress, complete, connected to a later point), as distinct from tense",
+        "marks": 1
+      },
+      {
+        "text": "Names progressive and/or perfect aspect with their form",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "She was reading when I arrived. (past tense, progressive aspect)",
+    "examTip": "For grammar terms the 2015 report asks for form and use, so mention the form (be + -ing, have + past participle) as well as the meaning.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "tense and aspect (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "phon-weak-forms",
+    "batch": 1,
+    "topic": "phonology",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "weak form",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nweak form",
+    "modelAnswer": [
+      "Definition: the unstressed pronunciation of a grammatical (function) word, such as an auxiliary, preposition, article or pronoun, used in connected speech.",
+      "The vowel is reduced, usually to /ə/ (sometimes /ɪ/ or lost altogether), and a consonant may be dropped. The strong form is used when the word is stressed or at the end of a sentence.",
+      "Example: can in I can swim /aɪ kən ˈswɪm/, compared with the strong form in Yes, I can /kæn/."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is the unstressed pronunciation of a function word",
+        "marks": 1
+      },
+      {
+        "text": "Says the vowel is reduced, usually to schwa",
+        "marks": 1
+      },
+      {
+        "text": "Gives one example in accurate phonemic script",
+        "marks": 1
+      }
+    ],
+    "example": "I can swim /aɪ kən ˈswɪm/",
+    "examTip": "Give the weak form in phonemic script, between slashes. A spelling-only example won't score.",
+    "goDeeper": {
+      "book": "Underhill, Sound Foundations",
+      "look": "weak forms in connected speech"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "phon-schwa"
+    ]
+  },
+  {
+    "id": "appr-clt",
+    "batch": 1,
+    "topic": "approaches",
+    "examTask": "P2T3",
+    "type": "approach",
+    "title": "Communicative Language Teaching",
+    "minutes": 6,
+    "prompt": "Paper 2 Task 3, daily version. Explain the beliefs about language and learning behind Communicative Language Teaching (CLT).\n\nMake 4 points. Support at least 2 of them with a reason, an example from your teaching or a source.",
+    "modelAnswer": [
+      "1. Language is mainly a means of communicating meaning, so the aim is communicative competence: knowing how to use language appropriately in context, not just accurate forms. Source: Hymes's idea of communicative competence.",
+      "2. Learners learn by using language for real communication. Activities have an information gap, choice or purpose. Example: pairs complete a bus timetable using information only their partner has.",
+      "3. Fluency matters as much as accuracy, and errors are a normal sign of development. Teachers often delay correction until after a fluency activity so they don't interrupt communication.",
+      "4. The teacher is a facilitator and organiser; learners spend much of the lesson interacting in pairs and groups, often with authentic or realistic materials. Syllabuses are often organised by functions and notions (e.g. Wilkins).",
+      "Depth example: in Vietnam, learners used to teacher-fronted lessons may doubt the value of pair work at first, so explaining the purpose of each task helps them accept it."
+    ],
+    "checklist": [
+      {
+        "text": "Point on the aim: communicative competence, not just accuracy",
+        "marks": 2
+      },
+      {
+        "text": "Point on learning through real communication (information gap, purpose)",
+        "marks": 2
+      },
+      {
+        "text": "Point on fluency, errors or delayed correction",
+        "marks": 2
+      },
+      {
+        "text": "Point on teacher/learner roles, interaction, materials or syllabus",
+        "marks": 2
+      },
+      {
+        "text": "Depth: at least 2 points backed by a reason, your own experience or a source",
+        "marks": 2
+      }
+    ],
+    "example": "Information-gap task: pairs complete a bus timetable using details only their partner has.",
+    "examTip": "Depth is 10 of the 40 marks in the full task. Back points with a reason, experience, a range of contexts or sources, rather than just describing.",
+    "goDeeper": {
+      "book": "Richards & Rodgers, Approaches and Methods in Language Teaching",
+      "look": "the chapter on Communicative Language Teaching (if you don't have it: Ur, A Course in Language Teaching)"
+    },
+    "mapId": "clt",
+    "prerequisites": []
+  },
+  {
+    "id": "lex-lexical-chunk",
+    "batch": 1,
+    "topic": "lexis",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "lexical chunk",
+    "accept": [
+      "chunk"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nlexical chunk",
+    "modelAnswer": [
+      "Definition: a multi-word unit that is stored in memory and retrieved as a single whole, rather than being built up word by word using grammar rules.",
+      "Chunks may be fixed or semi-fixed with open slots, and include collocations, fixed expressions and sentence frames.",
+      "Example: Would you mind if I …? (a semi-fixed sentence frame)."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is a multi-word unit",
+        "marks": 1
+      },
+      {
+        "text": "Says it is stored and retrieved as a whole (prefabricated), fixed or semi-fixed",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "Would you mind if I …?",
+    "examTip": "Mention 'fixed or semi-fixed': it shows you know chunks can have slots.",
+    "goDeeper": {
+      "book": "Lewis, The Lexical Approach",
+      "look": "types of lexical items (chunks, fixed and semi-fixed expressions)"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "lex-collocation"
+    ]
+  },
+  {
+    "id": "gram-present-perfect",
+    "batch": 1,
+    "topic": "grammar",
+    "examTask": "P1T5",
+    "type": "concept",
+    "title": "Present perfect: form and use",
+    "minutes": 5,
+    "prompt": "Paper 1 Task 5 style, daily version. Comment on the form and meaning/use of the verb form in bold. Do not comment on the lexical meaning of the verb. Aim for 6 points.\n\nSorry I'm late, I **'ve lost** my keys and I can't find them anywhere.",
+    "modelAnswer": [
+      "Form: present perfect simple.",
+      "Form: auxiliary have (contracted to 've) + past participle lost.",
+      "Form: lost is an irregular past participle (lose, lost, lost).",
+      "Form: first person singular subject I; the auxiliary would be has for third person singular.",
+      "Meaning/use: a past action with a present result: the keys are still missing now.",
+      "Meaning/use: the time of the action is not stated because it isn't important; the speaker uses it to explain the present situation (being late)."
+    ],
+    "checklist": [
+      {
+        "text": "Names it precisely: present perfect simple",
+        "marks": 1
+      },
+      {
+        "text": "Auxiliary have + past participle, saying which word is which",
+        "marks": 1
+      },
+      {
+        "text": "Notes the contraction 've",
+        "marks": 1
+      },
+      {
+        "text": "Notes lost is an irregular past participle",
+        "marks": 1
+      },
+      {
+        "text": "Past action with a present result",
+        "marks": 1
+      },
+      {
+        "text": "Time unspecified/unimportant; explains a present situation",
+        "marks": 1
+      }
+    ],
+    "example": "I've lost my keys (and they're still missing).",
+    "examTip": "Say exactly which word does what (have = auxiliary, lost = past participle) and name the full form, 'present perfect simple'. The 2015 report flags both.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "the present perfect (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "gram-aspect"
+    ]
+  },
+  {
+    "id": "phon-plosive",
+    "batch": 1,
+    "topic": "phonology",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "plosive",
+    "accept": [
+      "stop"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nplosive",
+    "modelAnswer": [
+      "Definition: a consonant made by completely blocking the airflow at some point in the mouth (manner of articulation), so that air pressure builds up behind the closure.",
+      "The closure is then released suddenly, with a small burst of air. English has six plosives: /p b t d k ɡ/.",
+      "Example: /p/ in pen /pen/, a voiceless bilabial plosive."
+    ],
+    "checklist": [
+      {
+        "text": "Says the airflow is completely blocked",
+        "marks": 1
+      },
+      {
+        "text": "Says pressure builds and is released suddenly",
+        "marks": 1
+      },
+      {
+        "text": "Gives one example in phonemic script",
+        "marks": 1
+      }
+    ],
+    "example": "/p/ in pen /pen/",
+    "examTip": "The 2015 report asks for place and manner of articulation in phonology definitions. Here the manner is the key point.",
+    "goDeeper": {
+      "book": "Underhill, Sound Foundations",
+      "look": "consonants: place and manner of articulation"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "test-reliability-validity",
+    "batch": 1,
+    "topic": "testing",
+    "examTask": "P2T1",
+    "type": "concept",
+    "title": "Reliability and validity",
+    "minutes": 5,
+    "prompt": "Paper 2 Task 1, daily version. A CEFR B1 class takes an end-of-course speaking test. Each learner chats with the teacher for two minutes, and the teacher gives a mark out of 10 from general impression, with no criteria.\n\nMake 2 points about this test, one about reliability and one about validity. Give an application to these learners for each.",
+    "modelAnswer": [
+      "Key terms: reliability = consistency of results (the same performance gets the same score whoever marks it and whenever). Validity = the test measures what it claims to measure.",
+      "Point 1 (negative, reliability): impression marking with no criteria means scores may vary between markers, or with the same teacher across a long day. Two minutes is also a very small sample.",
+      "Application: two learners of similar ability could get different marks, which is unfair on an end-of-course result and could demotivate them.",
+      "Point 2 (positive, validity): it is a direct test, so learners actually speak, giving it good face validity and some construct validity for speaking.",
+      "Application: learners see the test as relevant, which may encourage them to practise speaking in class (positive backwash)."
+    ],
+    "checklist": [
+      {
+        "text": "Reliability point correctly identified",
+        "marks": 2
+      },
+      {
+        "text": "Application of that point to these learners",
+        "marks": 1
+      },
+      {
+        "text": "Validity point correctly identified",
+        "marks": 2
+      },
+      {
+        "text": "Application of that point to these learners",
+        "marks": 1
+      }
+    ],
+    "example": "Impression marking without criteria lowers scorer reliability.",
+    "examTip": "Missing applications are the main reason candidates lose marks in this task. Use the headings Point / Application.",
+    "goDeeper": {
+      "book": "Hughes, Testing for Language Teachers",
+      "look": "reliability and validity"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "disc-anaphoric-reference",
+    "batch": 1,
+    "topic": "discourse",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "anaphoric reference",
+    "accept": [
+      "anaphora"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nanaphoric reference",
+    "modelAnswer": [
+      "Definition: a cohesive device in which a word refers back to something already mentioned in the text, so the reader has to look back to interpret it.",
+      "It is usually realised by pronouns, determiners, demonstratives or adverbs such as there and then.",
+      "Example: My sister lives in Hue. She teaches maths there. (She refers back to my sister; there to Hue.)"
+    ],
+    "checklist": [
+      {
+        "text": "Says it refers back to something mentioned earlier (cohesion)",
+        "marks": 1
+      },
+      {
+        "text": "Mentions the reader must look back, or the typical forms (pronouns, demonstratives)",
+        "marks": 1
+      },
+      {
+        "text": "Gives one example showing which word refers to which",
+        "marks": 1
+      }
+    ],
+    "example": "My sister lives in Hue. She teaches maths there.",
+    "examTip": "Always state exactly which word refers to which. The 2015 report criticised vague answers about reference.",
+    "goDeeper": {
+      "book": "McCarthy, Discourse Analysis for Language Teachers",
+      "look": "grammatical cohesion: reference"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "gram-defining-relative-clause",
+    "batch": 2,
+    "topic": "grammar",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "defining relative clause",
+    "accept": [
+      "restrictive relative clause"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ndefining relative clause",
+    "modelAnswer": [
+      "Definition: a relative clause that identifies which person or thing the noun refers to, giving information essential to the meaning of the sentence.",
+      "It is not separated by commas; that can replace who or which, and the relative pronoun can be left out when it is the object of the clause.",
+      "Example: The woman who lives next door is a nurse."
+    ],
+    "checklist": [
+      {
+        "text": "Says it identifies/restricts the noun: essential information",
+        "marks": 1
+      },
+      {
+        "text": "Gives a form feature: no commas, that possible, or object pronoun can be omitted",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "The woman who lives next door is a nurse.",
+    "examTip": "Spell 'defining/non-defining' and 'relative' correctly: the 2015 report lists them among terms that must be spelt right to score.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "relative clauses"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "phon-connected-speech-1",
+    "batch": 2,
+    "topic": "phonology",
+    "examTask": "P1T5",
+    "type": "concept",
+    "title": "Connected speech",
+    "minutes": 5,
+    "prompt": "Paper 1 Task 5 style. Comment on the possible features of connected speech in the utterance below, said at normal speed. Do not comment on word or sentence stress.\n\nShall we go and get a cup of tea in ten minutes?",
+    "modelAnswer": [
+      "Weak forms: unstressed function words reduce, usually to schwa, e.g. shall /ʃəl/, a /ə/, of /əv/, and /ən/.",
+      "Elision: a sound is dropped, e.g. the /d/ of and → /ən/; the /v/ of of may also go before the consonant of tea → /kʌpə tiː/.",
+      "Catenation: a final consonant joins the vowel at the start of the next word, e.g. get a /ɡetə/, cup of /kʌpəv/.",
+      "Linking /w/ (also called intrusive /w/): go ends in /əʊ/, so a /w/ links it to the vowel of and → /ɡəʊ wən/.",
+      "Linking /j/ (also called intrusive /j/): tea ends in /iː/, so a /j/ links it to in → /tiː jɪn/.",
+      "Assimilation of place: alveolar /n/ at the end of ten becomes bilabial /m/ before bilabial /m/ → /tem mɪnɪts/."
+    ],
+    "checklist": [
+      {
+        "text": "Weak forms, named correctly, with one example in phonemic script",
+        "marks": 1
+      },
+      {
+        "text": "Elision, with an accurate example (e.g. /ən/ or /kʌpə tiː/)",
+        "marks": 1
+      },
+      {
+        "text": "Catenation (consonant-to-vowel linking), with an accurate example",
+        "marks": 1
+      },
+      {
+        "text": "Linking /w/ in go and (intrusive /w/ or liaison also accepted)",
+        "marks": 1
+      },
+      {
+        "text": "Linking /j/ in tea in (intrusive /j/ or liaison also accepted)",
+        "marks": 1
+      },
+      {
+        "text": "Assimilation of place in ten minutes, /n/ → /m/",
+        "marks": 1
+      }
+    ],
+    "example": "/ʃəl wi ɡəʊ wən ɡetə kʌpə tiː jɪn tem mɪnɪts/",
+    "examTip": "Name each feature once, with the precise term and one example in phonemic script between slashes. No script, or inaccurate script, means no mark, and the same feature repeated with new examples scores only once.",
+    "goDeeper": {
+      "book": "Underhill, Sound Foundations",
+      "look": "connected speech: weak forms, linking, elision and assimilation"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "phon-weak-forms"
+    ]
+  },
+  {
+    "id": "lex-delexical-verb",
+    "batch": 2,
+    "topic": "lexis",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "delexical verb",
+    "accept": [
+      "de-lexical verb",
+      "delexicalised verb",
+      "delexicalized verb"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ndelexical verb",
+    "modelAnswer": [
+      "Definition: a very common verb (e.g. have, take, make, do, give, get) that carries little meaning of its own in a particular combination.",
+      "Most of the meaning comes from the noun that follows, and the verb–noun pair is usually a fixed collocation.",
+      "Example: have a look (the meaning is in look, not have)."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is a high-frequency verb with little lexical meaning in the combination",
+        "marks": 1
+      },
+      {
+        "text": "Says the meaning is carried by the following noun (in a collocation)",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "have a look, take a shower, make a decision",
+    "examTip": "Give one example only, even though several come to mind.",
+    "goDeeper": {
+      "book": "Lewis, The Lexical Approach",
+      "look": "de-lexical verbs and verb–noun collocations (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "lex-collocation"
+    ]
+  },
+  {
+    "id": "sla-noticing",
+    "batch": 2,
+    "topic": "sla",
+    "examTask": "P1T2",
+    "type": "study",
+    "title": "Noticing hypothesis",
+    "term": "noticing hypothesis",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nnoticing hypothesis",
+    "modelAnswer": [
+      "Definition: Schmidt's proposal that learners must consciously notice (pay attention to) a language feature in the input for it to be learned.",
+      "Noticed input can become intake; input that passes unnoticed does not lead to acquisition. A related idea is 'noticing the gap' between your own output and the target form.",
+      "Example: a learner hears 'I've lived here since 2019' many times but only starts using since correctly after the teacher highlights it in a text."
+    ],
+    "checklist": [
+      {
+        "text": "Says conscious attention to features in the input is needed",
+        "marks": 1
+      },
+      {
+        "text": "Says noticed input becomes intake / leads to learning",
+        "marks": 1
+      },
+      {
+        "text": "Gives one relevant example",
+        "marks": 1
+      }
+    ],
+    "example": "A learner starts using since correctly only after it is highlighted in a text.",
+    "examTip": "In Paper 2 Task 2(c), noticing is a common reason behind guided-discovery and highlighting exercises.",
+    "goDeeper": {
+      "book": "Lightbown & Spada, How Languages Are Learned",
+      "look": "noticing and attention in second language learning"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "gram-articles",
+    "batch": 2,
+    "topic": "grammar",
+    "examTask": "P1T5",
+    "type": "concept",
+    "title": "Articles",
+    "minutes": 5,
+    "prompt": "Paper 1 Task 5 style, daily version. Comment on the use of the articles in bold (∅ marks a zero article). Aim for 6 points.\n\nI bought **a** new phone last week. **The** phone was cheap, but **the** battery barely lasts a day. I think **∅** smartphones are getting worse.",
+    "modelAnswer": [
+      "a new phone: indefinite article with a singular countable noun.",
+      "a new phone: first mention, so new information for the reader.",
+      "The phone: definite article for anaphoric reference: it refers back to a new phone (second mention).",
+      "the battery: definite article because the battery is known from context by association (phones have batteries), even though it hasn't been mentioned.",
+      "∅ smartphones: zero article with a plural countable noun.",
+      "∅ smartphones: generic reference: the writer means smartphones in general, not specific ones."
+    ],
+    "checklist": [
+      {
+        "text": "a: indefinite article + singular countable noun",
+        "marks": 1
+      },
+      {
+        "text": "a: first mention / new information",
+        "marks": 1
+      },
+      {
+        "text": "The phone: anaphoric reference, second mention",
+        "marks": 1
+      },
+      {
+        "text": "the battery: known by association / from shared knowledge",
+        "marks": 1
+      },
+      {
+        "text": "zero article + plural countable noun",
+        "marks": 1
+      },
+      {
+        "text": "zero article: generic reference (things in general)",
+        "marks": 1
+      }
+    ],
+    "example": "The phone was cheap, but the battery barely lasts a day.",
+    "examTip": "Say 'zero article', not 'no article': the 2015 report says 'no article' scored nothing. Spell 'definite/indefinite' correctly.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "articles"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "disc-anaphoric-reference"
+    ]
+  },
+  {
+    "id": "skill-scanning",
+    "batch": 2,
+    "topic": "reading",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "scanning",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nscanning",
+    "modelAnswer": [
+      "Definition: a reading subskill in which the reader moves quickly through a text to find specific information, such as a name, date or number.",
+      "The reader ignores everything else and does not read for general understanding (unlike skimming, which is reading quickly for the gist).",
+      "Example: running your eye down a cinema listing to find what time a film starts."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is fast reading",
+        "marks": 1
+      },
+      {
+        "text": "Says the purpose is to locate specific information, not general meaning",
+        "marks": 1
+      },
+      {
+        "text": "Gives one realistic example",
+        "marks": 1
+      }
+    ],
+    "example": "Running your eye down a cinema listing to find a film's start time.",
+    "examTip": "Mixing up a term with its opposite (here, skimming) is a common Task 1 error, according to the 2015 report.",
+    "goDeeper": {
+      "book": "Grellet, Developing Reading Skills",
+      "look": "skimming and scanning"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "appr-tbl",
+    "batch": 2,
+    "topic": "approaches",
+    "examTask": "P2T3",
+    "type": "approach",
+    "title": "Task-based learning",
+    "minutes": 6,
+    "prompt": "Paper 2 Task 3, daily version. A colleague says: 'Task-based learning just means letting students chat. The teacher doesn't really teach anything.'\n\nMake 4 points in response about the principles of task-based learning and the teacher's role. Support at least 2 of them with a reason, an example from your teaching or a source.",
+    "modelAnswer": [
+      "1. Meaning comes first: learners do a task with a non-linguistic outcome (agree a plan, solve a problem). Rationale: learners acquire language by using it to communicate, not only by practising forms.",
+      "2. Focus on form comes after the task, using language learners needed or used. Rationale: once learners have noticed a gap in what they could say, they pay more attention to form (noticing).",
+      "3. Planning and reporting to the class push learners towards accuracy and more complex language, so it isn't just chat.",
+      "4. The teacher teaches a lot, but reactively: sets up the task and a model in the pre-task, monitors without correcting publicly, advises during planning, then leads analysis and practice of useful language. (Jane Willis's task framework sets out these stages.)",
+      "Depth example: in a monolingual class in Vietnam, learners may switch to Vietnamese during the task, so the teacher might record pairs or agree an English-only rule for that stage.",
+      "In a full answer you would add more points, e.g. limitations such as fitting TBL to a fixed grammar syllabus or exam pressure."
+    ],
+    "checklist": [
+      {
+        "text": "Point: meaning and a task outcome come first",
+        "marks": 2
+      },
+      {
+        "text": "Point: focus on form after the task, based on learners' needs",
+        "marks": 2
+      },
+      {
+        "text": "Point: planning/report push accuracy, or another valid principle",
+        "marks": 2
+      },
+      {
+        "text": "Point: the teacher's role across the stages",
+        "marks": 2
+      },
+      {
+        "text": "Depth: at least 2 points backed by a reason, your own experience or a source",
+        "marks": 2
+      }
+    ],
+    "example": "Pairs plan a weekend away on a fixed budget, present their plan, then study phrases for suggesting from a recording of fluent speakers doing the same task.",
+    "examTip": "In the full task, aim for about 15 distinct points and support them: depth is worth 10 of the 40 marks.",
+    "goDeeper": {
+      "book": "Richards & Rodgers, Approaches and Methods in Language Teaching",
+      "look": "the chapter on task-based language teaching (if you don't have it: Ur, A Course in Language Teaching, the material on tasks)"
+    },
+    "mapId": "tbl",
+    "prerequisites": [
+      "appr-clt",
+      "sla-noticing"
+    ]
+  },
+  {
+    "id": "phon-diphthong",
+    "batch": 2,
+    "topic": "phonology",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "diphthong",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ndiphthong",
+    "modelAnswer": [
+      "Definition: a vowel sound in which the tongue glides from one vowel position towards another, so the vowel quality changes during the sound.",
+      "The glide happens within a single syllable. Standard British English (RP) has eight: /eɪ aɪ ɔɪ əʊ aʊ ɪə eə ʊə/.",
+      "Example: /aɪ/ in time /taɪm/."
+    ],
+    "checklist": [
+      {
+        "text": "Says the tongue glides from one vowel quality to another",
+        "marks": 1
+      },
+      {
+        "text": "Says this happens within one syllable",
+        "marks": 1
+      },
+      {
+        "text": "Gives one example in phonemic script",
+        "marks": 1
+      }
+    ],
+    "example": "time /taɪm/",
+    "examTip": "Check your symbols: a wrong symbol in the example loses the example mark.",
+    "goDeeper": {
+      "book": "Underhill, Sound Foundations",
+      "look": "diphthongs on the vowel chart"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "phon-schwa"
+    ]
+  },
+  {
+    "id": "gram-modal-mustnt",
+    "batch": 2,
+    "topic": "grammar",
+    "examTask": "P1T5",
+    "type": "concept",
+    "title": "mustn't: form and use",
+    "minutes": 5,
+    "prompt": "Paper 1 Task 5 style, daily version. Comment on the form and meaning/use of the verb phrase in bold. Aim for 6 points.\n\nYou **mustn't park** here after 6 p.m.",
+    "modelAnswer": [
+      "Form: must is a modal auxiliary verb.",
+      "Form: the negative adds not directly to the modal, here contracted to mustn't, with no do-support.",
+      "Form: it is followed by the bare infinitive park (base form without to).",
+      "Form: modals don't inflect, so there is no third-person -s (He mustn't park).",
+      "Meaning/use: prohibition: the speaker, or a rule, says this is not allowed.",
+      "Meaning/use: refers to the present and future: a standing rule that applies every evening after 6 p.m.",
+      "Not asked here, but a common learner problem: confusing mustn't (prohibition) with don't have to (no obligation)."
+    ],
+    "checklist": [
+      {
+        "text": "Modal auxiliary verb",
+        "marks": 1
+      },
+      {
+        "text": "Negative with not / contraction, no do-support",
+        "marks": 1
+      },
+      {
+        "text": "Followed by bare infinitive",
+        "marks": 1
+      },
+      {
+        "text": "No inflection for person (no -s)",
+        "marks": 1
+      },
+      {
+        "text": "Meaning: prohibition",
+        "marks": 1
+      },
+      {
+        "text": "Time reference: present/future, a standing rule",
+        "marks": 1
+      }
+    ],
+    "example": "You mustn't park here after 6 p.m.",
+    "examTip": "Only comment on pronunciation when the rubric asks for it, even though mustn't has a silent first t.",
+    "goDeeper": {
+      "book": "Parrott, Grammar for English Language Teachers",
+      "look": "modal verbs: obligation and prohibition"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "lex-colligation",
+    "batch": 2,
+    "topic": "lexis",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "colligation",
+    "accept": [],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\ncolligation",
+    "modelAnswer": [
+      "Definition: the grammatical patterns a word typically occurs with, such as the structure that must follow a particular verb or adjective.",
+      "It differs from collocation, which is about the particular words a word occurs with.",
+      "Example: look forward to + -ing: I'm looking forward to seeing you (not *to see)."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is the grammatical patterns/structures a word habitually occurs with",
+        "marks": 1
+      },
+      {
+        "text": "Distinguishes it from collocation (lexical partners)",
+        "marks": 1
+      },
+      {
+        "text": "Gives one correct example",
+        "marks": 1
+      }
+    ],
+    "example": "I'm looking forward to seeing you. (not *to see)",
+    "examTip": "Pair it with collocation in your notes: candidates often confuse closely related terms.",
+    "goDeeper": {
+      "book": "Lewis, The Lexical Approach",
+      "look": "colligation and grammatical patterns of words (use the index)"
+    },
+    "mapId": null,
+    "prerequisites": [
+      "lex-collocation"
+    ]
+  },
+  {
+    "id": "err-negative-transfer",
+    "batch": 2,
+    "topic": "learner-errors",
+    "examTask": "P1T2",
+    "type": "term",
+    "term": "negative transfer",
+    "accept": [
+      "L1 interference",
+      "interference"
+    ],
+    "minutes": 3,
+    "prompt": "Paper 1 Task 2 style. Define the term below and give one example.\n\nnegative transfer",
+    "modelAnswer": [
+      "Definition: the influence of a learner's first language on their second language where the two systems differ, leading to errors.",
+      "It contrasts with positive transfer, where similarities between the languages make learning easier.",
+      "Example: Vietnamese does not change word endings to show tense or plural, so Vietnamese learners often leave out inflections: *Yesterday I go to the market."
+    ],
+    "checklist": [
+      {
+        "text": "Says it is L1 influence on the L2",
+        "marks": 1
+      },
+      {
+        "text": "Says it happens where the languages differ and causes errors (vs positive transfer)",
+        "marks": 1
+      },
+      {
+        "text": "Gives an example error with its L1 cause",
+        "marks": 1
+      }
+    ],
+    "example": "*Yesterday I go to the market. (no tense inflection in Vietnamese)",
+    "examTip": "When a task asks about learner problems, refer to realistic groups of learners, as the handbook advises.",
+    "goDeeper": {
+      "book": "Swan & Smith, Learner English",
+      "look": "the introduction on L1 influence, and the chapter covering Vietnamese or South-East Asian speakers if your edition has one"
+    },
+    "mapId": null,
+    "prerequisites": []
+  },
+  {
+    "id": "skill-speaking-features-1",
+    "batch": 2,
+    "topic": "speaking",
+    "examTask": "P1T3",
+    "type": "concept",
+    "title": "Speaking task: language features",
+    "minutes": 5,
+    "prompt": "Paper 1 Task 3, daily version. CEFR B1 learners work in pairs to plan an end-of-term class party. They must agree on the place, food, activities and a budget.\n\nLearners would need these key language features:\n• vocabulary for food and party activities, e.g. order pizza, play games\n• turn-taking, e.g. What do you think?\n\nIdentify two further key language features learners would need. Give one example, specific to this activity, for each.",
+    "modelAnswer": [
+      "Feature: making and responding to suggestions. Example: Why don't we have it in the park?",
+      "Feature: comparatives to compare and justify options. Example: The café is cheaper than the restaurant.",
+      "Other acceptable features: will for decisions made while speaking (OK, I'll bring the music.); softening disagreement (I'm not sure about that, it's quite expensive.); language for money and amounts (We've got about 50,000 dong each.).",
+      "Make the two features come from different areas, e.g. one function and one grammatical form."
+    ],
+    "checklist": [
+      {
+        "text": "Feature 1 named precisely (not one of the given features)",
+        "marks": 2
+      },
+      {
+        "text": "Example 1: full sentence, CEFR B1 level, specific to the party task",
+        "marks": 2
+      },
+      {
+        "text": "Feature 2 from a distinctly different area",
+        "marks": 2
+      },
+      {
+        "text": "Example 2: full sentence, CEFR B1 level, specific to the party task",
+        "marks": 2
+      }
+    ],
+    "example": "Why don't we have it in the park?",
+    "examTip": "Two past forms (or two future forms) count as one feature. Give full-sentence examples a learner at that level could say, and use the headings Feature / Example.",
+    "goDeeper": {
+      "book": "Ur, A Course in Language Teaching",
+      "look": "teaching speaking: the language learners need for speaking tasks"
+    },
+    "mapId": null,
+    "prerequisites": []
+  }
+]

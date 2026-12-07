@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tb-tense-aspect",
+    "batch": 1,
+    "itemIds": ["gram-aspect", "gram-present-perfect"],
+    "minutes": 4,
+    "prompt": "A new teacher asks you: 'What's the difference between tense and aspect?' Explain it in 3 sentences, in plain language, with one example.",
+    "checklist": [
+      "Tense = where the action is in time (past or present), shown by the verb form",
+      "Aspect = how the speaker sees the action: in progress (progressive) or viewed from a later point (perfect), with the forms",
+      "One example showing tense and aspect together",
+      "Clear enough for a new teacher, in 3 sentences"
+    ],
+    "modelAnswer": "Tense tells us where an action is in time, and English shows it by changing the verb: she works (present), she worked (past). Aspect tells us how the speaker sees the action: as in progress, with be + -ing (progressive), or as looked back on from a later point, with have + past participle (perfect). So in she had been working, the tense is past and the aspect is both perfect and progressive.",
+    "goDeeper": { "book": "Parrott, Grammar for English Language Teachers", "look": "tense and aspect" }
+  },
+  {
+    "id": "tb-connected-speech",
+    "batch": 2,
+    "itemIds": ["phon-weak-forms", "phon-connected-speech-1"],
+    "minutes": 4,
+    "prompt": "A new teacher says: 'My students understand me fine, but they can't follow English speakers in films.' Explain why in 3 sentences, using what you know about connected speech.",
+    "checklist": [
+      "Names at least two features (e.g. weak forms, elision, assimilation, linking) with a simple example",
+      "Explains that words run together, so word boundaries are hard to hear",
+      "Links it to teacher talk being slower and clearer, and suggests teaching learners to recognise these features",
+      "Clear enough for a new teacher, in 3 sentences"
+    ],
+    "modelAnswer": "In natural speech, words aren't said separately as in a dictionary: small grammar words shrink to weak forms, such as /ən/ for and, and sounds are dropped or changed, so ten minutes becomes /tem mɪnɪts/. Words also run into each other, so get a cup of sounds like one long word, /ɡetəkʌpəv/, and learners can't tell where one word ends. Teachers usually speak slowly and clearly to their classes, so students rarely meet these features until we teach them to recognise them.",
+    "goDeeper": { "book": "Underhill, Sound Foundations", "look": "connected speech" }
+  }
+]

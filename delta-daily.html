@@ -11,10 +11,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="delta-daily.css?v=2">
+<link rel="stylesheet" href="delta-daily.css?v=3">
+<style>
+/* Extra styles for the lesson layout (v2). Colours come from delta-daily.css. */
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.steps button{appearance:none;border:1px solid var(--edge);background:var(--card);color:var(--soft);font:500 13px Inter,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
+.steps button.done{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-soft)}
+.steps button.now{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.block{padding:16px 0;border-top:1px solid var(--line)}
+.block:first-of-type{border-top:0;padding-top:4px}
+.card-front{font-size:18px;font-weight:500}
+.card-back{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--card2)}
+.days{list-style:none;padding:0;margin:6px 0 0}
+.days li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);margin:0}
+.days li:first-child{border-top:0}
+.days .t{flex:1}.days .t b{display:block;font-weight:500}
+.methods-line{font-size:14.5px;color:var(--muted)}
+.what{font-size:15.5px;color:var(--muted);margin:4px 0 12px}
+.pill{display:inline-block;font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--extra);color:var(--muted);white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.now{background:var(--accent-soft);color:var(--accent-ink)}
+.summary li{margin:7px 0}
+.prewrap{white-space:pre-wrap}
+.saved{font-size:13px;color:var(--soft);text-align:right;margin-top:6px}
+</style>
 </head>
 <body>
-<div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
 <main id="app" aria-live="polite"></main>
 <noscript><p style="text-align:center;padding:40px">Delta Daily needs JavaScript switched on.</p></noscript>
 <script>
@@ -22,79 +43,37 @@
   'use strict';
 
   /* ---------- Settings ---------- */
-  var STORE_KEY = 'deltaDaily.v1';
-  var DATA_FILES = { items: 'data/items.json', spotit: 'data/spotit.json', teachback: 'data/teachback.json', mocks: 'data/mocks.json' };
-  var CYCLE = 7;              // sessions per cycle
-  var REVIEW_MAX = 8;          // most review items in one session, to keep sessions near 15 minutes
-  var NEW_MINUTES_MAX = 10;   // a second new item is added only if both fit in this many minutes
-  var LOADING_MS = 1600;      // how long the calm loading screen stays at least
+  var STORE_KEY = 'deltaDaily.lessons';   // the new lesson log
+  var OLD_KEY = 'deltaDaily.v1';          // the earlier version's data: never changed, only included in backups
+  var DATA_FILE = 'data/lessons.json';
+  var REVIEW_MAX = 12;                     // most flashcards in the warm-up review
+  var REVIEW_MAX_LAST_DAY = 20;
+  var LOADING_MS = 1200;                   // the calm opening screen. Nothing else in the app is timed.
 
-  /* ---------- Today's slogan and colour ----------
-     Both are picked from today's date, so they stay the same all day and change tomorrow.
-     To add a slogan, add a line to SLOGANS. To change a colour, edit COLOURS. */
+  var STEP_NAMES = { review: 'Review', recall: 'Recall', quiz: 'Quiz', exam: 'Exam-style answer', readback: 'Read back', teachback: 'Teach-back' };
+  var STEP_INFO = {
+    review: 'Flashcards from earlier days, plus anything you marked “not yet”. Answer in your head, then check.',
+    recall: 'Before you look at any notes, write everything you remember about each method. Then compare with the key points and tick what you included.',
+    quiz: 'Short questions. Write your answer, then check it and mark yourself honestly. Anything marked “not yet” comes back in a later review.',
+    exam: 'One exam-style question. Write your answer in notes or prose, then compare with the model and tick the checklist.',
+    readback: 'Read my summary of each chapter. Open your copy at the pages shown and check anything you missed in your recall.',
+    teachback: 'Explain the week’s hardest method simply, as if to a new teacher.'
+  };
+
+  /* ---------- Today's slogan and colour (picked from the date) ---------- */
   var SLOGANS = [
-    'Take a breath. You have time.',
-    'A little, often, adds up to a lot.',
-    'Small steps still move you forward.',
-    'Today, just show up. That is enough.',
-    'Curiosity first, marks later.',
-    'Every term you learn is yours to keep.',
-    'Slow and steady makes it stick.',
-    'Mistakes are where the learning lives.',
-    'You already know more than you did last week.',
-    'Fifteen calm minutes beat an anxious hour.',
-    'Be as patient with yourself as you are with your learners.',
-    'Understanding grows quietly.',
-    'One idea at a time.',
-    'Notice, name, explain. That is the whole job.',
-    'Good teachers keep learning. Here you are.',
-    'Write it in your own words and it becomes yours.',
-    'Rest is part of studying too.',
-    'Gentle progress is still progress.',
-    'Start where you are.',
-    'Each answer you write is practice for the real thing.',
-    'Being unsure is the start of knowing.',
-    'Read the question twice. Answer it once, clearly.',
-    'Today is a fresh page.',
-    'Learning is a long walk, not a race.',
-    'Your experience in the classroom counts. Use it.',
-    'Clear beats clever.',
-    'Precise words, simple examples.',
-    'Keep going. Kindly.',
-    'You are building something that lasts.',
-    'There is no wrong day to begin again.',
-    'Think like a learner, write like an examiner.',
-    'Wrong answers come back so you can get them right.',
-    'A quiet mind remembers more.',
-    'Light the lamp, open the book, begin.',
-    'Little by little, the picture fills in.',
-    'Trust the process. It is working.',
-    'Explain it simply and you truly know it.',
-    'One cup of tea, one session, one step.',
-    'What you practise, you grow.',
-    'Today counts, however small it feels.',
-    'Let the examples do the explaining.',
-    'Knowledge settles while you sleep.',
-    'Sharpen the pencil. Begin.',
-    'Form, meaning, use. Breathe. Repeat.',
-    'Be proud of turning up.',
-    'You do not have to know it all today.',
-    'Questions are a good sign.',
-    'Every learner error tells a story.',
-    'The more you notice, the more you see.',
-    'Calm study, clear thinking.',
-    'Steady hands, steady progress.',
-    'A good answer starts with a good question.',
-    'Your future learners will thank you.',
-    'Small, regular, kind. That is the method.',
-    'Some days are slow. Slow is fine.',
-    'Make a cup of something warm and begin.',
-    'Read, write, check, smile.',
-    'The page is patient. So can you be.',
-    'Bit by bit, it becomes second nature.',
-    'Well done for being here.'
+    'Take a breath. You have time.', 'A little, often, adds up to a lot.', 'Small steps still move you forward.',
+    'Curiosity first, marks later.', 'Slow and steady makes it stick.', 'Mistakes are where the learning lives.',
+    'Be as patient with yourself as you are with your learners.', 'Understanding grows quietly.', 'One idea at a time.',
+    'Good teachers keep learning. Here you are.', 'Write it in your own words and it becomes yours.', 'Rest is part of studying too.',
+    'Gentle progress is still progress.', 'Start where you are.', 'Being unsure is the start of knowing.',
+    'Read the question twice. Answer it once, clearly.', 'Today is a fresh page.', 'Learning is a long walk, not a race.',
+    'Your experience in the classroom counts. Use it.', 'Clear beats clever.', 'Keep going. Kindly.',
+    'Think like a learner, write like an examiner.', 'A quiet mind remembers more.', 'Light the lamp, open the book, begin.',
+    'Explain it simply and you truly know it.', 'One cup of tea, one page, one step.', 'Knowledge settles while you sleep.',
+    'Every method was someone’s best idea.', 'Questions are a good sign.', 'The page is patient. So can you be.',
+    'Well done for being here.', 'Take your time. There is no clock here.'
   ];
-  // Warm paper accents, one per day of the week cycle. Each keeps white text readable on buttons.
   var COLOURS = [
     { name: 'terracotta', accent: '#a9553a', ink: '#86402a', soft: '#f5e2d6', feature: '#f1d6c4', highlight: '#f6dcc6' },
     { name: 'sage',       accent: '#4c7056', ink: '#385541', soft: '#e1ebe1', feature: '#d3e3d4', highlight: '#d9e8d6' },
@@ -104,933 +83,379 @@
     { name: 'rose',       accent: '#a3485a', ink: '#823745', soft: '#f6e1e4', feature: '#f0d0d6', highlight: '#f4d6db' },
     { name: 'dusk blue',  accent: '#4d5f82', ink: '#3b4966', soft: '#e3e7f0', feature: '#d3dae8', highlight: '#d9dfec' }
   ];
-  function dayNumber() {
-    var d = new Date();
-    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-  }
-  function todaysSlogan() {
-    return SLOGANS[(dayNumber() * 37) % SLOGANS.length];
-  }
-  (function applyTodaysColour() {
+  function dayNumber() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function todaysSlogan() { return SLOGANS[(dayNumber() * 37) % SLOGANS.length]; }
+  (function () {
     try {
       var c = COLOURS[dayNumber() % COLOURS.length], r = document.documentElement.style;
       r.setProperty('--accent', c.accent); r.setProperty('--accent-ink', c.ink); r.setProperty('--accent-soft', c.soft);
       r.setProperty('--feature', c.feature); r.setProperty('--highlight', c.highlight);
-      document.documentElement.setAttribute('data-colour', c.name);
-    } catch (e) { /* keep the default terracotta */ }
+    } catch (e) {}
   })();
 
-
-  var D = { items: [], spotit: [], teachback: [], mocks: [] };
-  var S = null;               // saved state
+  /* ---------- State ---------- */
+  var W = null;            // the week's lessons (from data/lessons.json)
+  var S = null;            // saved progress
   var storageOK = true;
-  var dataError = '';
-  var ready = false;
-  var pendingConfirm = '';
-  var importBuffer = null;
   var app = document.getElementById('app');
-  var timerHandle = null;
+  var view = { page: 'home', dayId: null, step: 0 };
+  var message = '';
 
-  /* ---------- Storage ---------- */
-  function blankState() {
-    return { v: 1, completed: 0, items: {}, wrong: [], used: { spotit: {}, teachback: {}, mocks: {} }, log: [], current: null };
-  }
-  function tidy(o) {
-    var b = blankState();
-    o = o && typeof o === 'object' ? o : {};
-    b.completed = typeof o.completed === 'number' ? o.completed : 0;
-    b.items = o.items && typeof o.items === 'object' ? o.items : {};
-    b.wrong = Array.isArray(o.wrong) ? o.wrong : [];
-    b.used = { spotit: {}, teachback: {}, mocks: {} };
-    if (o.used) ['spotit', 'teachback', 'mocks'].forEach(function (k) { if (o.used[k]) b.used[k] = o.used[k]; });
-    b.log = Array.isArray(o.log) ? o.log : [];
-    b.current = o.current || null;
-    if (o.pausedDaily) b.pausedDaily = o.pausedDaily;
-    return b;
-  }
-  function loadState() {
+  function blank() { return { v: 2, current: null, days: {}, missed: {}, log: [] }; }
+  function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      return raw ? tidy(JSON.parse(raw)) : blankState();
-    } catch (e) { storageOK = false; return blankState(); }
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o || typeof o !== 'object') return blank();
+      var b = blank();
+      b.current = o.current || null; b.days = o.days || {}; b.missed = o.missed || {}; b.log = Array.isArray(o.log) ? o.log : [];
+      return b;
+    } catch (e) { storageOK = false; return blank(); }
   }
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); storageOK = true; }
     catch (e) { storageOK = false; }
   }
-  var saveTimer = null;
-  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
 
-  /* ---------- Small helpers ---------- */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  /* ---------- Helpers ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function paras(s) { return esc(s).split(/\n\n+/).map(function (p) { return '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join(''); }
+  function nowISO() { return new Date().toISOString(); }
+  function niceDate(iso) { try { return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } }
+  function dayById(id) { for (var i = 0; i < W.days.length; i++) if (W.days[i].id === id) return W.days[i]; return null; }
+  function stepsFor(d) { return d.mixed ? ['review', 'quiz', 'exam', 'teachback'] : ['review', 'recall', 'quiz', 'exam', 'readback']; }
+  function dayState(id) {
+    if (!S.days[id]) S.days[id] = { step: 0, started: nowISO(), review: {}, recall: {}, quiz: {}, exam: { text: '', shown: false, ticks: [] }, teach: '', done: null };
+    return S.days[id];
   }
-  function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
-  function md(s) {
-    return String(s || '').split(/\n{2,}/).map(function (p) { return '<p>' + inline(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  function currentDayId() {
+    if (S.current && dayById(S.current)) return S.current;
+    for (var i = 0; i < W.days.length; i++) if (!(S.days[W.days[i].id] && S.days[W.days[i].id].done)) return W.days[i].id;
+    return null;
   }
-  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
-  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
-  function item(id) { return byId(D.items, id); }
-  function mins(it) { return (it && it.minutes) || 3; }
-  function taskLabel(t) {
-    var m = /^P(\d)T(\d)$/.exec(t || '');
-    return m ? 'Paper ' + m[1] + ' · Task ' + m[2] : (t || '');
-  }
-  function itemTitle(it) {
-    if (!it) return 'Item';
-    if (it.title) return it.title;
-    if (it.term) return cap(it.term.replace(/\s*\(.*\)\s*$/, ''));
-    var words = it.id.replace(/^[a-z]+-/, '').replace(/-\d+$/, '').split('-').map(function (w) {
-      return (w.length <= 3 && ['and', 'of', 'the', 'to', 'in', 'vs'].indexOf(w) < 0) ? w.toUpperCase() : w;
-    });
-    return cap(words.join(' '));
-  }
-  function fmtDate(ts) {
-    try { return new Date(ts).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
-    catch (e) { return ''; }
-  }
-  function isRight(score, max) { return max <= 3 ? score >= max : score / max >= 0.7; }
-  function countSentences(t) {
-    t = String(t || '').trim(); if (!t) return 0;
-    return t.split(/[.!?]+(?:\s+|$)/).filter(function (x) { return x.trim().length > 1; }).length;
-  }
-  function deeper(g) {
-    if (!g || !g.book) return '';
-    return '<div class="deeper">Go deeper: <b>' + esc(g.book) + '</b>' + (g.look ? '. Look up ' + esc(g.look) + '.' : '') + '</div>';
+  function quizItems(d) {
+    if (d.mixed) return d.quiz;
+    var out = []; d.methods.forEach(function (m) { m.quiz.forEach(function (q) { out.push(q); }); }); return out;
   }
 
-  /* ---------- Task 1 flip drill: matching terms ---------- */
-  function norm(s) {
-    return String(s || '').toLowerCase().normalize('NFC')
-      .replace(/[‐-―-]/g, ' ')
-      .replace(/[^\p{L}\p{N}\s]/gu, '')
-      .replace(/\s+/g, ' ').trim()
-      .replace(/^(a|an|the) /, '')
-      .replace(/iz(e|ed|es|ing|ation|ations)\b/g, 'is$1');
-  }
-  function termVariants(term, accept) {
-    var out = [];
-    if (term) {
-      out.push(term);
-      var m = /^(.*?)\s*\((.*)\)\s*$/.exec(term);
-      if (m) { out.push(m[1]); out.push(m[2]); }
-    }
-    (accept || []).forEach(function (a) { if (a) out.push(a); });
-    return out;
-  }
-  function termMatches(answer, term, accept) {
-    var a = norm(answer); if (!a) return false;
-    return termVariants(term, accept).some(function (v) { return norm(v) === a; });
-  }
-  function maskTerm(s, it) {
-    s = String(s || '');
-    termVariants(it.term, it.accept).sort(function (a, b) { return b.length - a.length; }).forEach(function (v) {
-      var re = new RegExp('\\b' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(e?s)?\\b', 'gi');
-      s = s.replace(re, '_____');
-    });
-    return s;
-  }
-  function clue(it) {
-    var d = it.clue || (it.modelAnswer && it.modelAnswer[0]) || '';
-    d = cap(maskTerm(d.replace(/^definition:\s*/i, ''), it));
-    return { def: d, ex: it.example ? maskTerm(it.example, it) : '' };
-  }
-
-  /* ---------- Planning a session ---------- */
-  function slotInfo() {
-    var c = S.completed;
-    return { n: c + 1, cycle: Math.floor(c / CYCLE) + 1, slot: (c % CYCLE) + 1 };
-  }
-  function orderedItems() {
-    return D.items.map(function (it, i) { return { it: it, i: i }; })
-      .sort(function (a, b) { return ((a.it.batch || 0) - (b.it.batch || 0)) || (a.i - b.i); })
-      .map(function (x) { return x.it; });
-  }
-  function pickNew() {
-    var known = {}; D.items.forEach(function (it) { known[it.id] = true; });
-    var have = {}; Object.keys(S.items).forEach(function (id) { have[id] = true; });
-    var ready = function (it) {
-      return (it.prerequisites || []).every(function (p) { return have[p] || !known[p]; });
-    };
-    var out = [], list = orderedItems();
-    for (var i = 0; i < list.length; i++) {
-      var it = list[i];
-      if (have[it.id] || !ready(it)) continue;
-      if (!out.length) { out.push(it); have[it.id] = true; continue; }
-      if (mins(out[0]) + mins(it) <= NEW_MINUTES_MAX) out.push(it);
-      break;
-    }
-    return out;
-  }
-  function lastNewIds() {
-    for (var i = S.log.length - 1; i >= 0; i--) {
-      var e = S.log[i];
-      if (e.kind !== 'extra' && e.newIds && e.newIds.length) return e.newIds;
-    }
-    return [];
-  }
-  function reviewIds() {
-    // Last session's new items first, then items still to get right (least recently seen first), up to REVIEW_MAX.
-    var ids = [];
-    var wrong = S.wrong.slice().sort(function (a, b) { return ((S.items[a] || {}).last || 0) - ((S.items[b] || {}).last || 0); });
-    lastNewIds().concat(wrong).forEach(function (id) { if (item(id) && ids.indexOf(id) < 0 && ids.length < REVIEW_MAX) ids.push(id); });
-    return ids;
-  }
-  function pickFrom(list, used, cycle) {
-    if (!list.length) return null;
-    var unseen = list.filter(function (x) { return !(x.id in used); });
-    if (unseen.length) {
-      var same = unseen.filter(function (x) { return x.batch === cycle; });
-      if (same.length) return same[0];
-      return unseen.slice().sort(function (a, b) { return (a.batch || 0) - (b.batch || 0); })[0];
-    }
-    return list.slice().sort(function (a, b) { return used[a.id] - used[b.id]; })[0];
-  }
-  function buildPlan() {
-    var si = slotInfo(), steps = [], kind = 'daily';
-    if (si.slot === CYCLE) {
-      var m = pickFrom(D.mocks, S.used.mocks, si.cycle);
-      if (m) { steps.push({ k: 'mock', id: m.id, phase: 'intro' }); kind = 'mock'; }
-    }
-    if (!steps.length) {
-      reviewIds().forEach(function (id) {
-        steps.push({ k: 'review', id: id, mode: item(id).term ? 'flip' : 'recall', phase: 'answer' });
+  // Every flashcard-able thing, by id: method cards, quiz questions, warm-up cards.
+  var CARDS = {};
+  function indexCards() {
+    W.days.forEach(function (d) {
+      (d.warmup || []).forEach(function (c) { CARDS[c.id] = { front: c.front, back: c.back, src: 'Warm-up' }; });
+      d.methods.forEach(function (m) {
+        m.cards.forEach(function (c) { CARDS[c.id] = { front: c.front, back: c.back, src: m.title, dayIdx: d.day }; });
+        m.quiz.forEach(function (q) { CARDS[q.id] = { front: q.q, back: q.a, src: m.title, dayIdx: d.day }; });
       });
-      pickNew().forEach(function (it) { steps.push({ k: 'new', id: it.id, phase: 'answer' }); });
-      if (si.slot === 3) {
-        var s = pickFrom(D.spotit, S.used.spotit, si.cycle);
-        if (s) { steps.push({ k: 'spotit', id: s.id, phase: 'answer', picked: [] }); kind = 'spotit'; }
-      }
-      if (si.slot === 6) {
-        var t = pickFrom(D.teachback, S.used.teachback, si.cycle);
-        if (t) { steps.push({ k: 'teachback', id: t.id, phase: 'answer' }); kind = 'teachback'; }
-      }
-    }
-    return { n: si.n, cycle: si.cycle, slot: si.slot, kind: kind, steps: steps, idx: 0, startedAt: Date.now(), extra: false };
-  }
-  function planMinutes(plan) {
-    var t = 0;
-    plan.steps.forEach(function (st) {
-      if (st.k === 'review') t += st.mode === 'flip' ? 0.7 : 2;
-      else if (st.k === 'new') t += mins(item(st.id));
-      else if (st.k === 'spotit') t += (byId(D.spotit, st.id) || {}).minutes || 5;
-      else if (st.k === 'teachback') t += (byId(D.teachback, st.id) || {}).minutes || 4;
-      else if (st.k === 'mock') t += (byId(D.mocks, st.id) || {}).totalMinutes || 15;
+      if (d.mixed) d.quiz.forEach(function (q) { CARDS[q.id] = { front: q.q, back: q.a, src: 'Mixed quiz', dayIdx: d.day }; });
     });
-    return Math.max(1, Math.round(t));
   }
-  var KIND_NAME = { daily: 'Daily routine', spotit: 'Daily routine + Spot it', teachback: 'Daily routine + teach-back', mock: 'Timed mini-mock', extra: 'Extra practice' };
-  function slotKindName(slot) {
-    return slot === 3 ? KIND_NAME.spotit : slot === 6 ? KIND_NAME.teachback : slot === CYCLE ? KIND_NAME.mock : KIND_NAME.daily;
-  }
-
-  /* ---------- Recording results ---------- */
-  function recordItem(id, right, sessionN, isNew) {
-    var rec = S.items[id] || { intro: sessionN, attempts: 0 };
-    if (isNew && !S.items[id]) rec.intro = sessionN;
-    rec.attempts = (rec.attempts || 0) + 1;
-    rec.last = sessionN;
-    rec.right = !!right;
-    S.items[id] = rec;
-    var w = S.wrong.indexOf(id);
-    if (right && w >= 0) S.wrong.splice(w, 1);
-    if (!right && w < 0) S.wrong.push(id);
-  }
-  function stepScore(st) {
-    if (st.k === 'review' && st.mode === 'flip') return { score: st.right ? 1 : 0, max: 1 };
-    if (st.k === 'review' || st.k === 'new') {
-      var cl = item(st.id).checklist || [];
-      return sumTicks(cl, st.ticks);
-    }
-    if (st.k === 'teachback') {
-      var tb = byId(D.teachback, st.id); var n = (tb.checklist || []).length;
-      return { score: (st.ticks || []).length, max: n };
-    }
-    if (st.k === 'spotit') {
-      var sp = byId(D.spotit, st.id);
-      return { score: spotFound(sp, st).length, max: sp.targets.length };
-    }
-    if (st.k === 'mock') return mockScore(st);
-    return { score: 0, max: 0 };
-  }
-  function sumTicks(cl, ticks) {
-    var max = 0, score = 0; ticks = ticks || [];
-    cl.forEach(function (c, i) { var m = c.marks || 1; max += m; if (ticks.indexOf(i) >= 0) score += m; });
-    return { score: score, max: max };
-  }
-  function finishStep(cur, st) {
-    if (cur.extra) return;
-    if (st.k === 'review' || st.k === 'new') {
-      var sc = stepScore(st);
-      var right = st.mode === 'flip' ? !!st.right : isRight(sc.score, sc.max);
-      recordItem(st.id, right, cur.n, st.k === 'new');
-    }
-    if (st.k === 'mock') {
-      var m = byId(D.mocks, st.id);
-      m.sections.forEach(function (sec, si) {
-        sec.questions.forEach(function (q, qi) {
-          if (q.itemId && S.items[q.itemId]) {
-            var r = mockQScore(sec, q, st, si + '-' + qi);
-            recordItem(q.itemId, isRight(r.score, r.max), cur.n, false);
-          }
-        });
+  function buildReview(d) {
+    var ids = [], seen = {};
+    function add(id) { if (CARDS[id] && !seen[id]) { seen[id] = 1; ids.push(id); } }
+    var max = d.mixed ? REVIEW_MAX_LAST_DAY : REVIEW_MAX;
+    Object.keys(S.missed).forEach(add);
+    var earlier = W.days.filter(function (x) { return x.day < d.day; });
+    if (!earlier.length && d.warmup) d.warmup.forEach(function (c) { add(c.id); });
+    // newest day first, then one card from each older method, rotating by day
+    for (var k = earlier.length - 1; k >= 0 && ids.length < max; k--) {
+      earlier[k].methods.forEach(function (m, j) {
+        if (ids.length >= max) return;
+        var pick = k === earlier.length - 1 ? m.cards : [m.cards[(d.day + j) % m.cards.length]];
+        pick.forEach(function (c) { if (ids.length < max) add(c.id); });
       });
     }
-  }
-  function finishSession() {
-    var cur = S.current;
-    var entry = {
-      n: cur.extra ? null : cur.n, cycle: cur.cycle, slot: cur.slot, kind: cur.extra ? 'extra' : cur.kind,
-      date: Date.now(), minutes: Math.max(1, Math.round((Date.now() - cur.startedAt) / 60000)),
-      newIds: [], parts: []
-    };
-    cur.steps.forEach(function (st) {
-      var sc = stepScore(st), p = { type: st.k, id: st.id, score: sc.score, max: sc.max };
-      if (st.k === 'review' || st.k === 'new') {
-        var it = item(st.id);
-        p.title = itemTitle(it); p.task = it.examTask; p.mode = st.mode || 'answer';
-        p.answer = st.answer || ''; p.right = st.mode === 'flip' ? !!st.right : isRight(sc.score, sc.max);
-        if (st.k === 'new') entry.newIds.push(st.id);
-      } else if (st.k === 'spotit') {
-        var sp = byId(D.spotit, st.id); p.title = sp.title; p.task = sp.examTask;
-        p.answer = 'Found: ' + spotFound(sp, st).map(function (t) { return '"' + targetText(sp, t.id) + '"'; }).join(', ');
-      } else if (st.k === 'teachback') {
-        p.title = 'Teach-back'; p.answer = st.answer || '';
-      } else if (st.k === 'mock') {
-        var m = byId(D.mocks, st.id); p.title = m.title; p.sections = [];
-        m.sections.forEach(function (sec, si) {
-          var s2 = { title: sec.title, task: sec.examTask, score: 0, max: 0, questions: [] };
-          sec.questions.forEach(function (q, qi) {
-            var key = si + '-' + qi, r = mockQScore(sec, q, st, key);
-            s2.score += r.score; s2.max += r.max;
-            s2.questions.push({ prompt: q.prompt, answer: (st.ans || {})[key] || '', score: r.score, max: r.max });
-          });
-          p.sections.push(s2);
-        });
-      }
-      entry.parts.push(p);
-      if (!cur.extra) {
-        if (st.k === 'spotit') S.used.spotit[st.id] = cur.n;
-        if (st.k === 'teachback') S.used.teachback[st.id] = cur.n;
-        if (st.k === 'mock') S.used.mocks[st.id] = cur.n;
-      }
-    });
-    S.log.push(entry);
-    if (!cur.extra) S.completed += 1;
-    S.current = null;
-    if (cur.extra && S.pausedDaily) { S.current = S.pausedDaily; delete S.pausedDaily; }
-    save();
-    stopTimer();
-    go('done');
+    return ids.slice(0, max);
   }
 
-  /* ---------- Spot it helpers ---------- */
-  function spotTokens(sp) {
-    // Returns an array of {key, text, target?} pieces; plain text is split into tappable words.
-    var out = [];
-    sp.segments.forEach(function (seg, si) {
-      if (typeof seg === 'string') {
-        seg.split(/(\s+)/).forEach(function (w, wi) {
-          if (!w) return;
-          if (/^\s+$/.test(w)) out.push({ space: w });
-          else out.push({ key: 'p' + si + '.' + wi, text: w });
-        });
-      } else {
-        out.push({ key: 't:' + seg.target, text: seg.text, target: seg.target });
-      }
-    });
-    return out;
-  }
-  function targetText(sp, tid) {
-    for (var i = 0; i < sp.segments.length; i++) { var s = sp.segments[i]; if (typeof s !== 'string' && s.target === tid) return s.text; }
-    return '';
-  }
-  function spotFound(sp, st) {
-    var picked = st.picked || [];
-    return sp.targets.filter(function (t) { return picked.indexOf('t:' + t.id) >= 0; });
+  /* ---------- Rendering ---------- */
+  function render(still) {
+    if (!W) return;
+    var h = '';
+    if (!storageOK) h += '<div class="banner">Your browser isn’t letting Delta Daily save. Your answers will be lost when you close the page. Try turning off private browsing.</div>';
+    if (message) { h += '<div class="banner">' + esc(message) + '</div>'; message = ''; }
+    if (view.page === 'home') h += homePage();
+    else if (view.page === 'day') h += dayPage();
+    else if (view.page === 'log') h += logPage();
+    else if (view.page === 'backup') h += backupPage();
+    app.innerHTML = '<div' + (still ? '' : ' class="fade"') + '>' + h + '</div>';
+    if (!still) window.scrollTo(0, 0);
   }
 
-  /* ---------- Mock helpers ---------- */
-  function isLabelling(sec) { return sec.examTask === 'P1T1'; }
-  function mockQParts(q) {
-    if (q.itemId && item(q.itemId)) {
-      var it = item(q.itemId);
-      return { model: it.modelAnswer || [], checklist: it.checklist || [] };
-    }
-    return { model: q.modelAnswer || [], checklist: q.checklist || [{ text: 'Covers the main point accurately', marks: 1 }] };
+  function header(sub) {
+    return '<header class="center" style="margin:6px 0 16px"><h1>Delta Daily</h1>' + (sub ? '<p class="slogan">' + esc(sub) + '</p>' : '') + '</header>';
   }
-  function mockQScore(sec, q, st, key) {
-    if (isLabelling(sec)) {
-      var ok = termMatches((st.ans || {})[key], q.answer, q.accept);
-      if ((st.override || {})[key]) ok = true;
-      return { score: ok ? 1 : 0, max: 1 };
-    }
-    return sumTicks(mockQParts(q).checklist, (st.ticks || {})[key]);
-  }
-  function mockScore(st) {
-    var m = byId(D.mocks, st.id), score = 0, max = 0;
-    m.sections.forEach(function (sec, si) {
-      sec.questions.forEach(function (q, qi) { var r = mockQScore(sec, q, st, si + '-' + qi); score += r.score; max += r.max; });
-    });
-    return { score: score, max: max };
-  }
-  function startTimer() {
-    stopTimer();
-    timerHandle = setInterval(paintTimer, 1000);
-    paintTimer();
-  }
-  function stopTimer() { if (timerHandle) clearInterval(timerHandle); timerHandle = null; }
-  function paintTimer() {
-    var el = document.getElementById('timer'); var cur = S.current;
-    if (!el || !cur) { stopTimer(); return; }
-    var st = cur.steps[cur.idx]; var m = byId(D.mocks, st.id);
-    var left = Math.round((st.timerStart + m.totalMinutes * 60000 - Date.now()) / 1000);
-    var a = Math.abs(left), txt = Math.floor(a / 60) + ':' + ('0' + (a % 60)).slice(-2);
-    if (left >= 0) { el.textContent = txt + ' left'; el.className = ''; }
-    else { el.textContent = "Time's up · +" + txt + '. Finish your sentence, then mark.'; el.className = 'over'; }
+  function nav() {
+    return '<nav class="nav"><button class="btn" data-go="home">Home</button><button class="btn" data-go="log">My log</button><button class="btn" data-go="backup">Backup</button></nav>';
   }
 
-  /* ---------- Routing ---------- */
-  function go(view) {
-    if (location.hash === '#' + view) render(); else location.hash = view;
-  }
-  function currentView() {
-    var h = location.hash.replace('#', '');
-    if (h === 'session' && !(S && S.current)) return 'home';
-    return ['home', 'session', 'log', 'extras', 'about', 'done'].indexOf(h) >= 0 ? h : 'home';
-  }
-  window.addEventListener('hashchange', function () { pendingConfirm = ''; render(); window.scrollTo(0, 0); });
-
-  function render() {
-    if (!ready) return;
-    var v = currentView();
-    if (v !== 'session') stopTimer();
-    var html = banners();
-    if (v === 'home') html += viewHome();
-    else if (v === 'session') html += viewSession();
-    else if (v === 'log') html += viewLog();
-    else if (v === 'extras') html += viewExtras();
-    else if (v === 'about') html += viewAbout();
-    else if (v === 'done') html += viewDone();
-    app.innerHTML = '<div class="fade">' + html + '</div>';
-    if (v === 'session') afterSessionRender();
-  }
-  function banners() {
-    var b = '';
-    if (dataError) b += '<div class="banner">' + dataError + '</div>';
-    if (!storageOK) b += '<div class="banner">This browser isn\'t saving your progress (private browsing or blocked storage). Use <a href="#log">Export</a> at the end of each session so nothing is lost.</div>';
-    return b;
-  }
-
-  /* ---------- Views ---------- */
-  function viewLoading() {
-    app.innerHTML = '<div class="loading"><div class="breath" aria-hidden="true"></div><div><h1>Delta Daily</h1>' +
-      '<p class="slogan">' + esc(todaysSlogan()) + '</p></div></div>';
-  }
-
-  function cycleDots(slot, doneUpTo) {
-    var h = '<div class="dots" aria-label="Session ' + slot + ' of ' + CYCLE + ' in this cycle">';
-    for (var i = 1; i <= CYCLE; i++) {
-      var c = i < slot ? 'done' : (i === slot ? 'now' : '');
-      if (doneUpTo != null) c = i <= doneUpTo ? 'done' : '';
-      h += '<span class="dot ' + c + '">' + (i === CYCLE ? 'M' : i) + '</span>';
-    }
-    return h + '</div>';
-  }
-
-  function viewHome() {
-    var cur = S.current && !S.current.extra ? S.current : null;
-    var si = cur ? { n: cur.n, cycle: cur.cycle, slot: cur.slot } : slotInfo();
-    var plan = cur || buildPlan();
-    var h = '<header class="center" style="padding:14px 0 6px"><h1>Delta Daily</h1>' +
-      '<p class="slogan">' + esc(todaysSlogan()) + '</p>' +
-      '<p class="muted small" style="margin-top:10px">Cycle ' + si.cycle + ' · Session ' + si.slot + ' of ' + CYCLE + '</p>' +
-      cycleDots(si.slot) + '</header>';
-
-    h += '<section class="panel" style="margin-top:12px"><h2>' + (cur ? 'Session in progress' : 'Today') + '</h2>';
-    h += '<p class="small muted">' + esc(slotKindName(si.slot)) + ' · about ' + planMinutes(plan) + ' minutes</p>';
-    if (!plan.steps.length) {
-      h += '<p>There\'s nothing to study yet. Check that the <b>data</b> folder sits beside delta-daily.html.</p></section>';
-      return h + homeNav();
-    }
-    var reviews = plan.steps.filter(function (s) { return s.k === 'review'; });
-    var news = plan.steps.filter(function (s) { return s.k === 'new'; });
-    var h2 = '<ul class="plan">';
-    if (plan.kind === 'mock') {
-      var m = byId(D.mocks, plan.steps[0].id);
-      h2 += '<li><span class="k">Mini-mock</span><span>' + esc(m.title) + ', ' + m.totalMinutes + ' minutes, timed. ' + esc(m.note || '') + '</span></li>';
+  function homePage() {
+    var h = header(todaysSlogan());
+    var cid = currentDayId();
+    if (cid) {
+      var d = dayById(cid), st = S.days[cid];
+      h += '<section class="panel"><div class="badges"><span class="badge">Day ' + d.day + ' of ' + W.days.length + '</span>' + (d.mixed ? '<span class="badge plain">Mixed review</span>' : '') + '</div>' +
+        '<h2>' + esc(d.title) + '</h2>' +
+        (d.methods.length ? '<p class="methods-line">' + d.methods.map(function (m) { return esc(m.title) + ' <span class="tiny">(ch. ' + m.chapter + ')</span>'; }).join(' · ') + '</p>' : '<p class="methods-line">All twenty methods from the week, mixed together.</p>') +
+        '<ul class="plan">' + stepsFor(d).map(function (s, i) {
+          var mark = st && st.step > i ? ' ✓' : '';
+          return '<li><span class="k">Step ' + (i + 1) + '</span><span><b>' + STEP_NAMES[s] + mark + '</b><br><span class="small muted">' + esc(STEP_INFO[s]) + '</span></span></li>';
+        }).join('') + '</ul>' +
+        '<div class="row end" style="margin-top:14px"><button class="btn primary" data-open="' + cid + '">' + (st ? 'Continue' : 'Start today’s lesson') + '</button></div></section>';
     } else {
-      if (reviews.length) {
-        var wrongN = reviews.filter(function (s) { return S.wrong.indexOf(s.id) >= 0; }).length;
-        h2 += '<li><span class="k">Review</span><span>' + reviews.length + ' item' + (reviews.length > 1 ? 's' : '') +
-          (wrongN ? ' (' + wrongN + ' still to get right)' : '') + '</span></li>';
-      }
-      if (news.length) {
-        h2 += '<li><span class="k">New</span><span>' + news.map(function (s) {
-          var it = item(s.id); return esc(itemTitle(it)) + ' <span class="tiny">' + esc(taskLabel(it.examTask)) + '</span>';
-        }).join('<br>') + '</span></li>';
-      } else {
-        h2 += '<li><span class="k">New</span><span class="muted">You\'ve met every item in the current files, so today is review only. New items appear when the next batch is uploaded.</span></li>';
-      }
-      plan.steps.forEach(function (s) {
-        if (s.k === 'spotit') h2 += '<li><span class="k">Spot it</span><span>' + esc(byId(D.spotit, s.id).title) + '</span></li>';
-        if (s.k === 'teachback') h2 += '<li><span class="k">Teach-back</span><span>Explain a concept to a new teacher in 3 sentences</span></li>';
-      });
+      h += '<section class="panel center"><h2>Week complete</h2><p class="muted">You’ve finished every day of this week’s reading. Well done. When your next reading is ready, the new lessons will appear here. You can open any day below to go over it again.</p></section>';
     }
-    h += h2 + '</ul>';
-    h += '<div class="row" style="margin-top:16px">' +
-      (cur ? '<button class="btn primary wide" data-act="resume">Carry on: step ' + (cur.idx + 1) + ' of ' + cur.steps.length + '</button>'
-           : '<button class="btn primary wide" data-act="start">Begin session</button>') + '</div>';
-    if (S.current && S.current.extra) h += '<p class="tiny center" style="margin-top:10px">You have unfinished extra practice. <a href="#session">Carry on with it</a>.</p>';
+    h += '<section class="panel"><h3>' + esc(W.title) + '</h3><ul class="days">' + W.days.map(function (d) {
+      var st = S.days[d.id], pill = st && st.done ? '<span class="pill good">Done</span>' : st ? '<span class="pill now">In progress</span>' : '';
+      return '<li><span class="t"><b>Day ' + d.day + ': ' + esc(d.title) + '</b><span class="methods-line">' +
+        (d.methods.length ? d.methods.map(function (m) { return esc(m.title); }).join(', ') : 'Mixed review of the week') + '</span></span>' + pill +
+        '<button class="btn" style="min-height:38px;padding:6px 14px;font-size:14px" data-open="' + d.id + '">Open</button></li>';
+    }).join('') + '</ul><p class="tiny" style="margin-top:10px">' + esc(W.note || '') + '</p></section>';
+    return h + nav();
+  }
+
+  function dayPage() {
+    var d = dayById(view.dayId), st = dayState(d.id), steps = stepsFor(d);
+    if (view.step >= steps.length) view.step = steps.length - 1;
+    var s = steps[view.step];
+    var h = '<div class="topbar"><button class="btn quiet" data-go="home">← Home</button><span>Day ' + d.day + ' · ' + esc(d.title) + '</span></div>';
+    h += '<div class="steps">' + steps.map(function (x, i) {
+      var cls = i === view.step ? 'now' : (st.step > i ? 'done' : '');
+      return '<button class="' + cls + '" data-step="' + i + '">' + (i + 1) + '. ' + STEP_NAMES[x] + '</button>';
+    }).join('') + '</div>';
+    h += '<section class="panel"><h2>' + STEP_NAMES[s] + '</h2><p class="what">' + esc(STEP_INFO[s]) + '</p>';
+    if (s === 'review') h += reviewStep(d, st);
+    if (s === 'recall') h += recallStep(d, st);
+    if (s === 'quiz') h += quizStep(d, st);
+    if (s === 'exam') h += examStep(d, st);
+    if (s === 'readback') h += readbackStep(d, st);
+    if (s === 'teachback') h += teachStep(d, st);
     h += '</section>';
-    return h + homeNav();
-  }
-  function homeNav() {
-    return '<nav class="nav" aria-label="Pages"><a class="btn" href="#log">Log</a><a class="btn" href="#extras">Extra practice</a><a class="btn" href="#about">How it works</a></nav>' +
-      '<p class="tiny center" style="margin-top:18px">No streaks and no deadlines. Missing a day never breaks the cycle.</p>';
-  }
-
-  /* ----- Session ----- */
-  function stepLabel(st) {
-    if (st.k === 'review') return st.mode === 'flip' ? 'Review · Task 1 drill' : 'Review';
-    if (st.k === 'new') return 'New item';
-    if (st.k === 'spotit') return 'Spot it';
-    if (st.k === 'teachback') return 'Teach-back';
-    if (st.k === 'mock') return 'Mini-mock';
-    return '';
-  }
-  function viewSession() {
-    var cur = S.current, st = cur.steps[cur.idx];
-    var pct = Math.round((cur.idx / cur.steps.length) * 100);
-    var h = '<div class="topbar"><span>' + esc(stepLabel(st)) + ' · ' + (cur.idx + 1) + ' of ' + cur.steps.length + '</span>' +
-      '<a href="#home" class="btn quiet" style="min-height:36px;padding:6px 8px">Pause</a></div>' +
-      '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
-    if (st.k === 'review' && st.mode === 'flip') h += viewFlip(st);
-    else if (st.k === 'review' || st.k === 'new') h += viewAnswer(st);
-    else if (st.k === 'spotit') h += viewSpot(st);
-    else if (st.k === 'teachback') h += viewTeach(st);
-    else if (st.k === 'mock') h += viewMock(st);
-    return h;
-  }
-  function nextBtn(label) {
-    var cur = S.current, last = cur.idx === cur.steps.length - 1;
-    return '<div class="row end" style="margin-top:18px"><button class="btn primary" data-act="next">' + esc(label || (last ? 'Finish session' : 'Continue')) + '</button></div>';
-  }
-  function badges(it) {
-    return '<div class="badges"><span class="badge">' + esc(taskLabel(it.examTask)) + '</span><span class="badge plain">' + esc(cap(String(it.topic || '').replace(/-/g, ' '))) +
-      '</span><span class="badge plain">About ' + mins(it) + ' min</span></div>';
-  }
-  function checklistHTML(cl, ticks, name) {
-    ticks = ticks || [];
-    return '<ul class="checks">' + cl.map(function (c, i) {
-      return '<li><label><input type="checkbox" data-tick="' + esc(name) + '" data-i="' + i + '"' + (ticks.indexOf(i) >= 0 ? ' checked' : '') + '>' +
-        '<span class="t">' + inline(c.text || c) + '</span>' + (c.marks != null ? '<span class="m">' + c.marks + ' mark' + (c.marks > 1 ? 's' : '') + '</span>' : '') + '</label></li>';
-    }).join('') + '</ul>';
-  }
-
-  function viewFlip(st) {
-    var it = item(st.id), c = clue(it);
-    var h = '<section class="panel"><div class="badges"><span class="badge">Paper 1 · Task 1 style</span><span class="badge plain">' + esc(cap(it.topic)) + '</span></div>' +
-      '<h2>What\'s the term?</h2><p class="prompt">' + inline(c.def) + '</p>' + (c.ex ? '<p class="muted small">e.g. ' + inline(c.ex) + '</p>' : '');
-    if (st.phase === 'answer') {
-      h += '<label class="field" for="flip">Your answer</label><input type="text" id="flip" data-bind="answer" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(st.answer || '') + '">' +
-        '<div class="row end" style="margin-top:14px"><button class="btn primary" data-act="flipcheck">Check</button></div></section>';
-      return h;
-    }
-    var main = it.term.replace(/\s*\(.*\)\s*$/, '');
-    var others = termVariants(it.term, it.accept).filter(function (v) { return norm(v) !== norm(main) && norm(v) !== norm(it.term); });
-    h += '<div class="result ' + (st.right ? 'good' : 'warn') + '">' + (st.right ? '✓ Yes: <b>' + esc(main) + '</b>' :
-      'Not quite' + (st.answer ? ' (you wrote “' + esc(st.answer) + '”)' : '') + '. The term is <b>' + esc(main) + '</b>.') + '</div>';
-    if (others.length) h += '<p class="small muted">Also accepted: ' + others.map(esc).join(', ') + '</p>';
-    if (!st.right && !st.autoRight) h += '<p class="small"><label><input type="checkbox" data-act="flipoverride"' + (st.override ? ' checked' : '') + '> Count it as right (e.g. a spelling slip). In the exam, spelling must be correct.</label></p>';
-    if (!st.right) h += '<p class="small muted">It will come back next session.</p>';
-    h += deeper(it.goDeeper) + '</section>' + nextBtn();
+    var last = view.step === steps.length - 1;
+    h += '<div class="row between" style="margin-top:14px">' +
+      (view.step > 0 ? '<button class="btn" data-step="' + (view.step - 1) + '">← Back</button>' : '<span></span>') +
+      (last ? (st.done ? '<span class="pill good">Finished ' + esc(niceDate(st.done)) + '</span>' : '<button class="btn primary" data-act="finish">Finish today</button>')
+            : '<button class="btn primary" data-act="next">Next: ' + STEP_NAMES[steps[view.step + 1]] + ' →</button>') + '</div>';
     return h;
   }
 
-  function viewAnswer(st) {
-    var it = item(st.id);
-    var h = '<section class="panel">' + badges(it) + '<h2>' + esc(itemTitle(it)) + '</h2><div class="prompt">' + md(it.prompt) + '</div>';
-    if (st.phase === 'answer') {
-      var needs = st.k === 'new';
-      h += '<label class="field" for="ans">' + (st.k === 'review' ? 'Jot the key points from memory' : 'Your answer') + '</label>' +
-        '<textarea id="ans" data-bind="answer" placeholder="Write before you look.">' + esc(st.answer || '') + '</textarea>' +
-        '<div class="row between" style="margin-top:14px"><span class="tiny" id="hint">' + (needs ? 'Write first, even roughly. Then compare.' : '') + '</span>' +
-        '<button class="btn primary" data-act="reveal" data-needs="' + (needs ? 1 : 0) + '"' + (needs && !String(st.answer || '').trim() ? ' disabled' : '') + '>Show model answer</button></div></section>';
-      return h;
-    }
-    h += '</section>';
-    h += '<section class="panel"><h3>Your answer</h3><div class="yours' + (st.answer ? '' : ' empty') + '">' + (st.answer ? esc(st.answer) : 'Nothing written') + '</div>' +
-      '<h3 style="margin-top:16px">Model answer</h3><ul class="model">' + (it.modelAnswer || []).map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul>' +
-      (it.example && !(it.modelAnswer || []).some(function (b) { return b.indexOf(it.example.slice(0, 20)) >= 0; }) ? '<div class="note"><b>Example:</b> ' + inline(it.example) + '</div>' : '') +
-      (it.examTip ? '<div class="note tip"><b>Exam tip:</b> ' + inline(it.examTip) + '</div>' : '') + '</section>';
-    var sc = stepScore(st);
-    h += '<section class="panel"><div class="row between"><h3 style="margin:0">Mark yourself</h3><span class="score" id="score">' + sc.score + ' / ' + sc.max + '</span></div>' +
-      '<p class="small muted" style="margin-top:4px">Tick only what your answer really says. ' + (sc.max <= 3 ? 'Full marks counts as right.' : '70% or more counts as right.') + ' Anything else comes back next session.</p>' +
-      checklistHTML(it.checklist || [], st.ticks, 'step') + deeper(it.goDeeper) + '</section>' + nextBtn('Save and continue');
-    return h;
-  }
-
-  function viewSpot(st) {
-    var sp = byId(D.spotit, st.id), toks = spotTokens(sp), checked = st.phase === 'done';
-    var picked = st.picked || [];
-    var kinds = {}; sp.targets.forEach(function (t) { kinds[t.id] = t.kind; });
-    var text = toks.map(function (t) {
-      if (t.space) return t.space.indexOf('\n') >= 0 ? '<br>' : ' ';
-      var cls = 'tok', p = picked.indexOf(t.key) >= 0;
-      if (!checked) { if (p) cls += ' picked'; }
-      else if (t.target) cls += p ? ' hit-' + (kinds[t.target] || 'feature') : ' miss';
-      else if (p) cls += ' extra';
-      var txt = esc(t.text).replace(/\n/g, '<br>');
-      return checked ? '<span class="' + cls + '">' + txt + '</span>'
-        : '<span class="' + cls + '" role="button" tabindex="0" aria-pressed="' + p + '" data-act="tok" data-key="' + esc(t.key) + '">' + txt + '</span>';
+  function reviewStep(d, st) {
+    if (!st.reviewIds) { st.reviewIds = buildReview(d); save(); }
+    if (!st.reviewIds.length) return '<p>Nothing to review yet. Go straight on to the next step.</p>';
+    return st.reviewIds.map(function (id, i) {
+      var c = CARDS[id]; if (!c) return '';
+      var r = st.review[id] || {};
+      var h = '<div class="block"><div class="badges"><span class="badge plain">' + (i + 1) + ' of ' + st.reviewIds.length + '</span><span class="badge plain">' + esc(c.src) + '</span>' + (S.missed[id] ? '<span class="badge warn">Not yet last time</span>' : '') + '</div>' +
+        '<div class="card-front">' + esc(c.front) + '</div>';
+      if (r.shown) {
+        h += '<div class="card-back">' + paras(c.back) + '</div><div class="row" style="margin-top:10px">' +
+          '<button class="btn' + (r.result === 'knew' ? ' primary' : '') + '" data-card="' + esc(id) + '" data-res="knew">I knew it</button>' +
+          '<button class="btn' + (r.result === 'not' ? ' primary' : '') + '" data-card="' + esc(id) + '" data-res="not">Not yet</button></div>';
+      } else h += '<div class="row" style="margin-top:10px"><button class="btn" data-reveal-card="' + esc(id) + '">Show answer</button></div>';
+      return h + '</div>';
     }).join('');
-    var h = '<section class="panel"><div class="badges"><span class="badge">' + esc(taskLabel(sp.examTask)) + ' style</span><span class="badge plain">About ' + (sp.minutes || 5) + ' min</span></div>' +
-      '<h2>' + esc(sp.title) + '</h2><p class="small muted">' + inline(sp.context) + '</p><p>' + inline(sp.instruction) + '</p>' +
-      '<div class="spot' + (checked ? ' checked' : '') + '">' + text + '</div>';
-    if (!checked) {
-      h += '<p class="tiny" style="margin-top:8px">Tap a word to mark it; tap again to unmark. Tapping any word in a phrase marks the part that matters.</p>' +
-        '<div class="row end" style="margin-top:14px"><button class="btn primary" data-act="spotcheck">Check</button></div></section>';
-      return h;
-    }
-    var found = spotFound(sp, st);
-    h += '<div class="legend"><span class="lg-strength">Strength found</span><span class="lg-weakness">Weakness found</span>' +
-      '<span class="lg-feature">Feature found</span><span class="lg-miss">Missed</span><span class="lg-extra">Not in the key</span></div>';
-    h += '<div class="result info">You found <b>' + found.length + ' of ' + sp.targets.length + '</b> points in the key.</div>';
-    if (picked.some(function (k) { return k.indexOf('t:') !== 0; })) h += '<p class="small muted">Grey words aren\'t in the key. Some may still be defensible: ask yourself whether you could justify them to an examiner.</p>';
-    h += '</section><section class="panel"><h3>The key</h3><ul class="tlist">' + sp.targets.map(function (t) {
-      var f = found.indexOf(t) >= 0, cls = t.kind === 'strength' ? 'good' : t.kind === 'weakness' ? 'warn' : '';
-      return '<li><div class="badges" style="margin-bottom:6px"><span class="badge ' + cls + '">' + esc(cap(t.kind)) + '</span><span class="badge plain">' + esc(t.area) + '</span>' +
-        '<span class="badge plain">' + (f ? '✓ found' : 'missed') + '</span></div><q>' + esc(targetText(sp, t.id)) + '</q><br><span class="small">' + inline(t.note) + '</span></li>';
-    }).join('') + '</ul></section>';
-    h += '<section class="panel"><h3>Examiner-style answer</h3><ul class="model">' + (sp.examinerAnswer || []).map(function (a) { return '<li>' + inline(a) + '</li>'; }).join('') + '</ul>' +
-      deeper(sp.goDeeper) + '</section>' + nextBtn();
+  }
+
+  function recallStep(d, st) {
+    return d.methods.map(function (m) {
+      var r = st.recall[m.id] || { text: '', shown: false, ticks: [] };
+      var h = '<div class="block"><h3>' + esc(m.title) + '</h3><p class="tiny">Chapter ' + m.chapter + ' · pp. ' + esc(m.pages) + '</p>' +
+        '<label class="field" for="rc-' + m.id + '">Everything you remember: who, when, beliefs, classroom techniques, criticisms</label>' +
+        '<textarea id="rc-' + m.id + '" data-input="recall" data-id="' + m.id + '">' + esc(r.text) + '</textarea>';
+      if (r.shown) {
+        h += '<p style="margin-top:12px"><b>Key points.</b> Tick the ones you included.</p><ul class="checks">' + m.keyPoints.map(function (k, i) {
+          return '<li><label><input type="checkbox" data-tick="recall" data-id="' + m.id + '" data-i="' + i + '"' + (r.ticks.indexOf(i) > -1 ? ' checked' : '') + '><span class="t">' + esc(k) + '</span></label></li>';
+        }).join('') + '</ul><p class="small muted" style="margin-top:8px">You recalled ' + r.ticks.length + ' of ' + m.keyPoints.length + '. Anything missing will be in the Read back step.</p>';
+      } else h += '<div class="row end" style="margin-top:10px"><button class="btn" data-reveal="recall" data-id="' + m.id + '">Compare with key points</button></div>';
+      return h + '</div>';
+    }).join('');
+  }
+
+  function quizStep(d, st) {
+    var items = quizItems(d);
+    var got = items.filter(function (q) { return st.quiz[q.id] && st.quiz[q.id].result === 'got'; }).length;
+    var marked = items.filter(function (q) { return st.quiz[q.id] && st.quiz[q.id].result; }).length;
+    var h = items.map(function (q, i) {
+      var r = st.quiz[q.id] || { text: '', shown: false, result: '' };
+      var x = '<div class="block"><p class="prompt"><span class="qn">' + (i + 1) + '.</span>' + esc(q.q) + '</p>' +
+        '<textarea style="min-height:90px" data-input="quiz" data-id="' + q.id + '" aria-label="Your answer to question ' + (i + 1) + '">' + esc(r.text) + '</textarea>';
+      if (r.shown) {
+        x += '<div class="card-back"><b>Model answer.</b> ' + paras(q.a) + '</div><div class="row" style="margin-top:10px">' +
+          '<button class="btn' + (r.result === 'got' ? ' primary' : '') + '" data-q="' + q.id + '" data-res="got">Got it</button>' +
+          '<button class="btn' + (r.result === 'not' ? ' primary' : '') + '" data-q="' + q.id + '" data-res="not">Not yet</button></div>';
+      } else x += '<div class="row end" style="margin-top:10px"><button class="btn" data-reveal="quiz" data-id="' + q.id + '">Check my answer</button></div>';
+      return x + '</div>';
+    }).join('');
+    if (marked) h += '<p class="result info">So far: <b>' + got + ' of ' + marked + '</b> marked “got it”.</p>';
     return h;
   }
 
-  function viewTeach(st) {
-    var tb = byId(D.teachback, st.id);
-    var h = '<section class="panel"><div class="badges"><span class="badge">Teach-back</span><span class="badge plain">About ' + (tb.minutes || 4) + ' min</span></div>' +
-      '<h2>Explain it to a new teacher</h2><div class="prompt">' + md(tb.prompt) + '</div>';
-    if (st.phase === 'answer') {
-      var n = countSentences(st.answer);
-      h += '<label class="field" for="ans">Your 3 sentences</label><textarea id="ans" data-bind="answer" placeholder="Plain language, one example.">' + esc(st.answer || '') + '</textarea>' +
-        '<div class="row between" style="margin-top:14px"><span class="tiny" id="hint">' + n + ' sentence' + (n === 1 ? '' : 's') + '</span>' +
-        '<button class="btn primary" data-act="reveal" data-needs="1"' + (String(st.answer || '').trim() ? '' : ' disabled') + '>Show model answer</button></div></section>';
-      return h;
-    }
-    h += '</section><section class="panel"><h3>Your answer</h3><div class="yours">' + esc(st.answer) + '</div>' +
-      '<h3 style="margin-top:16px">Model answer</h3><p>' + inline(tb.modelAnswer) + '</p></section>';
-    var sc = stepScore(st);
-    h += '<section class="panel"><div class="row between"><h3 style="margin:0">Mark yourself</h3><span class="score" id="score">' + sc.score + ' / ' + sc.max + '</span></div>' +
-      checklistHTML(tb.checklist || [], st.ticks, 'step') + deeper(tb.goDeeper) + '</section>' + nextBtn('Save and continue');
+  function examStep(d, st) {
+    var e = d.exam, r = st.exam;
+    var h = (d.note ? '<p class="note tip">' + esc(d.note) + '</p>' : '') + '<div class="prompt">' + paras(e.prompt) + '</div>' +
+      '<label class="field" for="exam-text">Your answer</label><textarea id="exam-text" style="min-height:260px" data-input="exam">' + esc(r.text) + '</textarea>';
+    if (r.shown) {
+      var total = 0, score = 0;
+      e.checklist.forEach(function (c, i) { total += c.marks; if (r.ticks.indexOf(i) > -1) score += c.marks; });
+      h += '<h3 style="margin-top:16px">Model answer</h3><ul class="model">' + e.model.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        '<p style="margin-top:12px"><b>Mark yourself.</b> Tick what your answer did.</p><ul class="checks">' + e.checklist.map(function (c, i) {
+          return '<li><label><input type="checkbox" data-tick="exam" data-i="' + i + '"' + (r.ticks.indexOf(i) > -1 ? ' checked' : '') + '><span class="t">' + esc(c.text) + '</span><span class="m">' + c.marks + ' marks</span></label></li>';
+        }).join('') + '</ul><p class="center" style="margin-top:12px"><span class="score">' + score + ' / ' + total + '</span></p>';
+    } else h += '<div class="row end" style="margin-top:10px"><button class="btn" data-reveal="exam">Show the model answer</button></div>';
     return h;
   }
 
-  function viewMock(st) {
-    var m = byId(D.mocks, st.id), h = '';
-    if (st.phase === 'intro') {
-      h += '<section class="panel"><h2>' + esc(m.title) + '</h2><p>' + inline(m.note || '') + '</p><ul class="plan">' + m.sections.map(function (sec) {
-        return '<li><span class="k">' + sec.minutes + ' min</span><span>' + esc(sec.title) + ' <span class="tiny">' + esc(taskLabel(sec.examTask)) + '</span></span></li>';
-      }).join('') + '</ul><p class="small muted" style="margin-top:12px">' + m.totalMinutes + ' minutes in total. The timer is a guide: when time\'s up, finish your sentence and move on to marking. Your answers are saved as you type.</p>' +
-        '<div class="row end" style="margin-top:14px"><button class="btn primary" data-act="mockstart">Start the timer</button></div></section>';
-      return h;
+  function readbackStep(d) {
+    return d.methods.map(function (m) {
+      return '<div class="block"><h3>' + esc(m.title) + '</h3><ul class="summary">' + m.summary.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        '<p class="deeper">Check in your copy: <b>' + esc(m.goDeeper.book) + '</b>, ' + esc(m.goDeeper.look) + '.</p></div>';
+    }).join('');
+  }
+
+  function teachStep(d, st) {
+    return '<p class="prompt">' + esc(d.teachback) + '</p><textarea style="min-height:160px" data-input="teach" aria-label="Your teach-back">' + esc(st.teach) + '</textarea>' +
+      '<ul class="checks"><li><label><input type="checkbox" disabled checked><span class="t">Good teach-backs: one sentence on beliefs, one on what a lesson looks like, one on a strength or weakness. Plain words, one example.</span></label></li></ul>';
+  }
+
+  /* ---------- Log ---------- */
+  function scoresFor(d, st) {
+    var out = [];
+    if (!d.mixed) {
+      var got = 0, all = 0;
+      d.methods.forEach(function (m) { var r = st.recall[m.id]; all += m.keyPoints.length; if (r) got += r.ticks.length; });
+      out.push('Recall ' + got + '/' + all);
     }
-    var ans = st.ans || {};
-    if (st.phase === 'answer') {
-      h += '<div class="timer"><span id="timer" role="timer">…</span></div>';
-      m.sections.forEach(function (sec, si) {
-        h += '<section class="panel"><div class="badges"><span class="badge">' + esc(taskLabel(sec.examTask)) + '</span><span class="badge plain">' + sec.minutes + ' min</span></div>' +
-          '<h3>' + esc(sec.title) + '</h3><p class="small">' + inline(sec.instructions) + '</p>';
-        sec.questions.forEach(function (q, qi) {
-          var key = si + '-' + qi;
-          h += '<div class="q"><div class="prompt"><span class="qn">' + (qi + 1) + '</span>' + inline(q.prompt).replace(/\n/g, '<br>') + '</div>';
-          h += isLabelling(sec)
-            ? '<input type="text" style="margin-top:8px" data-mock="' + key + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ' + (qi + 1) + '" value="' + esc(ans[key] || '') + '">'
-            : '<textarea style="margin-top:8px;min-height:120px" data-mock="' + key + '" aria-label="Answer ' + (qi + 1) + '">' + esc(ans[key] || '') + '</textarea>';
-          h += '</div>';
-        });
-        h += '</section>';
-      });
-      h += '<div class="row end" style="margin-top:18px"><button class="btn primary" data-act="mockmark">Finish and mark</button></div>';
-      return h;
+    var qi = quizItems(d), g = qi.filter(function (q) { return st.quiz[q.id] && st.quiz[q.id].result === 'got'; }).length;
+    out.push('Quiz ' + g + '/' + qi.length);
+    if (st.exam.shown) {
+      var t = 0, s = 0; d.exam.checklist.forEach(function (c, i) { t += c.marks; if (st.exam.ticks.indexOf(i) > -1) s += c.marks; });
+      out.push('Exam answer ' + s + '/' + t);
     }
-    // marking
-    var total = mockScore(st);
-    h += '<section class="panel"><div class="row between"><h2 style="margin:0">' + esc(m.title) + ': marking</h2><span class="score" id="score">' + total.score + ' / ' + total.max + '</span></div>' +
-      '<p class="small muted" style="margin-top:6px">Task 1 is marked for you. For the rest, compare with the model answer and tick only what you really wrote. Time taken: ' +
-      Math.max(1, Math.round(((st.timerEnd || Date.now()) - st.timerStart) / 60000)) + ' min.</p></section>';
-    m.sections.forEach(function (sec, si) {
-      h += '<section class="panel"><div class="badges"><span class="badge">' + esc(taskLabel(sec.examTask)) + '</span></div><h3>' + esc(sec.title) + '</h3>';
-      if (sec.checklist && sec.checklist.length) h += '<p class="tiny">' + sec.checklist.map(function (c) { return esc(c.text || c); }).join(' · ') + '</p>';
-      sec.questions.forEach(function (q, qi) {
-        var key = si + '-' + qi, a = ans[key] || '';
-        h += '<div class="q"><div class="prompt"><span class="qn">' + (qi + 1) + '</span>' + inline(q.prompt).replace(/\n/g, '<br>') + '</div>';
-        if (isLabelling(sec)) {
-          var auto = termMatches(a, q.answer, q.accept), ok = auto || (st.override || {})[key];
-          h += '<div class="result ' + (ok ? 'good' : 'warn') + '" style="margin:8px 0 4px">' + (a ? 'You wrote “' + esc(a) + '”. ' : 'No answer. ') +
-            (auto ? '✓' : 'Answer: <b>' + esc(q.answer) + '</b>') + '</div>';
-          if (!auto) h += '<label class="small"><input type="checkbox" data-override="' + key + '"' + ((st.override || {})[key] ? ' checked' : '') + '> Count it as right</label>';
-        } else {
-          var parts = mockQParts(q);
-          h += '<div class="yours' + (a ? '' : ' empty') + '" style="margin-top:8px">' + (a ? esc(a) : 'Nothing written') + '</div>' +
-            '<details open style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--accent-ink)">Model answer</summary><ul class="model small" style="margin-top:6px">' +
-            parts.model.map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul></details>' +
-            checklistHTML(parts.checklist, (st.ticks || {})[key], key);
-        }
-        h += '</div>';
-      });
-      h += '</section>';
-    });
-    h += nextBtn('Save and finish');
-    return h;
+    return out;
+  }
+  function logPage() {
+    var h = header('');
+    var entries = W.days.filter(function (d) { return S.days[d.id]; });
+    if (!entries.length) return h + '<section class="panel"><h2>My log</h2><p class="muted">Nothing here yet. Your lessons will appear here as you work through them.</p></section>' + nav();
+    h += '<section class="panel"><h2>My log</h2><p class="small muted">Every day you’ve started, with your scores and answers.</p>';
+    h += entries.map(function (d) {
+      var st = S.days[d.id];
+      var body = '';
+      if (!d.mixed) body += d.methods.map(function (m) { var r = st.recall[m.id]; return r && r.text ? '<div class="part"><b>Recall: ' + esc(m.title) + '</b><div class="yours">' + esc(r.text) + '</div></div>' : ''; }).join('');
+      body += quizItems(d).map(function (q) { var r = st.quiz[q.id]; return r && r.text ? '<div class="part"><b>' + esc(q.q) + '</b> ' + (r.result === 'got' ? '<span class="pill good">Got it</span>' : r.result === 'not' ? '<span class="pill">Not yet</span>' : '') + '<div class="yours">' + esc(r.text) + '</div></div>' : ''; }).join('');
+      if (st.exam.text) body += '<div class="part"><b>Exam-style answer</b><div class="yours">' + esc(st.exam.text) + '</div></div>';
+      if (st.teach) body += '<div class="part"><b>Teach-back</b><div class="yours">' + esc(st.teach) + '</div></div>';
+      return '<details class="entry"><summary><b>Day ' + d.day + ': ' + esc(d.title) + '</b><br><span class="small muted">' +
+        (st.done ? 'Finished ' + esc(niceDate(st.done)) : 'Started ' + esc(niceDate(st.started)) + ' · in progress') + ' · ' + esc(scoresFor(d, st).join(' · ')) + '</span></summary><div class="body">' +
+        (body || '<p class="small muted">No written answers yet.</p>') + '<div class="row end" style="margin-top:10px"><button class="btn" data-open="' + d.id + '">Open this day</button></div></div></details>';
+    }).join('');
+    var missed = Object.keys(S.missed).length;
+    h += '<p class="small muted" style="margin-top:12px">' + missed + ' card' + (missed === 1 ? '' : 's') + ' marked “not yet”. These come back in each review until you know them.</p></section>';
+    return h + nav();
   }
 
-  function afterSessionRender() {
-    var st = S.current.steps[S.current.idx];
-    if (st.k === 'mock' && st.phase === 'answer') startTimer(); else stopTimer();
-    var f = app.querySelector('#flip');
-    if (f) { f.focus({ preventScroll: true }); }
-  }
-
-  /* ----- Done ----- */
-  function viewDone() {
-    var e = S.log[S.log.length - 1];
-    if (!e) return viewHome();
-    var h = '<header class="center" style="padding:20px 0 6px"><h1>' + (e.kind === 'extra' ? 'Practice done' : 'Session done') + '</h1>' +
-      (e.kind !== 'extra' ? '<p class="muted" style="margin-top:6px">Cycle ' + e.cycle + ' · Session ' + e.slot + ' of ' + CYCLE + '</p>' + cycleDots(e.slot, e.slot) : '') + '</header>';
-    h += '<section class="panel" style="margin-top:12px"><h2>How it went</h2><ul class="plan">' + e.parts.map(partLine).join('') + '</ul></section>';
-    var si = slotInfo();
-    h += '<section class="panel"><p>' + (S.wrong.length ? S.wrong.length + ' item' + (S.wrong.length > 1 ? 's' : '') + ' will come back next time until you get ' + (S.wrong.length > 1 ? 'them' : 'it') + ' right.' : 'Nothing is waiting to be put right.') + '</p>' +
-      '<p class="muted small">Next time: session ' + si.slot + ' of ' + CYCLE + ', ' + esc(slotKindName(si.slot).toLowerCase()) + '.</p></section>';
-    h += '<nav class="nav"><a class="btn primary" href="#home">Home</a><a class="btn" href="#log">Log</a></nav>';
-    return h;
-  }
-  function partLine(p) {
-    var k = { review: 'Review', new: 'New', spotit: 'Spot it', teachback: 'Teach-back', mock: 'Mini-mock' }[p.type] || p.type;
-    var mark = (p.type === 'review' || p.type === 'new') ? (p.right ? ' <span class="badge good">right</span>' : ' <span class="badge warn">comes back</span>') : '';
-    return '<li><span class="k">' + k + '</span><span>' + esc(p.title || '') + ' · ' + p.score + ' / ' + p.max + mark + '</span></li>';
-  }
-
-  /* ----- Log ----- */
-  function viewLog() {
-    var introduced = Object.keys(S.items).length;
-    var h = '<header style="padding:10px 0 12px" class="row between"><h1>Log</h1><a class="btn" href="#home">Home</a></header>';
-    h += '<section class="panel"><div class="stat"><div><b>' + S.completed + '</b><span>sessions</span></div><div><b>' + introduced + '<span style="font-size:16px"> / ' + D.items.length + '</span></b><span>items met</span></div>' +
-      '<div><b>' + S.wrong.length + '</b><span>to get right</span></div></div></section>';
-    if (S.wrong.length) {
-      h += '<section class="panel"><h3>Still to get right</h3><p class="small">' + S.wrong.map(function (id) { return esc(itemTitle(item(id)) || id); }).join(' · ') + '</p></section>';
-    }
-    h += '<section class="panel"><h3>Sessions</h3>';
-    if (!S.log.length) h += '<p class="muted small">Your sessions will appear here.</p>';
-    S.log.slice().reverse().forEach(function (e) {
-      var title = e.kind === 'extra' ? 'Extra practice' : 'Session ' + e.n + ' <span class="tiny">· cycle ' + e.cycle + ', ' + e.slot + ' of ' + CYCLE + '</span>';
-      h += '<details class="entry"><summary><b>' + title + '</b><br><span class="tiny">' + esc(fmtDate(e.date)) + ' · ' + esc(KIND_NAME[e.kind] || '') + ' · ' + e.minutes + ' min</span></summary><div class="body">';
-      e.parts.forEach(function (p) {
-        h += '<div class="part"><div class="row between"><b>' + esc(({ review: 'Review: ', new: 'New: ', spotit: 'Spot it: ', teachback: '', mock: '' })[p.type] || '') + esc(p.title || '') + '</b>' +
-          '<span class="badge ' + (p.right === true ? 'good' : p.right === false ? 'warn' : 'plain') + '">' + p.score + ' / ' + p.max + '</span></div>';
-        if (p.type === 'mock') {
-          (p.sections || []).forEach(function (s) {
-            h += '<p class="small" style="margin:8px 0 2px"><b>' + esc(s.title) + '</b> · ' + s.score + ' / ' + s.max + '</p>';
-            s.questions.forEach(function (q, i) {
-              h += '<div class="tiny" style="margin-top:6px">' + (i + 1) + '. ' + inline(q.prompt) + ' <b>(' + q.score + '/' + q.max + ')</b></div>' +
-                (q.answer ? '<div class="yours">' + esc(q.answer) + '</div>' : '');
-            });
-          });
-        } else if (p.answer) h += '<div class="yours">' + esc(p.answer) + '</div>';
-        h += '</div>';
-      });
-      h += '</div></details>';
-    });
-    h += '</section>';
-    h += '<section class="panel"><h3>Back up and move</h3><p class="small muted">Your log lives in this browser only. Export it now and then, and import it to carry on in another browser or on another device.</p>' +
-      '<div class="row"><button class="btn" data-act="export">Export log</button><label class="btn" for="importfile" style="cursor:pointer">Import log</label>' +
-      '<input type="file" id="importfile" accept=".json,application/json" hidden></div>';
-    if (pendingConfirm === 'import' && importBuffer) {
-      h += '<div class="confirm">This replaces what\'s in this browser (' + S.completed + ' sessions) with the file (' + importBuffer.completed + ' sessions). Replace it?' +
-        '<div class="row" style="margin-top:8px"><button class="btn primary" data-act="importyes">Replace</button><button class="btn quiet" data-act="cancel">Cancel</button></div></div>';
-    }
-    if (pendingConfirm === 'importbad') h += '<div class="confirm">That file isn\'t a Delta Daily export, so nothing was changed.</div>';
-    h += '<div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line)">' +
-      (pendingConfirm === 'reset'
-        ? '<div class="confirm">This deletes every session and answer in this browser. Export first if you might want them. Delete everything?<div class="row" style="margin-top:8px"><button class="btn danger" data-act="resetyes">Delete everything</button><button class="btn quiet" data-act="cancel">Cancel</button></div></div>'
-        : '<button class="btn quiet danger" data-act="reset">Start again from session 1…</button>') + '</div></section>';
-    return h;
-  }
-
-  /* ----- Extras ----- */
-  function viewExtras() {
-    var h = '<header style="padding:10px 0 12px" class="row between"><h1>Extra practice</h1><a class="btn" href="#home">Home</a></header>';
-    h += '<section class="panel"><p class="small muted">Optional, any time. Extra practice is saved in your log but doesn\'t move the cycle on, and the app still schedules these for their usual sessions.</p></section>';
-    var groups = [['spotit', 'Spot it', D.spotit, function (x) { return x.title + ' · ' + taskLabel(x.examTask); }],
-                  ['teachback', 'Teach-back', D.teachback, function (x) { return String(x.prompt).split(/[.:?]/)[0].replace(/^A new teacher (asks|says)( you)?/i, '').trim() || 'Teach-back'; }],
-                  ['mocks', 'Mini-mocks', D.mocks, function (x) { return x.title + ' · ' + x.totalMinutes + ' min'; }]];
-    groups.forEach(function (g) {
-      if (!g[2].length) return;
-      h += '<section class="panel"><h3>' + g[1] + '</h3><ul class="plan">' + g[2].map(function (x) {
-        var done = x.id in S.used[g[0]];
-        return '<li><span style="flex:1">' + esc(g[3](x)) + (done ? ' <span class="badge plain">done in session ' + S.used[g[0]][x.id] + '</span>' : '') + '</span>' +
-          '<button class="btn" style="min-height:38px;padding:6px 14px;font-size:14px" data-act="extra" data-kind="' + g[0] + '" data-id="' + esc(x.id) + '">Open</button></li>';
-      }).join('') + '</ul></section>';
-    });
-    return h;
-  }
-
-  /* ----- About ----- */
-  function viewAbout() {
-    return '<header style="padding:10px 0 12px" class="row between"><h1>How it works</h1><a class="btn" href="#home">Home</a></header>' +
-      '<section class="panel stack"><div><h3>Sessions, not days</h3><p>The app counts sessions, so a missed day changes nothing. Each session takes about 15 minutes. Every 7 sessions make a cycle:</p>' +
-      '<ul><li>Sessions 1, 2, 4 and 5: review, then 1 or 2 new items.</li><li>Session 3: the same, plus Spot it.</li><li>Session 6: the same, plus a teach-back.</li><li>Session 7: a timed mini-mock only.</li></ul></div>' +
-      '<div><h3>Review</h3><p>You see last session\'s new items again, plus anything you haven\'t got right yet. Those keep coming back each session until you do. Terms come back as Task 1 drills: you see the definition and type the term.</p></div>' +
-      '<div><h3>Marking yourself</h3><p>Write your answer before you look. Then tick the checklist honestly. Three-mark terms need full marks to count as right; longer items need 70%.</p></div>' +
-      '<div><h3>Your data</h3><p>Everything is saved in this browser. Export your log from the Log page to back it up or move it to another device.</p></div></section>';
+  function backupPage() {
+    return header('') + '<section class="panel"><h2>Backup</h2><p class="small">Your answers are saved in this browser only. Save a backup file now and then, and use it to move your work to another device.</p>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="export">Save a backup file</button></div>' +
+      '<h3 style="margin-top:20px">Restore from a backup</h3><p class="small muted">This replaces the answers saved in this browser.</p>' +
+      '<input type="file" id="importFile" accept=".json,application/json" style="margin-top:8px"></section>' + nav();
   }
 
   /* ---------- Actions ---------- */
-  function curStep() { return S.current.steps[S.current.idx]; }
-  var ACT = {
-    start: function () { S.current = buildPlan(); save(); go('session'); },
-    resume: function () { go('session'); },
-    next: function () {
-      var cur = S.current, st = curStep();
-      if (st.k === 'mock' && st.phase === 'answer') return;
-      st.phase = 'done';
-      finishStep(cur, st);
-      if (cur.idx < cur.steps.length - 1) { cur.idx++; save(); render(); window.scrollTo(0, 0); }
-      else finishSession();
-    },
-    flipcheck: function () {
-      var st = curStep(), it = item(st.id);
-      st.right = termMatches(st.answer, it.term, it.accept); st.autoRight = st.right; st.phase = 'checked';
-      save(); render();
-    },
-    flipoverride: function (el) {
-      var st = curStep(); st.override = el.checked; st.right = st.autoRight || st.override; save(); render();
-    },
-    reveal: function (el) {
-      var st = curStep();
-      if (el.dataset.needs === '1' && !String(st.answer || '').trim()) return;
-      st.phase = 'mark'; st.ticks = st.ticks || []; save(); render(); window.scrollTo(0, 0);
-    },
-    tok: function (el) {
-      var st = curStep(), k = el.dataset.key; st.picked = st.picked || [];
-      var i = st.picked.indexOf(k);
-      // tapping a target piece marks the whole piece; tapping a plain word marks that word
-      if (i >= 0) st.picked.splice(i, 1); else st.picked.push(k);
-      el.classList.toggle('picked', i < 0); el.setAttribute('aria-pressed', String(i < 0));
-      saveSoon();
-    },
-    spotcheck: function () { var st = curStep(); st.phase = 'done'; save(); render(); },
-    mockstart: function () { var st = curStep(); st.phase = 'answer'; st.timerStart = Date.now(); st.ans = st.ans || {}; save(); render(); window.scrollTo(0, 0); },
-    mockmark: function () { var st = curStep(); st.phase = 'mark'; st.timerEnd = Date.now(); st.ticks = st.ticks || {}; st.override = st.override || {}; save(); stopTimer(); render(); window.scrollTo(0, 0); },
-    extra: function (el) {
-      var kind = el.dataset.kind, id = el.dataset.id;
-      var k = kind === 'mocks' ? 'mock' : kind;
-      var st = { k: k, id: id, phase: k === 'mock' ? 'intro' : 'answer', picked: [] };
-      if (S.current && !S.current.extra) { S.pausedDaily = S.current; }
-      S.current = { n: null, cycle: null, slot: null, kind: 'extra', steps: [st], idx: 0, startedAt: Date.now(), extra: true };
-      save(); go('session');
-    },
-    export: function () {
-      var blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = 'delta-daily-log-' + new Date().toISOString().slice(0, 10) + '.json';
-      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-    },
-    importyes: function () { S = tidy(importBuffer); importBuffer = null; pendingConfirm = ''; save(); render(); },
-    reset: function () { pendingConfirm = 'reset'; render(); },
-    resetyes: function () { S = blankState(); pendingConfirm = ''; save(); go('home'); },
-    cancel: function () { pendingConfirm = ''; importBuffer = null; render(); }
-  };
+  function openDay(id) {
+    var st = S.days[id];
+    view = { page: 'day', dayId: id, step: st ? Math.min(st.step, stepsFor(dayById(id)).length - 1) : 0 };
+    dayState(id); if (!S.current || !dayById(S.current)) S.current = id; save(); render();
+  }
+  function finishDay() {
+    var d = dayById(view.dayId), st = dayState(d.id);
+    st.done = nowISO(); st.step = stepsFor(d).length;
+    S.log.push({ day: d.id, finished: st.done, scores: scoresFor(d, st) });
+    var next = W.days.filter(function (x) { return x.day > d.day && !(S.days[x.id] && S.days[x.id].done); })[0];
+    S.current = next ? next.id : null;
+    save(); message = 'Day ' + d.day + ' finished and saved. ' + (next ? 'Day ' + next.day + ' is ready when you are.' : 'That completes the week.');
+    view = { page: 'home' }; render();
+  }
 
   app.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-act]');
-    if (!el || el.disabled) return;
-    if (el.tagName === 'INPUT') return; // handled on change
-    var f = ACT[el.dataset.act]; if (f) { e.preventDefault(); f(el, e); }
-  });
-  app.addEventListener('keydown', function (e) {
-    var el = e.target;
-    if ((e.key === 'Enter' || e.key === ' ') && el.dataset && el.dataset.act === 'tok') { e.preventDefault(); ACT.tok(el); }
-    if (e.key === 'Enter' && el.id === 'flip') { e.preventDefault(); ACT.flipcheck(); }
-  });
-  app.addEventListener('input', function (e) {
-    var el = e.target; if (!S || !S.current) return;
-    var st = S.current.steps[S.current.idx];
-    if (el.dataset.bind) {
-      st[el.dataset.bind] = el.value; saveSoon();
-      var btn = app.querySelector('[data-act="reveal"]');
-      if (btn && btn.dataset.needs === '1') btn.disabled = !el.value.trim();
-      if (st.k === 'teachback') { var n = countSentences(el.value), hint = document.getElementById('hint'); if (hint) hint.textContent = n + ' sentence' + (n === 1 ? '' : 's'); }
+    var t = e.target.closest('button'); if (!t) return;
+    var ds = t.dataset, d = view.dayId ? dayById(view.dayId) : null, st = d ? dayState(d.id) : null;
+    if (ds.go) { view = { page: ds.go }; render(); return; }
+    if (ds.open) { openDay(ds.open); return; }
+    if (ds.step != null && st) { view.step = +ds.step; render(); return; }
+    if (ds.act === 'next' && st) { view.step++; if (st.step < view.step) st.step = view.step; save(); render(); return; }
+    if (ds.act === 'finish') { finishDay(); return; }
+    if (ds.act === 'export') { exportData(); return; }
+    if (ds.revealCard && st) { st.review[ds.revealCard] = st.review[ds.revealCard] || {}; st.review[ds.revealCard].shown = true; save(); keep(); return; }
+    if (ds.card && st) {
+      st.review[ds.card] = { shown: true, result: ds.res };
+      if (ds.res === 'not') S.missed[ds.card] = true; else delete S.missed[ds.card];
+      save(); keep(); return;
     }
-    if (el.dataset.mock) { st.ans = st.ans || {}; st.ans[el.dataset.mock] = el.value; saveSoon(); }
+    if (ds.reveal === 'recall') { var r = st.recall[ds.id] || (st.recall[ds.id] = { text: '', ticks: [] }); r.shown = true; save(); keep(); return; }
+    if (ds.reveal === 'quiz') { var q = st.quiz[ds.id] || (st.quiz[ds.id] = { text: '' }); q.shown = true; save(); keep(); return; }
+    if (ds.reveal === 'exam') { st.exam.shown = true; save(); keep(); return; }
+    if (ds.q && st) {
+      st.quiz[ds.q].result = ds.res;
+      if (ds.res === 'not') S.missed[ds.q] = true; else delete S.missed[ds.q];
+      save(); keep(); return;
+    }
+  });
+  // Re-render without jumping to the top of the page.
+  function keep() { var y = window.scrollY; render(true); window.scrollTo(0, y); }
+
+  app.addEventListener('input', function (e) {
+    var t = e.target, ds = t.dataset; if (!ds.input) return;
+    var st = dayState(view.dayId);
+    if (ds.input === 'recall') { (st.recall[ds.id] || (st.recall[ds.id] = { text: '', ticks: [] })).text = t.value; }
+    if (ds.input === 'quiz') { (st.quiz[ds.id] || (st.quiz[ds.id] = { text: '' })).text = t.value; }
+    if (ds.input === 'exam') st.exam.text = t.value;
+    if (ds.input === 'teach') st.teach = t.value;
+    save();
   });
   app.addEventListener('change', function (e) {
-    var el = e.target;
-    if (el.id === 'importfile') { readImport(el.files && el.files[0]); return; }
-    if (!S || !S.current) return;
-    var st = S.current.steps[S.current.idx];
-    if (el.dataset.act === 'flipoverride') { ACT.flipoverride(el); return; }
-    if (el.dataset.tick) {
-      var i = +el.dataset.i, name = el.dataset.tick, arr;
-      if (name === 'step') { st.ticks = st.ticks || []; arr = st.ticks; }
-      else { st.ticks = st.ticks || {}; arr = st.ticks[name] = st.ticks[name] || []; }
-      var at = arr.indexOf(i);
-      if (el.checked && at < 0) arr.push(i); if (!el.checked && at >= 0) arr.splice(at, 1);
-      save(); paintScore(st);
-    }
-    if (el.dataset.override) { st.override = st.override || {}; st.override[el.dataset.override] = el.checked; save(); render(); }
+    var t = e.target, ds = t.dataset;
+    if (t.id === 'importFile') { importData(t.files && t.files[0]); return; }
+    if (!ds.tick) return;
+    var st = dayState(view.dayId), i = +ds.i, list = ds.tick === 'exam' ? st.exam.ticks : (st.recall[ds.id] || (st.recall[ds.id] = { text: '', ticks: [] })).ticks;
+    var at = list.indexOf(i); if (t.checked && at < 0) list.push(i); if (!t.checked && at > -1) list.splice(at, 1);
+    save(); keep();
   });
-  function paintScore(st) {
-    var s = stepScore(st), el = document.getElementById('score');
-    if (el) el.textContent = s.score + ' / ' + s.max;
+
+  function exportData() {
+    var old = null; try { old = localStorage.getItem(OLD_KEY); } catch (e) {}
+    var blob = new Blob([JSON.stringify({ app: 'Delta Daily', saved: nowISO(), lessons: S, earlierVersion: old ? JSON.parse(old) : null }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'delta-daily-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
   }
-  function readImport(file) {
+  function importData(file) {
     if (!file) return;
-    var r = new FileReader();
-    r.onload = function () {
+    var rd = new FileReader();
+    rd.onload = function () {
       try {
-        var o = JSON.parse(r.result);
-        if (!o || !Array.isArray(o.log) || typeof o.completed !== 'number') throw new Error('bad');
-        importBuffer = o; pendingConfirm = 'import';
-      } catch (err) { importBuffer = null; pendingConfirm = 'importbad'; }
-      render();
+        var o = JSON.parse(rd.result), L = o.lessons || o;
+        if (!L || typeof L.days !== 'object') throw new Error('not a lessons backup');
+        localStorage.setItem(STORE_KEY, JSON.stringify(L));
+        if (o.earlierVersion) { try { if (!localStorage.getItem(OLD_KEY)) localStorage.setItem(OLD_KEY, JSON.stringify(o.earlierVersion)); } catch (e) {} }
+        S = load(); message = 'Backup restored.'; view = { page: 'home' }; render();
+      } catch (e) { message = 'That file doesn’t look like a Delta Daily backup, so nothing was changed.'; render(); }
     };
-    r.readAsText(file);
+    rd.readAsText(file);
   }
 
-  /* ---------- Start up ---------- */
-  function fetchJSON(url) {
-    return fetch(url + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error(url + ' (' + r.status + ')');
-      return r.json();
-    });
-  }
-  function boot() {
-    S = loadState();
-    viewLoading();
-    var t0 = Date.now(), names = Object.keys(DATA_FILES), missing = [];
-    Promise.all(names.map(function (k) {
-      return fetchJSON(DATA_FILES[k]).then(function (d) { D[k] = Array.isArray(d) ? d : []; })
-        .catch(function () { D[k] = []; missing.push(DATA_FILES[k]); });
-    })).then(function () {
-      if (missing.length) {
-        dataError = location.protocol === 'file:'
-          ? 'Your browser blocks data files when the app is opened straight from your computer. Open it from your website instead (or a local server) and the content will load.'
-          : 'Couldn\'t load ' + missing.map(esc).join(', ') + '. Check the <b>data</b> folder sits beside delta-daily.html.';
-      }
-      // drop a saved session whose content has gone (e.g. a batch file was replaced)
-      if (S.current && !S.current.steps.every(function (st) {
-        return st.k === 'spotit' ? byId(D.spotit, st.id) : st.k === 'teachback' ? byId(D.teachback, st.id) : st.k === 'mock' ? byId(D.mocks, st.id) : item(st.id);
-      })) S.current = null;
-      var wait = Math.max(0, LOADING_MS - (Date.now() - t0));
-      setTimeout(function () { ready = true; render(); }, wait);
-    });
-  }
-  boot();
+  /* ---------- Start ---------- */
+  app.innerHTML = '<div class="loading"><div class="breath"></div><h1>Delta Daily</h1><p class="slogan">' + esc(todaysSlogan()) + '</p></div>';
+  S = load();
+  var started = Date.now();
+  fetch(DATA_FILE + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error(r.status); return r.json();
+  }).then(function (data) {
+    W = data; indexCards();
+    setTimeout(render, Math.max(0, LOADING_MS - (Date.now() - started)));
+  }).catch(function () {
+    app.innerHTML = '<section class="panel center" style="margin-top:20vh"><h2>Lessons not found</h2><p class="muted">Delta Daily couldn’t load <b>' + DATA_FILE + '</b>. Check that the file is in the <b>data</b> folder of the repository, then reload.</p></section>';
+  });
 })();
 </script>
 </body>
